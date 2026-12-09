@@ -102,3 +102,59 @@ all elements) where answers are sets. Compare round 1 with the last round within
   zero for everyone.
 - Up to four runs share one Mac at a time (two Lean checks at once), so checker queues and machine load vary between
   runs.
+
+## Later change 1 (2026-12-09, morning): team setups redesigned after METR; one scoring clarification
+
+Made before any new team run. One 250k-token all-Claude test of the old swarm design was started on 2026-12-08 and
+stopped in round 1, and a short test of the new setups on kissing number 11 (tag `peer-test`); neither is used.
+Solo Gemini had 9 of 16 runs finished (all 8 puzzles and Erdős #966; two Lean runs in progress); its results were
+seen before this change, and it isn't affected by it.
+
+**Why.** METR's swarm experiments (Q4 2026 capability update, Appendix J) use identical agents on a shared board
+with no leader and no assigned roles, compared with best-of-k (k copies of the single agent working alone at the
+same total tokens). They dropped a self-appointed coordinator because it became a bottleneck. Our first-pass teams
+were a different design: five specialist roles, a coordinator handing out assignments each round, and mixed models.
+Testing only that design would make a negative result a verdict on our design rather than on teams.
+
+**Setups now.** The all-Claude rows of the table above are replaced. Team setups form a 2 × 2 of design × models:
+
+| Setup | Agents | Models | Runs |
+|---|---|---|---|
+| solo-codex, solo-claude, solo-gemini | 1 | as above | as above |
+| designed-mixed (data tag `swarm`) | 5 specialist roles on one board (round 1 apart) plus a coordinator | 3 Claude, 2 Codex, Claude coordinator | first pass |
+| designed-mixed, apart (`independent`) | the same 5 roles, no shared board | 3 Claude, 2 Codex | first pass |
+| designed-claude | as designed-mixed | all Claude, Claude coordinator | new |
+| leaderless-claude | 5 identical agents on one board from the start, no coordinator, no roles | all Claude | new |
+| leaderless-mixed | as leaderless-claude | 3 Claude, 2 Codex (alternating) | new |
+
+The designed setups use the first-pass roles and prompts unchanged (xref `--arm swarm`, with `--team-engine claude`
+for designed-claude). Leaderless agents get the solo agent's task plus one paragraph: there are five agents with
+identical instructions, no leader and no roles; post a short plan first so others can pick something different;
+don't appoint a coordinator (`--arm leaderless --team-engine claude|mixed`). Agents are named ash, birch, cedar,
+maple, oak rather than numbered (METR found numbering encouraged a hierarchy). Study file
+`bench/studies/study1-teams2.json`, two runs at a time as in the first pass.
+
+**Possible later addition, not decided:** best-of-5-claude and best-of-5-mixed (5 copies of the solo agent, each
+alone; `--arm best-of`), the matched controls for the two leaderless setups. If they are run, it will be recorded
+here as a later change before they start. Until then, whether a leaderless team's board helped can't be separated
+from the effect of splitting the budget five ways, and the write-up will say so.
+
+**Comparisons now.**
+
+1. designed-mixed vs designed-mixed, apart: does the board plus coordinator help specialists? (first pass, re-scored)
+2. designed-claude vs designed-mixed, and leaderless-claude vs leaderless-mixed: does mixing model families help?
+3. designed-claude vs leaderless-claude, and designed-mixed vs leaderless-mixed: roles and a coordinator, or neither?
+4. each solo setup vs each team: does splitting the budget across a team help at all?
+5. solo-gemini: reported alongside the other solos; no prediction.
+
+**Predictions now.** P1 and P2 stand, applied to both designs (mixed teams beat all-Claude teams; all-Claude teams'
+agents end on more similar answers). P3 becomes: agents' answers become more similar over the run in teams that share
+a board than in designed-mixed, apart (round 1 vs last round within budget; leaderless agents share the board from
+round 1). New prediction P4, from the first pass and METR: no team setup shows a clear advantage over the best solo
+setup (comparison 4).
+
+**Scoring clarification.** "Fewer tokens to the passing proof" means the run's tokens at the end of the round in
+which the passing proof was posted, not at the end of the run. (In 7 first-pass runs the check was still queued when
+the turn that posted the proof timed out, so the runner noticed the pass one round later.) A proof counts as solved
+only if that round ended within 1M tokens. This applies to every run. On first-pass data it changes one head-to-head
+(Erdős #818, solo-codex vs designed-mixed, apart) and none between the two designed-mixed setups.
