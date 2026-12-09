@@ -158,3 +158,33 @@ which the passing proof was posted, not at the end of the run. (In 7 first-pass 
 the turn that posted the proof timed out, so the runner noticed the pass one round later.) A proof counts as solved
 only if that round ended within 1M tokens. This applies to every run. On first-pass data it changes one head-to-head
 (Erdős #818, solo-codex vs designed-mixed, apart) and none between the two designed-mixed setups.
+
+## Later change 2 (2026-12-09, about 12:20 PM): all-Claude team setups dropped
+
+Made before any valid run of the setups it affects. The designed-claude and leaderless-claude runs started this
+morning were all set aside: at 9:39 AM the Claude plan's 5-hour limit was reached, the runner didn't recognize Claude
+Code's new limit message ("You've hit your 5-hour limit · resets …"), and Claude turns counted as failures instead of
+waiting. The runner now recognizes the message and waits for the stated reset. None of those runs is used; they are
+tagged `study1-cancelled` with their logs in `bench/logs/study1/cancelled/`.
+
+**Why dropped.** Two all-Claude teams used up the 5-hour window in about an hour, so the 32 all-Claude runs would
+have taken well over a week of plan windows. Decided by me to keep the benchmark to about a week.
+
+**Setups now (5 in the main comparison):** solo-codex, solo-claude, solo-gemini, designed-mixed (first-pass `swarm`)
+and leaderless-mixed (5 identical agents, 3 Claude and 2 Codex, one board from the start, no coordinator; study file
+`bench/studies/study1-teams2.json`). The first-pass designed-mixed, apart runs (`independent`) are kept and reported
+as a secondary control for the designed team, not in the main comparison.
+
+**Comparisons now.**
+
+1. Each team setup vs each solo setup: does splitting the budget across a team help at all?
+2. leaderless-mixed vs designed-mixed: roles and a coordinator, or neither? Same models, same budget.
+3. Secondary: designed-mixed vs designed-mixed, apart (first pass, re-scored).
+4. The three solo setups reported side by side; no prediction.
+
+**Predictions now.** P1 and P2 (mixed vs all-Claude teams) are withdrawn: there are no all-Claude teams. P3:
+agents' answers become more similar over the run in leaderless-mixed than in designed-mixed, apart (round 1 vs last
+round within budget). P4 stands: no team setup shows a clear advantage over the best solo setup.
+
+**Not tested, and said so in the write-up:** whether a leaderless board beats the same agents working apart
+(that needs best-of-5 controls), and whether mixing model families helps.
