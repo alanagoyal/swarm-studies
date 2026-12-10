@@ -188,3 +188,31 @@ round within budget). P4 stands: no team setup shows a clear advantage over the 
 
 **Not tested, and said so in the write-up:** whether a leaderless board beats the same agents working apart
 (that needs best-of-5 controls), and whether mixing model families helps.
+
+## Later change 3 (2026-12-09, about 4:30 PM): best-of-5 control for the self-organized team; names
+
+Made before any run of the setup it adds. Four of the 16 self-organized (leaderless-mixed) runs had finished and two
+were running; their results had been seen.
+
+**Names.** In the write-up, designed-mixed is the **protocol team** and leaderless-mixed the **self-organized team**
+(Paradigm3's terms), and designed-mixed, apart (`independent`) is **best of 5 specialists** (METR's best-of-k control,
+with the protocol team's five roles).
+
+**Added setup: best of 5 independents** (`best-of-mixed`; xref `--arm best-of --team-engine mixed`): five copies of
+the solo agent, three Claude and two Codex (the self-organized team's mix), each working alone with no board, sharing
+one 1M-token budget; the score is the best answer any of them found, and an Erdős problem counts as solved if any
+one's proof passed within budget. Same conditions as every other run. Study file `bench/studies/study1-bestof.json`,
+two runs at a time, started after the self-organized runs finish so both use the Lean checker under the same load.
+`--max-wait-hours 170` so a weekly plan limit pauses runs instead of failing them.
+
+**Comparisons now.**
+
+1. Each team setup vs each solo setup.
+2. Self-organized team vs protocol team.
+3. Does the board help? Self-organized team vs best of 5 independents, and protocol team (board plus coordinator) vs
+   best of 5 specialists. Same scoring and the same test for a clear difference.
+4. The three solo setups side by side; no prediction.
+
+**Predictions.** P3 now compares answer similarity in the self-organized team with best of 5 independents (the same
+agents without a board) rather than with best of 5 specialists. P4 stands. New, P5: neither team shows a clear
+advantage over its best-of-5 control (comparison 3).
