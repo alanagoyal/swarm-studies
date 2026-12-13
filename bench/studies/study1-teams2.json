@@ -1,0 +1,54 @@
+{
+  "tag": "study1",
+  "problems": [
+    "sb-cap-set-9",
+    "sb-schur-6",
+    "sb-snake-in-box-9",
+    "sb-covering-15-6-4",
+    "sb-kissing-11",
+    "sb-degree-diameter-6-3",
+    "sb-cw-code-23-6-10",
+    "sb-degree-diameter-5-3",
+    "erdos-966",
+    "erdos-639",
+    "erdos-753",
+    "erdos-818",
+    "erdos-948",
+    "erdos-1008",
+    "erdos-1098",
+    "erdos-1090"
+  ],
+  "setups": {
+    "leaderless-mixed": [
+      "--arm",
+      "leaderless",
+      "--team-engine",
+      "mixed"
+    ]
+  },
+  "repeats": 1,
+  "parallel": 2,
+  "common": [
+    "--blind",
+    "--no-early-stop",
+    "--no-report",
+    "--rounds",
+    "100",
+    "--max-tokens",
+    "1000000",
+    "--minutes",
+    "240",
+    "--turn-minutes",
+    "30",
+    "--max-wait-hours",
+    "12",
+    "--claude-model",
+    "claude-opus-5-5",
+    "--claude-effort",
+    "high",
+    "--codex-model",
+    "gpt-6.2-astra",
+    "--codex-effort",
+    "high"
+  ]
+}

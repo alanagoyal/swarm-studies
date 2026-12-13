@@ -1,0 +1,42 @@
+{
+  "tag": "gemini-test",
+  "problems": [
+    "sb-cap-set-9",
+    "erdos-484"
+  ],
+  "setups": {
+    "solo-gemini": [
+      "--arm",
+      "solo",
+      "--solo-engine",
+      "gemini"
+    ]
+  },
+  "repeats": 1,
+  "parallel": 2,
+  "common": [
+    "--blind",
+    "--no-early-stop",
+    "--no-report",
+    "--rounds",
+    "100",
+    "--max-tokens",
+    "150000",
+    "--minutes",
+    "45",
+    "--turn-minutes",
+    "20",
+    "--max-wait-hours",
+    "12",
+    "--claude-model",
+    "claude-opus-5-5",
+    "--claude-effort",
+    "high",
+    "--codex-model",
+    "gpt-6.2-astra",
+    "--codex-effort",
+    "high",
+    "--gemini-model",
+    "gemini-4-neon-high"
+  ]
+}

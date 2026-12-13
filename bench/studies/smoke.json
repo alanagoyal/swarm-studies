@@ -1,0 +1,12 @@
+{
+  "tag": "smoke-1",
+  "problems": ["sb-cap-set-8"],
+  "setups": {
+    "solo-codex": ["--arm", "solo", "--solo-engine", "codex"],
+    "independent": ["--arm", "independent"],
+    "swarm": ["--arm", "swarm"]
+  },
+  "repeats": 1,
+  "parallel": 3,
+  "common": ["--blind", "--no-early-stop", "--no-report", "--rounds", "6", "--max-tokens", "150000", "--minutes", "25", "--turn-minutes", "8", "--max-wait-hours", "1"]
+}

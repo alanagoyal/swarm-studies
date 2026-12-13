@@ -1,0 +1,10 @@
+:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; }
+body { margin: 3rem auto; max-width: 50rem; padding: 0 1.5rem; overflow-wrap: anywhere; }
+header, small { display: block; opacity: .75; }
+a { color: inherit; text-underline-offset: .2em; }
+h1, h2 { line-height: 1.2; font-weight: 600; }
+h2 { font-size: 1.2rem; }
+article { padding: 1.25rem 0; border-top: 1px solid #8886; }
+details { margin: .75rem 0; }
+summary { cursor: pointer; }
+pre { background: #8881; padding: 1rem; white-space: pre-wrap; }

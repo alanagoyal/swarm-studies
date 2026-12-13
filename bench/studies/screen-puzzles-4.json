@@ -1,0 +1,10 @@
+{
+  "tag": "screen-puzzles-4",
+  "problems": ["sb-degree-diameter-5-3"],
+  "setups": {
+    "solo-codex": ["--arm", "solo", "--solo-engine", "codex"]
+  },
+  "repeats": 1,
+  "parallel": 2,
+  "common": ["--blind", "--no-early-stop", "--no-report", "--rounds", "100", "--max-tokens", "300000", "--minutes", "90", "--turn-minutes", "30", "--max-wait-hours", "12"]
+}

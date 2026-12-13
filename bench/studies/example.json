@@ -1,0 +1,15 @@
+{
+  "tag": "example",
+  "problems": ["sb-schur-6"],
+  "setups": {
+    "solo-codex": ["--arm", "solo", "--solo-engine", "codex"]
+  },
+  "repeats": 1,
+  "parallel": 1,
+  "common": [
+    "--blind", "--no-report", "--no-trace",
+    "--rounds", "1", "--minutes", "5", "--turn-minutes", "5",
+    "--max-tokens", "50000", "--max-wait-hours", "0",
+    "--codex-model", "gpt-6.2-astra", "--codex-effort", "high"
+  ]
+}

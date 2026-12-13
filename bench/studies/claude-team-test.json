@@ -1,0 +1,39 @@
+{
+  "tag": "claude-team-test",
+  "problems": [
+    "sb-kissing-11"
+  ],
+  "setups": {
+    "swarm-claude": [
+      "--arm",
+      "swarm",
+      "--team-engine",
+      "claude"
+    ]
+  },
+  "repeats": 1,
+  "parallel": 1,
+  "common": [
+    "--blind",
+    "--no-early-stop",
+    "--no-report",
+    "--rounds",
+    "2",
+    "--max-tokens",
+    "250000",
+    "--minutes",
+    "40",
+    "--turn-minutes",
+    "30",
+    "--max-wait-hours",
+    "12",
+    "--claude-model",
+    "claude-opus-5-5",
+    "--claude-effort",
+    "high",
+    "--codex-model",
+    "gpt-6.2-astra",
+    "--codex-effort",
+    "high"
+  ]
+}
