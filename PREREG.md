@@ -216,3 +216,11 @@ two runs at a time, started after the self-organized runs finish so both use the
 **Predictions.** P3 now compares answer similarity in the self-organized team with best of 5 independents (the same
 agents without a board) rather than with best of 5 specialists. P4 stands. New, P5: neither team shows a clear
 advantage over its best-of-5 control (comparison 3).
+
+## Later change 4 (2026-12-12): an extra solo Codex run on GPT-6.3-Astra
+
+Exploratory, added after every pre-registered run had finished. One extra setup, solo Codex on GPT-6.3-Astra at high
+effort, runs on the same 16 problems with the same rules, budget, and blind settings as solo Codex on GPT-6.2-Astra
+(study file `bench/studies/codex63.json`, data tag `codex63`). It is not one of the pre-registered comparisons and
+changes none of them. It is reported separately, as a newer-model check on the best single agent: GPT-6.3-Astra came out after
+all the runs had finished. Guess before any results: it does better than solo Codex on GPT-6.2-Astra.
