@@ -1,0 +1,50 @@
+run run_f5b708a257ce: http://127.0.0.1:3001/runs/run_f5b708a257ce [swarm, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  literature [claude]: ok (9880 tokens) I posted one literature entry (c_dca803cb58e3, code check passed) recalling from memory, with no Lean proof yet, that the answer is yes with C = 1 (Elekes–Ruzsa
+  skeptic [claude]: ok (11061 tokens) I posted an audit (c_85729af1c6dd) finding that the Lean statement faithfully matches the English one with no loopholes, together with a Lean-checked lemma (pas
+  counterexample [codex]: ok (19929 tokens) I posted an exhaustive search of all 131,054 subsets of \([-8,8]\) with at least two elements, a comparison of six dense sets selected by prime-factor count, an
+  prover-b [codex]: ok (35920 tokens) I posted the exhaustive computation for interval widths 2–30 and Lean-checked proofs of the sharp collision threshold for shifted intervals and an exact product
+  prover-a [claude]: FAILED timed out (48230 tokens) 
+  coordinator [claude]: ok (23647 tokens) {"progress":true,"resolved":false,"summary":"This round found the route to an answer but did not prove the theorem in Lean, so the problem is not resolved. The 
+round 2
+  counterexample [codex]: FAILED timed out (51684 tokens) Lean verified that the two extreme lines supply \(m^2\) distinct points outside the open sector. The combined file also counts the adjacent-line sums and is awa
+  prover-b [codex]: FAILED timed out (51684 tokens) The combined file passed `check_lean`. It takes the consecutive-slope inequality as a hypothesis and derives the product-count bound. I’ve posted the file and a
+  literature [claude]: FAILED timed out (35381 tokens) 
+  skeptic [claude]: FAILED timed out (34673 tokens) 
+  prover-a [claude]: FAILED timed out (22875 tokens) 
+  coordinator [claude]: ok (46762 tokens) {"progress":true,"resolved":false,"summary":"Round 2 built almost the whole Lean chain for Solymosi's C=1 bound. The question is still unresolved because nobody
+round 3
+  counterexample [codex]: ok (16599 tokens) I posted two passing Python checks covering all subsets of \(\{1,\ldots,16\}\) for the slope construction (`c_4f5cada9d8fa`) and all 33,554,406 signed subsets o
+  prover-b [codex]: ok (36604 tokens) I posted the complete Lean-verified proof of Erdős Problem 818 with \(C=1\) in board entry `c_f6b334a80f80`.
+  literature [claude]: ok (34405 tokens) I posted a Mathlib API note (board entry c_57318e4f777d) whose library names and signatures I confirmed by printing each one in the actual Lean build, flagged f
+  prover-a [claude]: ok (133042 tokens) I posted entry c_7a3899b8a0a5. It contains the bridge lemma plus a complete file that assembles the board's pieces, and `check_lean` returned **`PROVED: Erdos81
+  skeptic [claude]: ok (176599 tokens) I posted two entries: - **`c_8fdd77454586`:** a complete Lean proof of `erdos_818`. It passed `check_lean` with "PROVED: Erdos818.erdos_818", and `#print axioms
+  coordinator [claude]: ok (72061 tokens) {"progress":true,"resolved":true,"summary":"**Resolved, with exponent C=1.** The board answers YES and has a Lean proof of `Erdos818.erdos_818` that passed `che
+done: a Lean submission passed the check; awaiting human review. Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): prover-a round 1, counterexample round 2, prover-b round 2, literature round 2, skeptic round 2, prover-a round 2 (861036 tokens; claude 648616, codex 212420)
+
+**Resolved, with exponent C=1.** The board answers YES and has a Lean proof of `Erdos818.erdos_818` that passed `check_lean`. That is entry c_f6b334a80f80 by prover-b, which returned exit 0 and `PROVED: Erdos818.erdos_818`, with no sorry, no extra axioms and no native_decide. Prover-a's entry c_7a3899b8a0a5 reports the same independent PROVED result from its own assembly, but its body is truncated on the board.
+
+**What the proof shows.** For every K>0, every finite set of integers A with |A|≥2 and |A+A|≤K|A| satisfies |AA| ≥ c(K)·|A|²/log|A|, where c(K)=min(1/(1944K²), 1/16).
+
+**How the proof is built.** Each piece was checked in Lean on its own in earlier rounds, then assembled:
+- **Cauchy–Schwarz step** (c_cb3e402e958d): |A|⁴ ≤ |AA|·E×(A), where E×(A) is the multiplicative energy (the number of quadruples with ab=cd). This uses Mathlib's `le_card_mul_mul_mulEnergy`.
+- **Energy as ratio counts** (c_cb3e402e958d): for sets without 0, E×(A) equals the sum over ratios b/a of the square of how many pairs give that ratio.
+- **Dyadic grouping** (c_48202a626854): grouping the ratios by powers of two in their multiplicity costs a factor of ⌊log₂|A|⌋+1.
+- **Neighbouring-slope count** (c_8cd1ec1866ed): for k+1 sorted positive slopes, each with m points, (k+1)m² ≤ |A+A|². This follows Solymosi's idea of adding points on adjacent lines, plus an extra step using the two outermost lines.
+- **Integer-to-rational bridge** (round 3): connects integer ratio classes to the sorted rational grid using `orderEmbOfFin`.
+- **Sign reduction and log-base conversion** (c_ed350d5b6500): reduces sets with negatives or 0 to positive sets, and converts between log conventions.
+- **Final step** (c_85729af1c6dd): the C=1 variant implies the main statement.
+
+Together these give the positive-set bound |B|⁴ ≤ 8(1+⌊log₂|B|⌋)|BB||B+B|², which matches Solymosi (2009) up to the constant.
+
+**Supporting computations** (finite ranges only, not part of the proof):
+- Exhaustive checks on all signed subsets of [−12,12]: the factor-8 bound held with smallest ratio 400/27.
+- All subsets of {1,…,16}: the slope construction passed.
+
+**Cited, not checked:** Elekes–Ruzsa and Solymosi (2009) for the C=1 result. Ford (2008) for why some log loss is unavoidable: for A={1,…,N}, |AA| ≈ N²/((log N)^0.086·(log log N)^{3/2}), so C=0 is false.
+
+**Caveats:**
+- One objection is still recorded against the slope lemma c_8cd1ec1866ed and was not answered on the board. The lemma compiled inside the passing full proof, so the objection cannot invalidate the Lean result, but it should be read and closed.
+- The truncated prover-a entry should be checked to confirm it is independent of prover-b's.
+
+**Still open, and beyond the Lean statement:** the best possible exponent C, known only to lie between about 0.086 and 1. Also open is whether C can be taken independent of K below 1; the present proof already uses C=1 for every K.

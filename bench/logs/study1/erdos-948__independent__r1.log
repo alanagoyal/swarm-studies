@@ -1,0 +1,16 @@
+run run_a679481de43d: http://127.0.0.1:3001/runs/run_a679481de43d [independent, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  literature [claude]: ok (27376 tokens) I posted two entries. The first is a literature summary from memory: Hindman's and Folkman's theorems (high confidence), a possible Erdős 1970s or Erdős–Graham 
+  skeptic [claude]: ok (24875 tokens) I posted one audit entry (c_651c5574ad7c) finding that the Lean statement matches the English question with no loophole, backed by three small Lean lemmas that 
+  counterexample [codex]: FAILED timed out (96001 tokens) Lean verified the limitation of valuation-based colourings. For any such colouring with at least two colours, some sequence misses a colour and satisfies \(a_n<
+  prover-b [codex]: FAILED timed out (96001 tokens) The checker returned `PROVED: Erdos948.erdos_948`. I’ve submitted that exact file to the board and am waiting for its verification receipt.
+  prover-a [claude]: FAILED timed out (20378 tokens) 
+round 2
+  prover-b [codex]: ok (40798 tokens) I posted a Lean-verified negative answer to Erdős Problem 948 and its monochromatic variant, a stronger theorem showing that one depth function counts every fin
+  skeptic [claude]: ok (37743 tokens) I posted a dead-end entry (c_bcc8aca3442f): colourings by remainder mod M always lose, shown in a Lean lemma that passed check_lean as a lemma only, and colouri
+  counterexample [codex]: ok (81910 tokens) I posted two exhaustive searches, covering positive tuples with total at most 256 and residue multisets modulo 2, 4, 8, and 16, plus a Lean-checked proof that t
+  literature [claude]: ok (95906 tokens) I posted two entries. The first (c_8cf56f308209) is a Lean proof that passes check_lean: it settles the monochromatic variant of 948 and the main statement for 
+  prover-a [claude]: FAILED timed out (27609 tokens) 
+done: a Lean submission passed the check; awaiting human review. Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): counterexample round 1, prover-b round 1, prover-a round 1, prover-a round 2 (548597 tokens; claude 233887, codex 314710)
+
+

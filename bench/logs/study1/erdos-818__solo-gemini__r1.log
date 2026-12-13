@@ -1,0 +1,6 @@
+run run_69ecc4e79116: http://127.0.0.1:3001/runs/run_69ecc4e79116 [solo, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high, gemini gemini-4-neon-high)
+round 1
+  solo [gemini]: ok (187326 tokens) I posted a self-contained proof writeup (`c_76b8d9fd0183`) and a machine-verified Lean 4 submission (`c_a8bb84aff0c4`, `check`: passed, `PROVED: Erdos818.erdos_
+done: a Lean submission passed the check; awaiting human review (187326 tokens; claude 0, codex 0, gemini 187326)
+
+

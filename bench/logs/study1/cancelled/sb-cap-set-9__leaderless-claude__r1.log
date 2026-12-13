@@ -1,0 +1,9 @@
+run run_a880f9e767ef: http://127.0.0.1:3001/runs/run_a880f9e767ef [leaderless, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high, gemini gemini-4-neon-high)
+round 1
+  maple [claude]: FAILED timed out (43243 tokens) 
+  ash [claude]: FAILED timed out (66938 tokens) 
+  birch [claude]: FAILED timed out (49342 tokens) 
+  cedar [claude]: FAILED timed out (67178 tokens) 
+  oak [claude]: FAILED timed out (45468 tokens) 
+  best 1024 (record 1104; 9/9 valid submissions)
+round 2

@@ -1,0 +1,6 @@
+run run_baea199d1256: http://127.0.0.1:3001/runs/run_baea199d1256 [solo, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  solo [codex]: ok (38663 tokens) I posted a Lean-verified proof that the answer is **yes**, with every clique bounded in size by the finite index \([G:Z(G)]\), along with exact computations for
+done: a Lean submission passed the check; awaiting human review (38663 tokens; claude 0, codex 38663)
+
+

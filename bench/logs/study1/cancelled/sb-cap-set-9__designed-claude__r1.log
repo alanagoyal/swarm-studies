@@ -1,0 +1,10 @@
+run run_4ad2fa34d87b: http://127.0.0.1:3001/runs/run_4ad2fa34d87b [swarm, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high, gemini gemini-4-neon-high)
+round 1
+  literature [claude]: ok (26488 tokens) I submitted a valid 1008-vector cap set (best known is 1104) and posted one board entry (c_7283544e8b4d). The entry lists the known records as I remember them, 
+  counterexample [claude]: FAILED timed out (49314 tokens) 
+  prover-a [claude]: FAILED timed out (44279 tokens) 
+  skeptic [claude]: FAILED timed out (39240 tokens) 
+  prover-b [claude]: FAILED timed out (46939 tokens) 
+  best 1057 (record 1104; 8/8 valid submissions)
+  coordinator [claude]: ok (17251 tokens) {"progress":true,"resolved":false,"summary":"Best valid score: 1057, submitted by prover-b and confirmed by the official checker. All 8 submissions this round w
+round 2

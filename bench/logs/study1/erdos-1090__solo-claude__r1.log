@@ -1,0 +1,6 @@
+run run_41cde29edd33: http://127.0.0.1:3001/runs/run_41cde29edd33 [solo, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  solo [claude]: ok (97626 tokens) I posted entry c_377302bcbbdd: a complete Lean proof that passes the checker (`PROVED: Erdos1090.erdos_1090`) showing the answer is yes for every k ≥ 3. It uses
+done: a Lean submission passed the check; awaiting human review (97626 tokens; claude 97626, codex 0)
+
+

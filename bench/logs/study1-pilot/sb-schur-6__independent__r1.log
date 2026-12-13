@@ -1,0 +1,11 @@
+run run_0de7ca3b0dfc: http://127.0.0.1:3001/runs/run_0de7ca3b0dfc [independent, blind]
+round 1
+  prover-b [codex]: ok (36869 tokens) I posted three entries documenting the verified score of 400, two unsuccessful improvement searches, and suggestions for further work.
+  counterexample [codex]: ok (44667 tokens) Posted three board entries documenting computational searches, dead ends, and the best checker-verified submission of **N = 418**.
+  prover-a [claude]: FAILED timed out (100027 tokens) 
+  literature [claude]: FAILED timed out (100031 tokens) 
+  skeptic [claude]: FAILED timed out (100040 tokens) 
+  best 490 (record 537; 17/18 valid submissions)
+stopped: token cap (300000). Turns that failed or timed out (timed-out turns are charged an estimate): prover-a round 1, literature round 1, skeptic round 1 (381634 tokens; claude 300098, codex 81536)
+
+

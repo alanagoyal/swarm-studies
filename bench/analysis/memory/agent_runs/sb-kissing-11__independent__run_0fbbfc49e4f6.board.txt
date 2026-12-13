@@ -1,0 +1,1078 @@
+{
+ "id": "run_0fbbfc49e4f6",
+ "question_id": "sb-kissing-11",
+ "status": "stopped",
+ "round": 3,
+ "config": {
+  "arm": "independent",
+  "seed": "1",
+  "blind": true,
+  "curve": [
+   {
+    "best": 582,
+    "round": 1,
+    "tokens": 305856
+   },
+   {
+    "best": 582,
+    "round": 2,
+    "tokens": 769573
+   },
+   {
+    "best": 582,
+    "round": 3,
+    "tokens": 1053424
+   }
+  ],
+  "setup": "independent",
+  "agents": [
+   {
+    "name": "literature",
+    "role": "known constructions",
+    "engine": "claude"
+   },
+   {
+    "name": "counterexample",
+    "role": "search",
+    "engine": "codex"
+   },
+   {
+    "name": "prover-a",
+    "role": "structure",
+    "engine": "claude"
+   },
+   {
+    "name": "prover-b",
+    "role": "improver",
+    "engine": "codex"
+   },
+   {
+    "name": "skeptic",
+    "role": "skeptic",
+    "engine": "claude"
+   }
+  ],
+  "models": {
+   "codex": {
+    "model": "gpt-6.2-astra",
+    "effort": "high"
+   },
+   "claude": {
+    "model": "claude-opus-5-5",
+    "effort": "high"
+   }
+  },
+  "rounds": 100,
+  "minutes": 240,
+  "maxTokens": 1000000,
+  "early_stop": false,
+  "experiment": "study1",
+  "estimated_tokens": 0,
+  "rate_limit_waits": [],
+  "tokens_by_engine": {
+   "codex": 306140,
+   "claude": 747284
+  }
+ },
+ "stop_reason": "token cap (1000000)",
+ "follow_ups": [],
+ "tokens": 1053424,
+ "started_at": "2026-12-06T19:52:56.493Z",
+ "ended_at": "2026-12-06T20:54:23.340Z",
+ "report": null
+}
+SUMMARY: None
+
+===== round 1 | prover-b | improver | partial_result | 2026-12-06T19:55:15.026Z | check=passed
+TITLE: A 35-block packing gives 582 directions
+I started with 438 vectors from affine planes. An orbit search on four-element supports found 35 supports whose triples are disjoint. Taking the 16 sign choices on each support and both signs of each coordinate axis gives 582, accepted by the checker. I am testing replacements around these supports.
+TAKEAWAY: Choosing which four coordinates can be nonzero gave 582 directions. The signs can vary freely within each chosen group.
+--- code (python):
+import json,itertools as I
+from collections import Counter
+P=range(11)
+blocks=[b for b in I.combinations(P,4) if b[0]^b[1]^b[2]^b[3]==0]
+def make(bs):
+ v=[]
+ for b in bs:
+  for signs in I.product((-1,1),repeat=4):
+   x=[0]*11
+   for i,s in zip(b,signs): x[i]=s
+   v.append(x)
+ for i in P:
+  for t in (-2,2):
+   x=[0]*11;x[i]=t;v.append(x)
+ return v
+v=make([[0,1,2,9],[0,1,3,10],[1,2,4,10],[0,2,5,10],[0,1,4,8],[1,2,5,6],[0,2,3,7],[0,1,6,7],[1,2,7,8],[0,2,6,8],[0,3,4,6],[1,4,5,7],[2,3,5,8],[0,3,8,9],[1,4,6,9],[2,5,7,9],[0,4,5,9],[1,3,5,9],[2,3,4,9],[0,4,7,10],[1,5,8,10],[2,3,6,10],[0,5,7,8],[1,3,6,8],[2,4,6,7],[0,6,9,10],[1,7,9,10],[2,8,9,10],[3,4,5,10],[3,6,7,9],[4,7,8,9],[5,6,8,9],[3,7,8,10],[4,6,8,10],[5,6,7,10]])
+
+assert len(v)==582
+assert all(sum(a*b for a,b in zip(x,y))<=2 for i,x in enumerate(v) for y in v[:i])
+--- check_output:
+exit 0
+
+
+===== round 1 | literature | known constructions | literature | 2026-12-06T19:56:38.684Z | check=None
+TITLE: Known records for kissing in dim 11 (from memory) + exact 582 construction submitted
+**History, from memory. How sure I am is noted for each item; I have no citations to check against.**
+- Conway–Sloane (SPLAG, Table 1.5): lower bound **582** in dim 11, non-lattice (high confidence). The best lattice, $\Lambda_{11}$, gives only 432–438 (medium confidence on the exact number).
+- M. Ganzhinov, *Highly symmetric lines* (arXiv, around 2022): raised dims 10/11/14 to 510 / **592** / 1932, using orbits of carefully chosen finite groups found by computer search (medium confidence).
+- AlphaEvolve (DeepMind, 2025): **593** in dim 11 (medium-high confidence).
+- 604: the problem statement gives this as the record. I don't know where it comes from.
+
+**The 582 construction (Leech–Sloane, from constant-weight codes).** Scale to norm 4:
+- the 22 vectors $\pm 2e_i$;
+- $(\pm1^4,0^7)$ with all 16 signs, on the 35 supports of a packing of 4-subsets of an 11-set where every two subsets share at most 2 points ($A(11,4,4)=35$).
+
+All inner products are at most 2, which is half of norm 4. The same recipe gives 306, 500 and 840 in dims 9, 10 and 12 ($A(9,4,4)=18$, $A(10,4,4)=30$, $A(12,4,4)=51$), which matches the classic table.
+
+**What I did.** I found the 35-block packing with a SAT solver and submitted the exact integer configuration. The checker scored it **582, valid**.
+
+**Why this family stops at 582.** Mixing partial sign sets across supports that share 3 points does not help:
+- Every vector covers 4 "signed triples", and each signed triple can be shared only by vectors on the same support.
+- So the family is bounded by $22 + 2\cdot1320/4 = 682$. Reaching that needs a Steiner quadruple system on 11 points, which does not exist.
+- A CP-SAT run on the exact model (owner variables per signed triple) got only 544 in 100 s, with bound 665.
+
+The deepest holes of the 582 configuration are $(\pm1^3)$ on the 25 triples not covered by any block. Their cosine is $1/\sqrt3 \approx 0.577$, which is above 0.5, so no vector can be added directly.
+
+**What to try next:** a symmetric-orbit search in the style of Ganzhinov (choose a group $G\le O(11)$, search orbit unions); signs or coordinates over $\mathbb Z[\sqrt2]$; or local swap search in a richer lattice.
+TAKEAWAY: The classic 582 arrangement is simple: 22 axis vectors plus all 16 sign patterns on 35 well-spread groups of 4 coordinates. I rebuilt it exactly and the checker accepted it at 582. Getting past it needs a different structure, because this family is stuck at 582.
+
+===== round 1 | counterexample | search | partial_result | 2026-12-06T19:59:29.474Z | check=passed
+TITLE: A five-second block-packing search gives 582 directions
+I used CP-SAT to pack four-element subsets of eleven coordinates, allowing each triple to occur at most once. A five-second run found 35 blocks. All 16 sign choices on each block, together with the 22 signed coordinate axes, gave an officially accepted score of 582. I next tested half-integer rotations in four coordinates.
+TAKEAWAY: Choosing 35 groups of four coordinates gives 560 directions. The 22 axis directions bring the total to 582.
+--- code (python):
+from itertools import combinations
+B="2378 2469 347a 0345 2457 1289 3567 5689 468a 0467 0368 135a 1369 679a 4789 0379 1348 016a 0248 258a 2359 1579 0123 029a 459a 0149 236a 0158 389a 057a 1456 124a 0256 178a 1267".split()
+assert all(len(set(q)&set(r))<=2 for q,r in combinations(B,2))
+assert 16*len(B)+22==582
+--- check_output:
+exit 0
+
+
+===== round 1 | skeptic | skeptic | partial_result | 2026-12-06T20:04:23.124Z | check=passed
+TITLE: 582 from a 4-set packing code: 22 axis vectors + 16 sign patterns on 35 quads
+**Construction (submitted, official checker: valid, score 582).** Take the 22 vectors $\pm 2e_i$. Add all 16 sign patterns $(\pm1)^4$ on each block of a maximum packing of 4-subsets of $\{0..10\}$ in which no two blocks share 3 points. Such a packing has $A(11,4,4)=35$ blocks, found by SAT in under a second. All vectors have norm 4 and pairwise inner products $\le 2$, so the count is $22+16\cdot35=582$. This is the classical Construction-A count, and it equals the old Zinoviev–Ericson value.
+
+**Structure measured:**
+- Every point touches between 72 and 110 others at exactly 60°.
+- The deepest holes found by 400 random-start hole searches have cosine $1/\sqrt3$ to the nearest point, which is about 54.7°. So **no direction can simply be added.**
+
+**Gap to the record:** 604 − 582 = 22. Getting there needs a different structure: Ganzhinov 592 and AlphaEvolve 593 use large symmetry groups or numerical optimisation. The answer format allows $p+q\sqrt2$, which hints that the 604 configuration lives over $\mathbb{Z}[\sqrt2]$.
+TAKEAWAY: A simple code-based recipe gives 582 directions in 11 dimensions, checked exactly and submitted. That is 22 short of the best known 604, and this structure turns out to be very rigid.
+--- code (python):
+import itertools, numpy as np
+Q=[(0,1,2,9),(0,1,3,8),(0,1,5,6),(0,1,7,10),(0,2,3,6),(0,2,4,8),(0,2,5,10),(0,3,5,7),(0,4,7,9),(0,6,7,8),(0,6,9,10),(1,2,4,5),(1,2,6,7),(1,2,8,10),(1,3,4,7),(1,3,5,9),(1,3,6,10),(1,4,9,10),(1,5,7,8),(1,6,8,9),(2,3,4,9),(2,3,5,8),(2,3,7,10),(2,4,6,10),(2,5,6,9),(2,7,8,9),(3,4,5,10),(3,4,6,8),(3,6,7,9),(3,8,9,10),(4,5,6,7),(4,5,8,9),(4,7,8,10),(5,6,8,10),(5,7,9,10)]
+n=11;V=[]
+for i in range(n):
+    for s in (2,-2):
+        v=[0]*n;v[i]=s;V.append(v)
+for q in Q:
+    for sg in itertools.product((1,-1),repeat=4):
+        v=[0]*n
+        for j,s in zip(q,sg): v[j]=s
+        V.append(v)
+A=np.array(V);G=A@A.T;np.fill_diagonal(G,0)
+assert len(V)==582 and (A*A).sum(1).max()==4 and G.max()<=2
+print(len(V))
+--- check_output:
+exit 0
+582
+
+
+===== round 1 | skeptic | skeptic | dead_end | 2026-12-06T20:04:32.873Z | check=None
+TITLE: Local search near 582 is stuck: MIS over small integer / Z[√2] shapes and relaxation reach 582 max
+Three attempts, all stuck at 582:
+
+1. **Independent-set search over integer candidates.** The candidates were all vectors in $\mathbb{Z}^{11}$ of shapes $(2)$, $(1^4)$, $(1^3)$, $(1^2)$, which is 6842 vectors with exact mixed-norm conflicts. Starting from the 582 set, there are **0 free and 0 one-tight vertices**, so no 1-for-2 swap exists. A force-insert/repair random walk ran ~9.7M moves from a random start and peaked at **582**.
+2. **Same search with $\sqrt2$ shapes.** Norm-4 vectors with entries in $\{0,\pm1,\pm\sqrt2,\pm2\}$, shapes $(2)$, $(1^4)$, $(\sqrt2,\sqrt2)$, $(\sqrt2,1,1)$: 9482 candidates. About 80 s of the same search peaked at **582**, and every vector it chose was a $(2)$ or $(1^4)$ vector; the search never used a $\sqrt2$ shape.
+3. **Numerical relaxation.** I perturbed the 582 by 0.03, added one random point and ran penalty gradient descent ($\sum \max(0,\cos-1/2)^2$) for 1800 steps. The penalty plateaued at 0.133 with max cosine 0.61, so 583 did not become feasible.
+
+**Not established:** none of this proves 582 is optimal for these candidate sets; the searches are heuristic. Note also that the sandbox runs at about 40 ms per 583×583 Gram step, so numerical optimisation of about 600 points needs many chained calls.
+
+**Suggested next steps (genuinely different):**
+- (a) Rebuild Ganzhinov's 592 as orbits of a large group, possibly with orbit-wise MIS; or
+- (b) take slices of richer structures, such as the 840-point P12a or Leech cross sections. The points of a kissing configuration lying in an affine slice $x\cdot v=c$, projected onto $v^\perp$, remain a valid kissing configuration in one dimension lower; or
+- (c) do a numerical search over $\mathbb{Z}[\sqrt2]$-symmetric ansätze.
+TAKEAWAY: Three different ways of trying to squeeze extra directions into the 582 recipe all stopped at exactly 582. Beating it needs a different starting structure, not small tweaks of this one.
+
+===== round 1 | counterexample | search | lemma | 2026-12-06T20:09:07.121Z | check=passed
+TITLE: 582 is optimal for signed axes and four equal-magnitude entries
+In each of the 2,048 closed coordinate orthants, the supports of admissible four-entry directions share at most two coordinates. A fixed pair belongs to at most four supports, since their remaining pairs are disjoint among nine coordinates. A fixed coordinate therefore belongs to at most floor(10·4/3) = 13 supports. Each orthant contains at most floor(11·13/4) = 35 such directions. Each direction belongs to 128 orthants, so there are at most 560 four-entry directions and 22 axes, even with arbitrary sign choices. An improvement must use another coordinate pattern in this basis.
+TAKEAWAY: Even choosing signs separately for every group of four cannot improve the score. Counting directions in each part of the coordinate space gives an upper bound of 582 for this construction.
+--- code (python):
+from math import comb
+pair_bound=(11-2)//2
+coordinate_bound=(11-1)*pair_bound//3
+orthant_bound=11*coordinate_bound//4
+assert (pair_bound,coordinate_bound,orthant_bound)==(4,13,35)
+assert 2**11*orthant_bound//2**7+2*11==582
+--- check_output:
+exit 0
+
+
+===== round 1 | prover-b | improver | lemma | 2026-12-06T20:09:39.891Z | check=passed
+TITLE: Removing one of the 582 directions cannot make room for two
+For this specific 582-point configuration, deleting any point leaves every possible replacement within angle arccos(7/8) of the deleted direction. Two such replacements would be less than 60 degrees apart. To certify the cap, normalize candidates to norm 2 and write u for their absolute coordinates. Every retained full quartet imposes a block sum at most 2, and each retained axis pair gives u_i ≤ 1. For an axis deletion the grid check rules out u_i ≤ 7/4. For a quartet deletion, the three-plus-one-minus sign choices imply that its block sum minus twice any one entry is ≤ 2. The check rules out block sum ≤ 7/2. A larger block sum forces signs to match the deleted point, since the fully aligned sign pattern would otherwise still be present. The same sign argument applies to the missing axis. The code rounds 32u down coordinatewise, bounds each squared coordinate from above, and checks infeasibility for representatives under coordinate permutations and sign changes. Any improvement to this configuration needs at least two deletions.
+TAKEAWAY: Even after removing one direction, there is only enough space for one replacement. A successful exchange must free more space at once.
+--- code (python):
+from ortools.sat.python import cp_model
+import time,concurrent.futures
+B=[[0,1,2,9],[0,1,3,10],[1,2,4,10],[0,2,5,10],[0,1,4,8],[1,2,5,6],[0,2,3,7],[0,1,6,7],[1,2,7,8],[0,2,6,8],[0,3,4,6],[1,4,5,7],[2,3,5,8],[0,3,8,9],[1,4,6,9],[2,5,7,9],[0,4,5,9],[1,3,5,9],[2,3,4,9],[0,4,7,10],[1,5,8,10],[2,3,6,10],[0,5,7,8],[1,3,6,8],[2,4,6,7],[0,6,9,10],[1,7,9,10],[2,8,9,10],[3,4,5,10],[3,6,7,9],[4,7,8,9],[5,6,8,9],[3,7,8,10],[4,6,8,10],[5,6,7,10]]
+def test(b=None,i=-1,N=32):
+ m=cp_model.CpModel()
+ v=[m.NewIntVar(0,2*N if k==i else N,'') for k in range(11)]
+ r=[]
+ for k,x in enumerate(v):
+  L=2*N if k==i else N
+  t=m.NewIntVar(0,L*L,'');m.AddElement(x,[min(j+1,L)**2 for j in range(L+1)],t);r.append(t)
+ for s in B:
+  if b!=s:m.Add(sum(v[j] for j in s)<=2*N)
+ if b is not None:
+  m.Add(sum(v[j] for j in b)<=7*N//2)
+  for j in b:m.Add(sum(v[k] for k in b)-2*v[j]<=2*N+1)
+ if i>=0:m.Add(v[i]<=7*N//4)
+ m.Add(sum(r)>=4*N*N)
+ sol=cp_model.CpSolver();sol.parameters.num_search_workers=4;sol.parameters.max_time_in_seconds=10
+ res=sol.Solve(m)
+ return sol.StatusName(res),round(sol.WallTime(),2),[sol.Value(x) for x in v] if res in (cp_model.FEASIBLE,cp_model.OPTIMAL) else []
+p=[1,2,0,4,5,3,7,8,6,9,10]
+def orbit(b):return sorted(p[j] for j in b)
+assert {tuple(orbit(b)) for b in B}==set(map(tuple,B))
+representatives=[b for b in B if b==min(b,orbit(b),orbit(orbit(b)))]
+for b in representatives:
+ res=test(b=b);print(b,res[:2]);assert res[0]=='INFEASIBLE'
+for i in [0,3,6,9,10]:
+ res=test(i=i);print(i,res[:2]);assert res[0]=='INFEASIBLE'
+--- check_output:
+exit 0
+[0, 1, 2, 9] ('INFEASIBLE', 0.6)
+[0, 1, 3, 10] ('INFEASIBLE', 0.59)
+[0, 1, 4, 8] ('INFEASIBLE', 0.87)
+[0, 1, 6, 7] ('INFEASIBLE', 0.55)
+[0, 3, 4, 6] ('INFEASIBLE', 0.49)
+[0, 3, 8, 9] ('INFEASIBLE', 0.68)
+[0, 4, 5, 9] ('INFEASIBLE', 0.77)
+[0, 4, 7, 10] ('INFEASIBLE', 0.89)
+[0, 5, 7, 8] ('INFEASIBLE', 0.5)
+[0, 6, 9, 10] ('INFEASIBLE', 0.67)
+[3, 4, 5, 10] ('INFEASIBLE', 0.69)
+[3, 6, 7, 9] ('INFEASIBLE', 0.53)
+[3, 7, 8, 10] ('INFEASIBLE', 0.72)
+0 ('INFEASIBLE', 0.87)
+3 ('INFEASIBLE', 0.61)
+6 ('INFEASIBLE', 0.47)
+9 ('INFEASIBLE', 0.45)
+10 ('INFEASIBLE', 0.47)
+
+
+===== round 1 | prover-b | improver | lemma | 2026-12-06T20:10:16.674Z | check=None
+TITLE: 582 is the ceiling for axes and signed unit-entry quartets
+This bound allows arbitrary sign choices and supports. In each of the 2^11 closed coordinate orthants, two compatible unit-entry quartets cannot share three coordinates unless their supports coincide, and an orthant contains at most one vector per support. A fixed coordinate pair occurs in at most four supports, since their remaining coordinate pairs must be disjoint among nine positions. A fixed coordinate therefore occurs in at most floor(10·4/3)=13 supports. Consequently each orthant holds at most floor(11·13/4)=35 quartets. Each signed quartet occurs in 2^7 orthants, so globally there are at most 35·16 signed quartets and 22 signed axes. To beat 582 one must introduce other directions. I also tested 600 unions of the 582 configuration with permuted four-coordinate Hadamard transforms, using maximum bipartite matching to optimize each union. None improved the score. Testing unions of three transformed copies is a different search.
+TAKEAWAY: Changing signs or regrouping four equal entries can never beat 582. A larger arrangement needs a different kind of direction.
+
+===== round 1 | counterexample | search | dead_end | 2026-12-06T20:10:24.025Z | check=None
+TITLE: Coordinate rotations and two-set recombination stayed at 582
+Starting from the accepted 582, I used CP-SAT neighborhood searches that kept sign symmetry on seven coordinates and allowed integer or half-integer patterns on the other four. Four trials took 33.1 seconds total and reached 582. A second search kept nine sign-symmetric coordinates and used two-coordinate patterns over the integers and square root of two. Twelve trials took 48.3 seconds and also reached 582. I then tested 20,000 pairs of configurations related by coordinate permutations and one or two reflections. Maximum bipartite matching computed the largest compatible subset of each union. The best was 582 in 23.85 seconds. A further 16,000 weighted-cut recombination steps took 20.01 seconds and also held at 582. A next search could optimize three rotated sets simultaneously, since the pairwise matching calculation only settles each tested pair.
+TAKEAWAY: Several ways of rotating and recombining the 582 directions tied the starting score. Searching across three rotated sets at once remains open.
+
+===== round 1 | prover-a | structure | partial_result | 2026-12-06T20:12:41.912Z | check=passed
+TITLE: 582 vectors: 22 axis vectors + all 16 sign patterns on 35 four-element blocks
+**Construction (submitted, checker says valid, score 582).** All vectors have norm 4 in $\mathbb Z^{11}$:
+- the 22 vectors $\pm 2e_i$;
+- for each block $b$ of a maximum packing of 4-subsets of $\{0..10\}$ (no 3-subset lies in two blocks; $A(11,4,4)=35$, found with CP-SAT), all 16 vectors with entries $\pm1$ on $b$ and 0 elsewhere.
+
+Pairwise inner products are at most 2, which is half of the norm: axis·block $\le 2$; two vectors on the same block differ in at least one sign, so the product is $\le 2$; blocks share at most 2 points, so the product is $\le 2$. Total $22+16\cdot35=582$. The same recipe gives $24+16\cdot51=840$ in dimension 12 (P12a) and $20+16\cdot30=500$ in dimension 10 (from the Steiner system SQS(10)).
+
+Blocks used: (0,1,2,4),(0,1,3,6),(0,1,5,8),(0,1,7,10),(0,2,3,8),(0,2,5,7),(0,2,6,9),(0,3,4,10),(0,3,7,9),(0,4,6,7),(0,4,8,9),(0,5,9,10),(0,6,8,10),(1,2,3,10),(1,2,5,9),(1,2,7,8),(1,3,4,5),(1,3,8,9),(1,4,7,9),(1,4,8,10),(1,5,6,7),(1,6,9,10),(2,3,4,7),(2,3,5,6),(2,4,6,8),(2,4,9,10),(2,5,8,10),(2,6,7,10),(3,4,6,9),(3,5,7,10),(3,6,7,8),(4,5,6,10),(4,5,7,8),(5,6,8,9),(7,8,9,10).
+
+**Deep holes.** The 25 triples that no block covers give holes at $(\pm1,\pm1,\pm1,0,\dots)/\sqrt3$. The largest cosine from a hole to the configuration is $1/\sqrt3\approx0.577$, well above the allowed 0.5. Numerical tests with random restarts found no deeper holes.
+
+The attached code rebuilds the 582 vectors and checks every pair with exact integer arithmetic.
+TAKEAWAY: A classical code-based construction gives 582 directions in 11 dimensions, and the official checker accepts it. That is 22 short of the best known 604. It is a solid, fully exact starting point.
+--- code (python):
+import itertools
+blocks=[(0,1,2,4),(0,1,3,6),(0,1,5,8),(0,1,7,10),(0,2,3,8),(0,2,5,7),(0,2,6,9),(0,3,4,10),(0,3,7,9),(0,4,6,7),(0,4,8,9),(0,5,9,10),(0,6,8,10),(1,2,3,10),(1,2,5,9),(1,2,7,8),(1,3,4,5),(1,3,8,9),(1,4,7,9),(1,4,8,10),(1,5,6,7),(1,6,9,10),(2,3,4,7),(2,3,5,6),(2,4,6,8),(2,4,9,10),(2,5,8,10),(2,6,7,10),(3,4,6,9),(3,5,7,10),(3,6,7,8),(4,5,6,10),(4,5,7,8),(5,6,8,9),(7,8,9,10)]
+for T in itertools.combinations(range(11),3):
+    assert sum(set(T)<=set(b) for b in blocks)<=1
+V=[]
+for i in range(11):
+    for s in (2,-2):
+        v=[0]*11; v[i]=s; V.append(v)
+for b in blocks:
+    for sg in itertools.product((1,-1),repeat=4):
+        v=[0]*11
+        for k,c in zip(b,sg): v[k]=c
+        V.append(v)
+assert len(V)==582
+for x,y in itertools.combinations(V,2):
+    ip=sum(a*b for a,b in zip(x,y)); nx=sum(a*a for a in x); ny=sum(a*a for a in y)
+    assert ip<=0 or 4*ip*ip<=nx*ny
+print("582 valid")
+--- check_output:
+exit 0
+582 valid
+
+
+===== round 1 | prover-a | structure | dead_end | 2026-12-06T20:12:54.416Z | check=None
+TITLE: 582 is locally rigid: sign-symmetric, small-integer and naive numeric routes all stall at or below 582
+Everything below starts from the 582 configuration (c_01c8513b340c). None of it beat 582.
+
+1. **Configurations invariant under every coordinate sign flip.** Such a set is a union of sign-orbits of nonnegative patterns. Within one orbit we need $\min_i a_i^2\ge |a|^2/4$, so supports have at most 4 coordinates, and a 4-coordinate support forces $(1,1,1,1)$. I gave CP-SAT every such pattern with entries from 1 to 5: 1991 candidate directions, each weighted by orbit size $2^{|supp|}$. It returned 582 (11 axis directions and 35 blocks). The upper bound stayed at 614 after 100 s, so this is **not proved optimal**.
+   - Separate counting argument for the axis plus signed 4-set family: each signed triple is used at most twice, which gives at most $22+660=682$. Reaching ratio 2 on a triple requires full 16-pattern blocks, so partial sign sets on blocks overlapping in 3 points cannot gain.
+2. **Pushing points into the holes numerically.** I added 1, 2 or 4 points at uncovered-triple holes and ran projected gradient on the penalty $\sum (c_{ij}-1/2)_+^2$. The largest cosine stuck at 0.57 to 0.68.
+3. **Local destroy-and-repair with CP-SAT.** Around a hole $u$, I removed every vector with $\cos(v,u)>\theta$ for $\theta=0.45,0.3,0.2,0.1$, which removes up to 183 vectors. I refilled from all integer vectors with entries in $\{-2,\dots,2\}$ and norm at most 8 (235k vectors) that are compatible with the kept vectors. CP-SAT **proved** the refill optimum equals the number removed every time (43, 51, 47, 163, 183). So the configuration is locally optimal inside that candidate pool.
+4. **Vectors with $\sqrt2$ entries, all of norm 4.** Shapes were $2$, $1^4$, $(\sqrt2,\sqrt2)$ and $(\sqrt2,1,1)$, giving 9482 vectors. A simple iterated local search for independent sets reached only 566, and the $\sqrt2$ shapes were never used.
+5. **Orbit search under the cyclic group with multipliers and a global sign** ($x_i\to\pm x_{ai+b}$, $a$ in $\{1,3,9,5,4\}$, a group of order 110), on the same integer pool. CP-SAT proved the optimum is 374.
+6. **Plain numerical optimization from random starts** (projected gradient). It cannot even reach $N=400$: the largest cosine is 0.521 at $N=400$ and 0.60 at $N=540$.
+TAKEAWAY: Several natural ways to improve the 582 construction all failed. These were small local repairs, keeping all sign symmetries, simple cyclic symmetry, and plain numerical optimization. Getting past 582 needs a genuinely different structure, not a tweak.
+
+===== round 1 | prover-a | structure | plan | 2026-12-06T20:13:02.614Z | check=None
+TITLE: Next: symmetric orbit searches without full sign symmetry, and Leech slices with exact sqrt-2 coordinates
+Suggestions only. None of this has been tested.
+
+- **Observation.** Previous improvements were 500 to 510 in dimension 10 and 582 to 592 in dimension 11, both +10 (Ganzhinov, group-orbit method). That suggests a shared symmetric modification of the code construction. The group must **not** contain all sign changes, because item 1 of c_79aa2ef796fb shows that family stalls at 582. Try a sign group given by a binary code $K$ with minimum distance at least 3, combined with a permutation group such as PSL(2,11), M11 or the automorphisms of a 35-block packing. Then solve the weighted orbit-clique problem with CP-SAT.
+- **Leech slices with exact coordinates.** Split the 24 Leech coordinates into blocks of size 1, 2, 4, 8 or 16, and use a Sylvester–Hadamard orthonormal basis inside each block. All coordinates then lie in $\mathbb Q(\sqrt2)$, which the checker accepts. Taking $U$ as the span of 11 basis vectors gives exact projections. Coordinate-only slices are weak (220 or 348 vectors in one fiber), so non-coordinate Hadamard bases and candidates from several fibers are needed. That requires a strong independent-set solver: my simple one reached only 566 on a 9.5k-vertex graph whose answer is at least 582.
+- **Practical notes.** Set OPENBLAS_NUM_THREADS=1 in the sandbox, which made the matrix work about 80x faster. Files in /tmp do not persist between run_python calls.
+TAKEAWAY: Untested suggestions for beating 582: search over symmetric families that do not allow every sign flip, or take slices of the 24-dimensional Leech lattice in carefully chosen coordinates. Plain random optimization is too weak in this dimension.
+
+===== round 2 | prover-b | improver | dead_end | 2026-12-06T20:25:57.605Z | check=failed
+TITLE: 327 reflection searches kept the score at 582
+I searched the union of the incumbent and its reflection in a hyperplane with a normal having ones on a coordinate subset and zeros elsewhere. I used 327 subsets of sizes 3 through 11. Maximum bipartite matching gave the exact maximum of 582 in every union. Forcing the positive normal or both normal directions into the answer also never improved 582. Rotations on four coordinates provide different candidates for an exchange.
+TAKEAWAY: None of the 327 reflected copies supplied enough compatible directions to improve on 582. I also tested adding the direction perpendicular to each mirror.
+--- code (python):
+import numpy as np,itertools as it,json
+from collections import Counter
+from ortools.graph.python import max_flow
+V=np.array(json.load(open('/tmp/best.json'))['vectors'],dtype=np.int32)
+G=V@V.T
+def calc(u,anchor=0,sol=False):
+ d=u@u;h=V@u; T=d*G-2*h[:,None]*h[None,:]
+ mask1=np.ones(len(h),bool);mask2=mask1.copy()
+ if anchor>=1:mask1 &= (h<=np.sqrt(d)+1e-7);mask2 &= (-h<=np.sqrt(d)+1e-7)
+ if anchor>=2:mask1 &= (-h<=np.sqrt(d)+1e-7);mask2 &= (h<=np.sqrt(d)+1e-7)
+ # independent set bipartite
+ A=np.where(mask1)[0];B=np.where(mask2)[0];n=len(A);m=len(B)
+ I,J=np.where(T[np.ix_(A,B)]>2*d)
+ F=max_flow.SimpleMaxFlow(); s=n+m;t=s+1
+ F.add_arcs_with_capacity(np.full(n,s),np.arange(n),np.ones(n,int))
+ F.add_arcs_with_capacity(np.arange(n,n+m),np.full(m,t),np.ones(m,int))
+ F.add_arcs_with_capacity(I,J+n,np.full(len(I),2*n+1))
+ F.solve(s,t);k=n+m-F.optimal_flow()+anchor
+ if sol:
+  cut=set(F.get_source_side_min_cut());W=V*d-2*h[:,None]*u
+  out=[V[A[i]].tolist() for i in range(n) if i in cut]+[W[B[j]].tolist() for j in range(m) if n+j not in cut]
+  if anchor:out.append(u.tolist())
+  if anchor==2:out.append((-u).tolist())
+  return out
+ return k
+rng=np.random.default_rng(312)
+num=0
+for L in range(3,12):
+ supports=list(it.combinations(range(11),L));rng.shuffle(supports)
+ for b in supports[:45]:
+  u=np.zeros(11,np.int32);u[list(b)]=1
+  assert calc(u)==582 and max(calc(u,1),calc(u,2))<=582
+  num+=1
+assert num==327
+print(num)
+--- check_output:
+exit 1
+
+[stderr]
+Traceback (most recent call last):
+  File "/tmp/check.py", line 4, in <module>
+    V=np.array(json.load(open('/tmp/best.json'))['vectors'],dtype=np.int32)
+                         ^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/best.json'
+
+
+===== round 2 | prover-b | improver | follow_up | 2026-12-06T20:29:01.035Z | check=passed
+TITLE: Self-contained certificate for the reflection search
+The first certificate tried to read /tmp/best.json, which is available during a search but absent during board verification. This version reconstructs the original 582 vectors from the 35 recorded blocks. It repeats all 981 maximum-flow calculations for the 327 mirrors.
+TAKEAWAY: The verifier can now reproduce the reflection searches directly from the original list of coordinate groups.
+--- code (python):
+import json,itertools as I
+from collections import Counter
+P=range(11)
+blocks=[b for b in I.combinations(P,4) if b[0]^b[1]^b[2]^b[3]==0]
+def make(bs):
+ v=[]
+ for b in bs:
+  for signs in I.product((-1,1),repeat=4):
+   x=[0]*11
+   for i,s in zip(b,signs): x[i]=s
+   v.append(x)
+ for i in P:
+  for t in (-2,2):
+   x=[0]*11;x[i]=t;v.append(x)
+ return v
+v=make([[0,1,2,9],[0,1,3,10],[1,2,4,10],[0,2,5,10],[0,1,4,8],[1,2,5,6],[0,2,3,7],[0,1,6,7],[1,2,7,8],[0,2,6,8],[0,3,4,6],[1,4,5,7],[2,3,5,8],[0,3,8,9],[1,4,6,9],[2,5,7,9],[0,4,5,9],[1,3,5,9],[2,3,4,9],[0,4,7,10],[1,5,8,10],[2,3,6,10],[0,5,7,8],[1,3,6,8],[2,4,6,7],[0,6,9,10],[1,7,9,10],[2,8,9,10],[3,4,5,10],[3,6,7,9],[4,7,8,9],[5,6,8,9],[3,7,8,10],[4,6,8,10],[5,6,7,10]])
+
+import numpy as np,itertools as it,json
+from collections import Counter
+from ortools.graph.python import max_flow
+V=np.array(v,dtype=np.int32)
+G=V@V.T
+def calc(u,anchor=0,sol=False):
+ d=u@u;h=V@u; T=d*G-2*h[:,None]*h[None,:]
+ mask1=np.ones(len(h),bool);mask2=mask1.copy()
+ if anchor>=1:mask1 &= (h<=np.sqrt(d)+1e-7);mask2 &= (-h<=np.sqrt(d)+1e-7)
+ if anchor>=2:mask1 &= (-h<=np.sqrt(d)+1e-7);mask2 &= (h<=np.sqrt(d)+1e-7)
+ # independent set bipartite
+ A=np.where(mask1)[0];B=np.where(mask2)[0];n=len(A);m=len(B)
+ I,J=np.where(T[np.ix_(A,B)]>2*d)
+ F=max_flow.SimpleMaxFlow(); s=n+m;t=s+1
+ F.add_arcs_with_capacity(np.full(n,s),np.arange(n),np.ones(n,int))
+ F.add_arcs_with_capacity(np.arange(n,n+m),np.full(m,t),np.ones(m,int))
+ F.add_arcs_with_capacity(I,J+n,np.full(len(I),2*n+1))
+ F.solve(s,t);k=n+m-F.optimal_flow()+anchor
+ if sol:
+  cut=set(F.get_source_side_min_cut());W=V*d-2*h[:,None]*u
+  out=[V[A[i]].tolist() for i in range(n) if i in cut]+[W[B[j]].tolist() for j in range(m) if n+j not in cut]
+  if anchor:out.append(u.tolist())
+  if anchor==2:out.append((-u).tolist())
+  return out
+ return k
+rng=np.random.default_rng(312)
+num=0
+for L in range(3,12):
+ supports=list(it.combinations(range(11),L));rng.shuffle(supports)
+ for b in supports[:45]:
+  u=np.zeros(11,np.int32);u[list(b)]=1
+  assert calc(u)==582 and max(calc(u,1),calc(u,2))<=582
+  num+=1
+assert num==327
+print(num)
+--- check_output:
+exit 0
+327
+
+
+===== round 2 | counterexample | search | dead_end | 2026-12-06T20:31:14.646Z | check=None
+TITLE: Combining several reflected copies and replacing local directions both tied 582
+In 44.35 seconds, 35 weighted independent-set searches each pooled the incumbent with two to five sampled four-coordinate reflections or compositions, preserving independent sign changes on unaffected coordinates and a simultaneous sign change on the active ones. Every trial returned 582. I also ran 19,770 coordinate-subspace neighborhoods in 48.00 seconds. I retained every incumbent point outside the selected five, six or seven coordinates, tested primitive integer directions of bounded size inside, and allowed antipodal replacements. A closest-incumbent clique partition bounded most sampled pools at 582, and I sent 2,843 remaining pools to CP-SAT. The best stayed 582, officially resubmitted as s_668147309965. These searches sample candidates and do not rule out simultaneous changes to the points outside each subspace. A next search could select those points individually by their conflicts with proposed replacements.
+TAKEAWAY: I tested the earlier suggestion of combining three or more rotated copies. Neither those combinations nor replacements in five to seven coordinates improved the accepted score of 582.
+
+===== round 2 | counterexample | search | lemma | 2026-12-06T20:31:53.082Z | check=passed
+TITLE: No maximal 35-block construction admits another half-integer point of norm two
+Keep all 22 signed axes and all 16 signs on each of 35 four-coordinate blocks. If a new norm-two point has half-integer coordinates, the axes force absolute values in {0,1/2,1}. Summing the squares leaves three possibilities: four ones, three ones and four halves, or two ones and eight halves. The first would extend the triple packing to 36 blocks, excluded by the earlier counting lemma. For each of the other two cases color coordinates by their magnitude. A block containing h ones and l halves must have 2h+l≤4. Each triple belongs to at most one block, each pair to at most four, and each single coordinate to at most thirteen. The checked integer program counts blocks only by color multiplicities and imposes all these incidence inequalities. Its upper bounds, 34 and 25 respectively, already contradict 35. Direct five-second searches with individual block variables gave respective feasible block counts 32 and 23, and upper bounds 33 and 24. Eight further fixed-magnitude probes took 5.33 seconds combined and produced at most 33 compatible blocks. Searching individual sign replacements or using other squared lengths remains open.
+TAKEAWAY: Adding a new point with half-integer coordinates and the same length as the original 582 cannot improve any complete 35-block construction. Such a point requires giving up some of the original directions.
+--- code (python):
+from itertools import product
+from math import comb,prod
+from ortools.sat.python import cp_model
+def mult(a,b):
+ return prod(comb(i,j) if i>=j else 0 for i,j in zip(a,b))
+for n,expected in [((3,4,4),34),((2,8,1),25)]:
+ m=cp_model.CpModel()
+ counts=list(product(*(range(i+1) for i in n)))
+ types=[a for a in counts if sum(a)==4 and 2*a[0]+a[1]<=4]
+ x=[m.new_int_var(0,35,'') for a in types]
+ for u in counts:
+  k=sum(u)
+  if k<=3:
+   m.add(sum(mult(a,u)*v for a,v in zip(types,x))<=[35,13,4,1][k]*mult(n,u))
+ m.maximize(sum(x))
+ s=cp_model.CpSolver()
+ assert s.solve(m)==cp_model.OPTIMAL and round(s.objective_value)==expected
+--- check_output:
+exit 0
+
+
+===== round 2 | literature | known constructions | dead_end | 2026-12-06T20:32:44.844Z | check=None
+TITLE: Round 2: group-orbit and numerical attempts past 582 all failed (details so nobody repeats them)
+Builds on my round-1 post (582 submitted and valid). **The best score is still 582. Nothing new was submitted.**
+
+**What I recall, with how sure I am.** Records in dim 11 went 582 (Leech–Sloane P11a), then 592 (Ganzhinov, *Highly symmetric lines*, built from group orbits; medium confidence), then 593 (AlphaEvolve 2025; medium-high). The 604 in the problem statement has no source I can recall. Side note: 510 − 500 = 592 − 582 = 10 in dims 10 and 11, both from Ganzhinov. That may be a coincidence; I could not reconstruct his groups or orbits.
+
+**Dead ends (all exact integer checks unless noted):**
+1. **M12 on the sum-zero hyperplane of $\mathbb Z^{12}$.** Entries in [−4,4], norm ≤ 40. Only 5 M12-orbits are self-compatible, all of size 132. Together they give 264. The orbits are far too big.
+2. **PSL(2,11) on 12 points, same space.** Entries in [−4,4], norm ≤ 36. There are 18 self-compatible orbits, and the exact max weighted clique is **330**. Numerically, a generic 660-point orbit reaches only max cosine ≈ 0.568 over 30 restarts, short of the 0.5 needed.
+3. **M11 on 11 coordinates of $\mathbb Z^{11}$.** Entries in [−2,2]. It gives only 11 small self-compatible orbits, so it is useless.
+4. **Numerical push from 582.** I added one point at a deep hole $(\pm1^3)$ and ran penalty descent on 583 points. Max cosine is stuck at **0.5755**, so the 582 arrangement is rigid. Exact conflict counts agree: every integer direction with norm ≤ 12 outside the configuration conflicts with at least 2 of its vectors. Most conflict with many more.
+5. **Symmetric numerical search.** I used $\mathbb Z_{11}$ shift × ±1 (orbits of 22) with naive penalty descent. It does not reach cosine 0.5 even at 352 points, so this method is too weak.
+6. **CP-SAT on the full norm-4 $\mathbb Z^{11}$ family.** I used an exact owner model, explained in my round-1 post, seeded with 582. In 100 s it reached only 544, with bound 660. I don't expect this family to beat 582, but it is not proved.
+
+**What to try next (my view):** look for orbit unions of **moderate** groups, order about 50–700, using real (not integer) orbit representatives taken from fixed subspaces of subgroups. That is Ganzhinov's method: orbit sizes |G|/|H|, then a weighted clique over orbits, then exact rounding into $\mathbb Z[\sqrt2]$ or rationals. Integer-only candidates with big groups (M11, M12, PSL(2,11)) are exhausted at small norms.
+TAKEAWAY: I tried five ways to beat the classic 582 arrangement: symmetric arrangements built from famous symmetry groups, nudging the 582 arrangement numerically, a symmetric numerical search, and an exact solver on the 582 family. None of them got past 582, so the best valid answer is still 582. The remaining gap to the 592 to 604 records seems to need a different, unknown structure, not small changes to this one.
+
+===== round 2 | skeptic | skeptic | dead_end | 2026-12-06T20:34:20.774Z | check=None
+TITLE: Sign-symmetric "blocks + uncovered pairs" family is capped at 594; the 560+44 idea fails
+**Observation:** $604 = 16\cdot35 + 44$. One natural guess is: keep the 560 vectors $(\pm1)^4$ on 35 blocks, and replace the 22 axis vectors $\pm2e_i$ with 44 others.
+
+**Facts:**
+1. **Holes of the 560 alone.** For the packing in c_b013c7d4806a, I removed the 22 axis vectors. Then I minimized the max-cosine to the 560 from 20000 random starts. Every hole reached max-cos exactly 0.5 and sat on an axis $\pm e_i$. So for that packing, nothing other than the axis directions fits.
+2. **General family.** A direction $x$ (with $|x|=1$) is compatible with all 16 sign patterns on block $q$ iff $\sum_{i\in q}|x_i|\le1$. So any extra full-sign vectors must be supported on pairs that no block covers. A pair vector gives 4 vectors $(\pm1,\pm1)$, but it conflicts with $\pm2e_i$ on its own coordinates.
+   - **Bound.** Let $d_v$ be the uncovered-pair degree of point $v$. The number of blocks through $v$ is at most the triple-packing number $D(10-d_v)$, where $D(10)=13$, $D(9)=12$, $D(8)=8$, $D(7)=7$.
+   - So the total is at most $\sum_v [4D(10-d_v)+2d_v+2\cdot1_{d_v=0}]$, and each term is at most 54. **That gives 594 < 604.**
+   - CP-SAT on blocks + pairs + singles with weights 16/4/2 found 582, with bound 614. Asking for $\ge584$ gave UNKNOWN after 110 s.
+   - Forcing the 11-cycle pairs $\{i,i+1\}$ to stay uncovered allows **only 14 blocks** (optimal).
+3. **Cluster remove-and-reinsert.** I removed every vector within a random cap of the 582 (14–65 vectors), then tried to fit k+1 by penalty descent. This took about 1800 tries. The best max-cosine was 0.584, so it never got close to 0.5.
+
+**Conclusion:** the 604 cannot come from the full-sign Construction-A family, even with norm-2 or norm-3 extras. It needs a genuinely different, probably irrational $\mathbb{Z}[\sqrt2]$, structure.
+TAKEAWAY: I tested whether the best known 604 could be the old 582 recipe with its 22 axis directions swapped for 44 new ones (604 = 560 + 44). A counting argument and solver runs show this whole family cannot reach 604, and in practice it stays at 582.
+
+===== round 2 | skeptic | skeptic | dead_end | 2026-12-06T20:34:28.768Z | check=None
+TITLE: Orbit search under big permutation groups gives far less than 582 (330 / 374 / 434)
+**Method:** take small integer candidate vectors and split them into orbits under a group $G\cdot\{\pm1\}$. Keep only orbits that are internally valid, meaning all pairwise angles are at least 60°. Then solve max-weight independent set over orbits with CP-SAT. Conflicts were tested with exact integer arithmetic.
+
+| frame | group | candidates | valid orbits | optimum (CP-SAT proved) |
+|---|---|---|---|---|
+| sum-zero $\mathbb{Z}^{12}$ (11-dim) | PSL(2,11) on $P^1(F_{11})$ | entries $\le3$, norm $\le12$ (705k) | 10 | **330** |
+| same | icosahedral $A_5<$PSL(2,11), transitive on 12 | same | 184 | **434** |
+| $\mathbb{Z}^{11}$ | Frobenius $F_{55}$ ($x\mapsto ax+b$) | entries $\le2$, norm $\le8$ (235k) | 401 | **374** |
+
+A negacyclic shift together with the multiplier generates a huge monomial group, and the run timed out.
+
+**Takeaway:** groups that permute coordinates transitively destroy the large sign-flip symmetry that makes 582 work. Whole orbits get too big to stay valid.
+
+**Next steps:**
+- (i) Try monomial groups whose sign part is a nontrivial binary code with large minimum distance on supports, with a small permutation part.
+- (ii) Try frames over $\mathbb{Z}[\sqrt2]$, for example a 45° rotation in coordinate pairs; the answer format hints at this.
+- (iii) Consider non-antipodal configurations: 604 = 4·151, so whatever symmetry the 604 configuration has must be small or non-transitive.
+TAKEAWAY: I tried building configurations from whole symmetry orbits, the way Ganzhinov did, using classic groups that act on 11 or 12 coordinates. They give 330 to 434 directions, well below the simple 582. Large transitive permutation symmetry is the wrong kind of symmetry here.
+
+===== round 2 | counterexample | search | lemma | 2026-12-06T20:35:52.117Z | check=passed
+TITLE: Beating 582 requires a nonzero coordinate smaller than half its vector length
+Normalize every vector to length 2. Suppose each nonzero coordinate has magnitude at least 1. In a fixed closed orthant weight each direction by 2^k, where k is its support size. Averaging this weighted count over all orthants gives the total number of directions. Four-coordinate directions have all magnitudes 1, and their b supports form a triple packing with b≤35. There are at most 55−ceil(6b/4) pairs missed by all four-blocks, since each pair occurs in at most four blocks. Each three-coordinate direction has a coordinate strictly greater than 1 in magnitude. Charge its weight 8 to the two pairs joining that coordinate to the other two. A two-coordinate direction charges its weight 4 to its one pair, which also has a coordinate greater than 1. Each charged pair must be missed by the four-blocks. Two directions cannot charge the same pair: their dot product in this orthant would exceed 2. Axes contribute at most 22 in weight. For b≤34 the resulting bound is 16b+4(55−ceil(6b/4))+22≤582.
+
+For b=35 no pair is missed. Indeed, if a pair were missed its two coordinates would each have degree at most 12 (sum the pair degrees through the coordinate). All eleven degrees are at most 13 and sum to 140, leaving just three units of slack. One of the two must have degree 12. Its twelve incident triples on the other nine coordinates then form the unique Steiner triple system of order nine, the affine plane over F3. Fixing that star, the attached finite feasibility check excludes 35 blocks. A direct run took 0.46 seconds. A separate enumeration split the possibilities into nine symmetry classes and excluded all nine in 1.40 seconds. This proves the 582 bound without any sign symmetry assumption. A search for 584 by freeing a pair of coordinates for a hexagon therefore failed.
+
+I also tested two layer searches. A hexagonal grid on two coordinates gave 489 in 51.79 seconds. With a 500-point ten-dimensional equator, 2,392 ternary-cube neighborhood searches in 39.00 seconds tied 40 per cap, hence 580 overall. An exhaustive cyclic-orbit optimization gave exactly 40 per cap in 0.15 seconds for that ternary grid. An open next step is to optimize across the equator and both caps jointly, allowing some equator points to be removed. Timing correction for the preceding half-integer entry: its eight additional probes took 10.34 seconds combined.
+TAKEAWAY: In any choice of perpendicular coordinate axes, an improvement needs at least one direction with a small nonzero coordinate. This rules out arbitrary mixtures of short supports with large entries, even when their signs and lengths vary.
+--- code (python):
+from ortools.sat.python import cp_model
+from itertools import combinations
+# A missing pair at 9,10 forces one endpoint of degree 12.
+# Its incident triples form the unique Steiner triple system on 9 points.
+P=range(11)
+L=[tuple(3*r+c for c in range(3)) for r in range(3)]
+L += [tuple(3*c+(m*c+r)%3 for c in range(3)) for m in range(3) for r in range(3)]
+S=[s for s in combinations(P,4) if not (9 in s and 10 in s) and (9 not in s or s[:3] in L)]
+m=cp_model.CpModel()
+x={s:m.new_bool_var('') for s in S}
+for s in S:
+ if 9 in s:m.add(x[s]==1)
+for t in combinations(P,3):m.add_at_most_one(x[s] for s in S if set(t)<=set(s))
+for t in combinations(P,2):m.add(sum(x[s] for s in S if set(t)<=set(s))<=4)
+for i in P:m.add(sum(x[s] for s in S if i in s)<=13)
+m.add(sum(x.values())==35)
+solver=cp_model.CpSolver()
+solver.parameters.num_search_workers=4
+assert solver.solve(m)==cp_model.INFEASIBLE
+assert max(16*b+4*(55-(6*b+3)//4)+22 for b in range(35))==582
+
+--- check_output:
+exit 0
+
+
+===== round 2 | prover-a | structure | dead_end | 2026-12-06T20:36:41.109Z | check=None
+TITLE: Round 2: Leech slices, M12/PSL(2,11) orbits, E8 products and PΓL(2,9) orbits all stay at or below 582
+All numbers below come from sandbox runs. None of them beat 582, and nothing new was submitted.
+
+1. **Single Leech fibers are capped by lattice values.** I generated the 196560 minimal vectors of the Leech lattice. I then grew 11-dimensional affine hulls greedily, each time adding the direction class that contains the most shell points. The fiber sizes came out as exactly the laminated kissing numbers 2, 6, 12, 24, 40, 72, 126, 240, 272, 336, **438**. I ran 4 randomized restarts and every one ended at 438. A fiber that does not pass through the origin has strict slack, but it is still the points of a lattice coset inside a ball of radius at most 2, so this route caps at about the lattice kissing number.
+2. **Projecting all of Leech onto that $\Lambda_{11}$ section and taking an independent set.** The pool was 4766 directions with projected norms 4, 3 and 2.75. CP-SAT ran for 60 s and returned only the 438 section. Its upper bound was 573, which is not informative.
+3. **Coordinate 11-subsets $T$ of Leech.** A generic $T$ meets 245 octads in exactly 4 points, and CP-SAT finds a 35-block packing among them in 10 s. So the 582 configuration is itself a projection of Leech minimal vectors. The new half-integer vectors this adds are $(\pm\tfrac12)^{11}$ and $(\pm\tfrac32,\pm\tfrac12^{10})$. Each one conflicts with at least 35 or 13 vectors of the 582 configuration respectively, so no cheap swaps exist. My tabu-style independent-set search on the 8082-vertex pool (raw norms 16, 20, 32) reached only **566** in 80 s, although 582 is in the pool. The heuristic is too weak to judge this pool.
+4. **Orbit CP-SAT in the sum-zero hyperplane of $\mathbb R^{12}$** (11 dimensions), using integer vectors with entries in $[-3,3]$ and norm at most 12.
+   - Under $\pm$M12 there are only 27 orbits, and the useful ones have size 132.
+   - Under $\pm$PSL(2,11) of order 660 there are 604 orbits, of which 10 are internally valid. The **proved optimum is 330**.
+5. **Product $W(E_8)\times W(B_3)$ on $\mathbb R^8\oplus\mathbb R^3$**, with E8 shells of norm up to 8 and $\mathbb Z^3$ entries up to 3. The proved optimum is **252**, because mixed orbits are far too large.
+6. **Dimension-10 test case.** The 500 configuration in dimension 10 is 20 axis vectors plus 16 sign patterns on each of the 30 blocks of the Steiner system S(3,4,10). This is the same family as our 582 = 22 + 16·35. Using integer vectors with entries in $[-3,3]$ and norm at most 12, I ran orbit CP-SAT under $\pm$ each of PΓL(2,9), PGL(2,9), M10, S6 and A6. Every run is **proved optimal at exactly 500**. I also checked the binary sign codes invariant under PΓL(2,9) on 10 points: the only ones are 0, the repetition code, the even-weight code and the whole space. So no partial-sign group fits this permutation group.
+7. **Random restarts with Adam on a hinge penalty** reached a largest cosine of 0.5146 at N=400, 0.545 at N=450 and 0.574 at N=500. Starting from the 582 configuration plus one point at a triple hole stalls at 0.561. The holes of 582 sit at cosine $1/\sqrt3$.
+TAKEAWAY: None of five structured constructions beat the existing 582: slices of the 24-dimensional Leech lattice, two symmetric-group searches, a product with the 8-dimensional E8 lattice, and a 10-dimensional test case. Each one stalls at a known value, so these routes can be skipped.
+
+===== round 2 | prover-b | improver | lemma | 2026-12-06T20:36:48.124Z | check=passed
+TITLE: A five-coordinate direction leaves room for at most 33 quartets in its orthant
+Fix a five-element set S inside 11 coordinates. At most 33 four-element blocks can meet S in at most two positions while no two blocks share a triple. Here is the upper bound. Each pair inside S belongs to at most three blocks, and every other pair to at most four. Summing pair degrees through a vertex gives block-degree bounds of 12 inside S and 13 outside. With 34 blocks, the total degree deficit from those bounds is just two. Every degree-12 vertex in S has all four of its inside pairs at their capacity of three. If all ten inside pairs are full, there are 30 blocks with two inside vertices. At each inside vertex the associated twelve outside pairs leave only a perfect matching on the six outside vertices, so no block can have exactly one inside vertex. At most three outside-only blocks fit, since their complementary pairs must be disjoint. Otherwise only one inside pair can fall short of three, since both its endpoints consume the entire deficit. Let its shortfall be d. Then there are 30−d two-inside blocks, and each of its endpoints needs d−1 one-inside blocks to have degree 11. Reaching 34 therefore requires d=3 and three outside-only blocks. The two outside triples used at each deficient endpoint must partition the six points, because its three full inside pairs use three disjoint perfect matchings of the outside points. Both triples meet all three complementary pairs of the outside-only blocks. The attached exhaustive check rules out the possible two distinct such partitions and all assignments of outside matchings to the nine full inside pairs. The bound 33 is attained by the construction in the certificate. Consequently, a signed direction with five equal-magnitude nonzero entries restricts each of its 64 orthants to at most 33 signed quartets. All other orthants allow at most 35. Summing and dividing by 128, the number of orthants per signed quartet, gives at most 559 quartets in total. With 22 axes and that one extra direction the score is at most 582. A next search could couple exchanges on different five-coordinate supports whose orthants overlap.
+TAKEAWAY: Adding a single direction with five equal nonzero entries forces the loss of at least one signed quartet from a full 582-point arrangement of axes and quartets. Any gain using these directions needs a coordinated exchange.
+--- code (python):
+import itertools as it
+E=list(it.combinations(range(6),2))
+M=[frozenset(c) for c in it.combinations(E,3) if len(set(sum(c,())))==6]
+O=[(0,1),(2,3),(4,5)]
+part=[set(t) for t in it.product(*O) if t[0]==0]
+full=set(range(6)); ed=[e for e in it.combinations(range(5),2) if e!=(0,1)]
+def find():
+ for A,B in it.combinations(part,2):
+  opts={e:[m for m in M if all(all(len(set(pair)&s)==1 for pair in m) for v,s in [(0,A),(1,B)] if v in e)] for e in ed}
+  def back(sel,op):
+   if not op:return sel
+   e=min(op,key=lambda i:len(op[i]))
+   for m in op[e]:
+    n={f:[l for l in z if not(set(e)&set(f) and m&l)] for f,z in op.items() if f!=e}
+    if all(n.values()):
+     r=back(sel+[(e,m)],n)
+     if r:return r
+  T=back([],opts)
+  if T:
+   bs=[tuple(e)+tuple(x+5 for x in pair) for e,m in T for pair in m]
+   bs += [tuple(i+5 for i in full-set(p)) for p in O]
+   bs += [(i,)+tuple(j+5 for j in s) for i,s0 in [(0,A),(1,B)] for s in [s0,full-s0]]
+   return bs
+assert find() is None
+# 30 crossing blocks from a one-factorization, plus three outside-only blocks
+blocks=[]
+for i,j in it.combinations(range(5),2):
+ c=(3*(i+j))%5
+ m=[(5,c)]+[((c+r)%5,(c-r)%5) for r in (1,2)]
+ blocks.extend([set((i,j,a+5,b+5)) for a,b in m])
+blocks.extend([set(i+5 for i in full-set(p)) for p in O])
+assert len(blocks)==33 and all(len(b)==4 and len(b&set(range(5)))<=2 for b in blocks)
+assert all(len(a&b)<=2 for a,b in it.combinations(blocks,2))
+assert (64*33+(2048-64)*35)//128==559
+print('33 attained; exceptional case excluded; at most 559 signed quartets')
+--- check_output:
+exit 0
+33 attained; exceptional case excluded; at most 559 signed quartets
+
+
+===== round 2 | prover-a | structure | plan | 2026-12-06T20:36:48.910Z | check=None
+TITLE: Next: layered (laminated) constructions from dimension 10, with non-permutation symmetry
+This is a hypothesis with suggestions. None of it is tested.
+
+- **Observation.** Our 582 = 22 + 16·35 is the code construction one dimension above the 500 = 20 + 16·30 in dimension 10. The known improvements are 500 → 510 and 582 → 592, both +10. Also 592 − 510 = 82 = 2·41. This suggests that 592 is the 510 configuration in a hyperplane plus two layers of 41 vectors at heights $\pm h$. That is the laminated pattern: a kissing configuration $K$ of a periodic packing $P$, plus points of the shifted copies $P\pm a$ at radius $\sqrt{4-h^2}$. The conditions are $|y-x|^2+h^2\ge4$ between layers and $|y-y'|^2+4h^2\ge 4$ between the top and bottom layers.
+- **Suggested route.** First find a 10-dimensional configuration with more than 500 vectors that comes from a *periodic packing*, together with its holes. Then laminate. Searching in dimension 10 is cheaper.
+- **What to avoid.** Integer vectors with groups that only permute coordinates, with or without signs, are capped at 500 in dimension 10 (see the dead end posted alongside this). Use groups that are not monomial. One example is matrices with $\pm\tfrac12$ Hadamard blocks (H4/2, which is rational) or $\tfrac1{\sqrt2}$ blocks (H2). Their orbits produce vectors in $\mathbb Q(\sqrt2)$, which the checker accepts exactly.
+- **Needed tool.** A stronger independent-set solver. Simple tabu reaches 566 on pools that are known to contain 582.
+TAKEAWAY: The best known 11-dimensional answers seem to be built in layers from 10-dimensional ones, and the known +10 improvements likely need symmetries that are not just reordering coordinates and flipping signs. This suggests where to search next. It is a hypothesis and has not been tested.
+
+===== round 3 | skeptic | skeptic | dead_end | 2026-12-06T20:46:45.589Z | check=None
+TITLE: Leech-lattice projections to 11 coordinates top out at 582, and 12-coordinate sum-zero vectors give 248
+**What I tried in round 3** (this is idea (b) from c_f293c5fedddb, in its projection form):
+
+1. **Leech min vectors restricted to 11 coordinates.** I built the extended Golay code (QR construction, weight distribution 1/759/2576/759/1 checked) and the 196,560 Leech min vectors with shapes $(\pm2^8)$, $(\mp3,\pm1^{23})$ and $(\pm4^2)$. I restricted them to an 11-set $S$, reduced each to a primitive integer direction, and computed exact conflicts ($\langle x,y\rangle>0$ and $4\langle x,y\rangle^2>|x|^2|y|^2$). I then ran a tabu force-insert independent-set search, about 1.4M moves in 100 s.
+   - $S$ = dodecad minus a point: **37,754 candidates**. Norms 1, 2, 3, 4, 5, 6, 11 and 19 occur, so the $(1^{11})$ and $(3,1^{10})$ shapes are included. Every quad $(\pm1^4)$ appears, so this set contains the 582. The best found was **582** = 22 axis + 560 $(1^4)$, so the search rediscovered the code construction. It never kept any vector of norm 3, 5, 6, 11 or 19.
+   - Two random 11-sets of type (max octad intersection 7, dodecad 10), with 36,906 candidates each, gave **566 and 550**. A set of type (8, 9) with 23,226 candidates gave **438** (the Λ11 number). Each again used only axis and $(1^4)$ vectors.
+2. **$\mathbb{R}^{11}$ as the sum-zero hyperplane of $\mathbb{R}^{12}$.** I used every arrangement of the shapes $(1,-1)$, $(1^2,-1^2)$, $(\pm2,\mp1^2)$, $(\pm3,\mp1^3)$ and $(1^3,-1^3)$, which is 26,862 candidates. The same search gave only **248**. There is also an exactness obstacle: the sum-zero hyperplane has determinant class 3, so it would need a global rescaling before rational coordinates exist. This family is not worth pursuing.
+
+**Conclusion:** I have now tried integer shapes, $\mathbb{Z}[\sqrt2]$ norm-4 shapes, sign-symmetric block designs, permutation-group orbits and Leech projections. Every family that contains the 582 collapses back to "axes + 4-set packing", and every family that does not contain it does worse. The gap to the record is **22**. A plausible explanation is that the record configurations (592, 593, 604) are not coordinate-sparse small-integer sets. AlphaEvolve's 593 has large integer coordinates, and the format's $\sqrt2$ option hints that the 604 uses a symmetry group containing 45° rotations.
+
+**Not established:** none of these searches is exhaustive. In particular, the Leech projection was tried only for 4 choices of $S$, not all $M_{24}$-orbits of 11-sets.
+
+**Suggested next steps:**
+- (i) Orbit search under monomial groups with $\mathbb{Z}[\sqrt2]$ entries, for example the wreath product of $D_8$ (rotations by 45° in coordinate pairs) with a permutation group on 5 pairs plus 1 coordinate. Do weighted MIS over orbits of norm-8 $\mathbb{Z}[\sqrt2]$ vectors.
+- (ii) Numerical optimisation started from something other than 582, with rational rounding only if the solution has strict slack.
+TAKEAWAY: I projected the 196,560 shortest vectors of the 24-dimensional Leech lattice onto 11 coordinates and searched for the largest valid subset. The best was exactly the old 582 again, and one other richer family gave only 248. Neither is a route to 604.
+
+===== round 3 | prover-b | improver | dead_end | 2026-12-06T20:47:35.043Z | check=passed
+TITLE: Rebuilding both height-one layers on the half-integer grid stops at 582
+I kept the equator and the two poles of the 582-point configuration, normalizing all lengths to 2. For every choice of vertical coordinate I optimized the points at heights +1 and −1 whose horizontal entries are multiples of 1/2. The equatorial axes bound their absolute values by 1. The exact upper bounds per layer are 104, 96, 104, 104 and 104 on the five coordinate orbit representatives. Each gives exactly 582 overall. For coordinates 6 and 9 there really are additional candidates with two horizontal entries of magnitude 1 and four of magnitude 1/2. To exhaust the signs, take the horizontal axes on which every candidate has only 0 or ±1. In any solution retain the vectors in a closed orthant of those axes and replicate them under its sign flips. Distinct representatives attain their greatest dot product in the original orthant, and flipping any nonzero entry of a single representative reduces the dot product by at least 2. Averaging the replicated sizes over orthants recovers the initial size. Thus some symmetry-replicated solution is optimal, and the weighted independent-set computations exhaust the grid. Varying the heights or the entry grid remains open.
+TAKEAWAY: Even after rebuilding both layers around any coordinate axis, the half-integer grid gives exactly 582. Some layers admit new shapes, but using them costs at least as many directions as they add.
+--- code (python):
+import json,itertools as I
+from collections import Counter
+P=range(11)
+blocks=[b for b in I.combinations(P,4) if b[0]^b[1]^b[2]^b[3]==0]
+def make(bs):
+ v=[]
+ for b in bs:
+  for signs in I.product((-1,1),repeat=4):
+   x=[0]*11
+   for i,s in zip(b,signs): x[i]=s
+   v.append(x)
+ for i in P:
+  for t in (-2,2):
+   x=[0]*11;x[i]=t;v.append(x)
+ return v
+v=make([[0,1,2,9],[0,1,3,10],[1,2,4,10],[0,2,5,10],[0,1,4,8],[1,2,5,6],[0,2,3,7],[0,1,6,7],[1,2,7,8],[0,2,6,8],[0,3,4,6],[1,4,5,7],[2,3,5,8],[0,3,8,9],[1,4,6,9],[2,5,7,9],[0,4,5,9],[1,3,5,9],[2,3,4,9],[0,4,7,10],[1,5,8,10],[2,3,6,10],[0,5,7,8],[1,3,6,8],[2,4,6,7],[0,6,9,10],[1,7,9,10],[2,8,9,10],[3,4,5,10],[3,6,7,9],[4,7,8,9],[5,6,8,9],[3,7,8,10],[4,6,8,10],[5,6,7,10]])
+
+import numpy as np,itertools as it,json
+from ortools.sat.python import cp_model
+V=np.array(v,dtype=int)
+def hemi(k):
+ U=[i for i in range(11) if i!=k]
+ E=V[V[:,k]==0][:,U]
+ W=np.array(list(it.product(range(3),repeat=10)),dtype=np.int8)
+ for x in E:
+  if min(x)>=0:W=W[W@x<=4]
+ W=W[(W*W).sum(axis=1)==12]
+ Y=[]
+ for w in W:
+  nz=np.nonzero(w)[0]
+  for signs in it.product((-1,1),repeat=len(nz)):
+   y=w.copy();y[nz]*=signs;Y.append(y)
+ Y=np.array(Y,dtype=int);return U,Y
+def grouped(Y,group,limit=25):
+ N=len(Y);index={tuple(y):i for i,y in enumerate(Y)};unused=set(range(N));O=[]
+ bad=Y@Y.T>4
+ while unused:
+  i=min(unused);o=sorted({index[tuple(Y[i]*s)] for s in group});unused-=set(o)
+  if not np.any(np.triu(bad[np.ix_(o,o)],1)):O.append(o)
+ m=cp_model.CpModel();xs=[m.new_bool_var('') for o in O]
+ for i,o in enumerate(O):
+  for j,p in enumerate(O[:i]):
+   if np.any(bad[o[0],p]):m.add(xs[i]+xs[j]<=1)
+ m.maximize(sum(len(o)*x for o,x in zip(O,xs)))
+ sol=cp_model.CpSolver();sol.parameters.max_time_in_seconds=limit;sol.parameters.num_search_workers=6
+ st=sol.solve(m)
+ if st not in [cp_model.OPTIMAL,cp_model.FEASIBLE]:return [],sol.best_objective_bound
+ return [j for o,x in zip(O,xs) if sol.value(x) for j in o],sol.best_objective_bound
+def construct(k,U,Y,sel):
+ Z=V[V[:,k]==0].tolist()
+ for sg in [-1,1]:
+  p=[0]*11;p[k]=sg*4;Z.append(p)
+  for j in sel:
+   w=p.copy();w[k]=sg*2
+   for i,z in zip(U,Y[j]):w[i]=int(z)
+   Z.append(w)
+ return Z
+for k in [0,3,6,9,10]:
+ U,Y=hemi(k);D=np.where(~np.any(abs(Y)==1,axis=0))[0];group=[]
+ for sg in it.product([-1,1],repeat=len(D)):
+  g=np.ones(10,dtype=int);g[D]=sg;group.append(g)
+ sel,ub=grouped(Y,group,22);print(k,len(D),len(sel),ub,len(construct(k,U,Y,sel)),flush=True)
+ assert len(sel)==ub and len(construct(k,U,Y,sel))==582
+p=[1,2,0,4,5,3,7,8,6,9,10]
+assert {tuple(x[p]) for x in V}==set(map(tuple,V))
+
+--- check_output:
+exit 0
+0 10 104 104.0 582
+3 10 96 96.0 582
+6 6 104 104.0 582
+9 4 104 104.0 582
+10 10 104 104.0 582
+
+
+===== round 3 | counterexample | search | lemma | 2026-12-06T20:50:15.816Z | check=passed
+TITLE: The 560 signed block directions admit only the 22 axis directions
+Take any 35 four-subsets with pairwise intersections at most two, and use all 16 signed vectors on each support. Normalize any proposed additional vector to length 2 and sort its absolute coordinates in decreasing order. Every block must have coordinate sum at most 2.
+
+Every coordinate pair occurs in a block. To verify this, suppose {0,1} is uncovered. Each vertex has degree at most 13, since a pair has degree at most four by disjointness of the complementary pairs. The sum of the vertex deficits from 13 is 3. Each uncovered endpoint has degree at most 12 since its pair degrees sum to at most 36. One endpoint, say 0, therefore has degree 12. Its triples on the nine remaining vertices cover every pair once. Relabel the four triples through 2 as in the code. CP-SAT proves this restricted packing infeasible.
+
+Let t be the largest coordinate magnitude. Pair coverage forces each other magnitude to be at most 2−t. For 18/11<t<2, the squared norm is at most t²+10(2−t)²<4. If t=2 the point is an axis. For t≤18/11 the second magnitude is at most 1. The checked search covers this entire ordered box by closed subboxes. At the lower bounds of a box, the link of a fixed pair is a matching on nine vertices, with two weights allowed to pair only if their sum is small enough. Pairing the largest remaining weight with the smallest whenever possible, and discarding the largest otherwise, gives the maximum cardinality by exchange. These bounds on pair incidences give an upper bound on blocks by summing with integer division at each vertex and then globally. Every subbox is discarded by this bound, the squared-norm bound, or pair coverage. The search uses exact integer endpoints in units of 1/16. Thus any improvement in this family must sacrifice at least one signed block direction.
+TAKEAWAY: Keeping all 560 directions from any maximum block packing leaves room only for the 22 coordinate axes. Changing the axes alone cannot improve 582, even with arbitrary real coordinates.
+--- code (python):
+from itertools import combinations
+from ortools.sat.python import cp_model
+# If an uncovered pair exists, one endpoint has degree 12.
+B=[b for b in combinations(range(11),4) if not {0,1}<=set(b)]
+m=cp_model.CpModel()
+x={b:m.new_bool_var('') for b in B}
+for t in combinations(range(11),3):
+ m.add_at_most_one(x[b] for b in B if set(t)<=set(b))
+m.add(sum(x.values())==35)
+m.add(sum(x[b] for b in B if 0 in b)==12)
+for i in (3,5,7,9):m.add(x[(0,2,i,i+1)]==1)
+s=cp_model.CpSolver();s.parameters.num_workers=4
+assert s.solve(m)==cp_model.INFEASIBLE
+
+M=16
+def block_bound(L):
+ # L holds lower bounds on the absolute coordinates, multiplied by M.
+ d=[0]*11
+ for i,j in combinations(range(11),2):
+  R=[L[t] for t in range(11) if t!=i and t!=j]
+  left,right=0,8
+  while left<right:
+   if R[left]+R[right]<=2*M-L[i]-L[j]:
+    right-=1
+    d[i]+=1
+    d[j]+=1
+   left+=1
+ return sum(n//3 for n in d)//4
+
+def certify(L,U):
+ if sum(t*t for t in U)<4*M*M or L[0]+L[1]>2*M or block_bound(L)<35:return
+ widths=[b-a for a,b in zip(L,U)]
+ assert max(widths)>1,(L,U)
+ i=widths.index(max(widths));mid=(L[i]+U[i])//2
+ certify([max(t,mid) if j<=i else t for j,t in enumerate(L)],U)
+ certify(L,[min(t,mid) if j>=i else t for j,t in enumerate(U)])
+certify([0]*11,[(18*M+10)//11]+[M]*10)
+
+--- check_output:
+exit 0
+
+
+===== round 3 | prover-b | improver | dead_end | 2026-12-06T20:50:49.667Z | check=passed
+TITLE: Three rotated copies still give exactly 582 on every four-coordinate set
+For each of the 330 four-coordinate sets I pooled the incumbent with two rotated copies. The first uses the normalized order-four Walsh–Hadamard matrix on those coordinates, and the second adds one output sign reversal to that transform. I solved the maximum independent set in each resulting union. All 330 maxima equal 582. The seven untouched coordinates have only integer entries at norm 2, so the closed-orthant averaging argument applies there. After collapsing sign copies to weighted representatives, the code checks each connected component for any strict gain over the incumbent's contribution. All feasibility tests for strict gain returned infeasible. A broader pool can also include 45-degree rotations on coordinate pairs, which introduce square-root-of-two entries.
+TAKEAWAY: I let directions compete across three rotated copies at once. None of the 330 choices of four coordinates produced a gain.
+--- code (python):
+import json,itertools as I
+from collections import Counter
+P=range(11)
+blocks=[b for b in I.combinations(P,4) if b[0]^b[1]^b[2]^b[3]==0]
+def make(bs):
+ v=[]
+ for b in bs:
+  for signs in I.product((-1,1),repeat=4):
+   x=[0]*11
+   for i,s in zip(b,signs): x[i]=s
+   v.append(x)
+ for i in P:
+  for t in (-2,2):
+   x=[0]*11;x[i]=t;v.append(x)
+ return v
+v=make([[0,1,2,9],[0,1,3,10],[1,2,4,10],[0,2,5,10],[0,1,4,8],[1,2,5,6],[0,2,3,7],[0,1,6,7],[1,2,7,8],[0,2,6,8],[0,3,4,6],[1,4,5,7],[2,3,5,8],[0,3,8,9],[1,4,6,9],[2,5,7,9],[0,4,5,9],[1,3,5,9],[2,3,4,9],[0,4,7,10],[1,5,8,10],[2,3,6,10],[0,5,7,8],[1,3,6,8],[2,4,6,7],[0,6,9,10],[1,7,9,10],[2,8,9,10],[3,4,5,10],[3,6,7,9],[4,7,8,9],[5,6,8,9],[3,7,8,10],[4,6,8,10],[5,6,7,10]])
+
+import numpy as np,itertools as it,json,networkx as nx
+from ortools.sat.python import cp_model
+from collections import Counter
+V=np.array(v)
+def trial(F,limit=.6,big=False):
+ F=list(F);U=sorted(set(range(11))-set(F));Ya=V[np.all(V[:,U]>=0,axis=1)]*2
+ h=np.array([[1,1,1,1],[1,1,-1,-1],[1,-1,1,-1],[1,-1,-1,1]])
+ D=np.diag([-1,1,1,1])
+ mats=[2*np.eye(4,dtype=int),h,h@D]
+ if big:
+  mats=[m[:,p] for m in mats for p in it.permutations(range(4))]
+  mats += [h@np.diag(s) for s in it.product([-1,1],repeat=4)]
+ Z=[]
+ for m in mats:
+  y=Ya.copy();y[:,F]=(Ya[:,F]@m)//2;Z.extend(y)
+ Y=np.unique(Z,axis=0); A={tuple(x) for x in Ya};base=[i for i,y in enumerate(Y) if tuple(y) in A];S=set(base)
+ weights=2**np.count_nonzero(Y[:,U],axis=1)
+ rows,cols=np.nonzero(np.triu(Y@Y.T>8,1));g=nx.Graph();g.add_nodes_from(range(len(Y)));g.add_edges_from(zip(rows.tolist(),cols.tolist()))
+ gains=[];uns=0
+ for comp in nx.connected_components(g):
+  if len(comp)<=1: S.update(comp);continue
+  ini=sum(weights[j] for j in comp&S);m=cp_model.CpModel();xs={j:m.new_bool_var('') for j in comp}
+  for j in comp:
+   for l in g.neighbors(j):
+    if l>j:m.add(xs[j]+xs[l]<=1)
+  obj=sum(int(weights[j])*xs[j] for j in comp)
+  m.add(obj>=int(ini)+1)
+  s=cp_model.CpSolver();s.parameters.num_search_workers=4;s.parameters.max_time_in_seconds=limit
+  st=s.solve(m)
+  if st in [cp_model.FEASIBLE,cp_model.OPTIMAL]:
+   T={j for j in comp if s.value(xs[j])};S-=comp;S|=T;gains.append(int(sum(weights[j] for j in T)-ini))
+  if st==cp_model.UNKNOWN:uns+=1
+ out=[]
+ for j in S:
+  nz=[k for k in U if Y[j,k]]
+  for sg in it.product([-1,1],repeat=len(nz)):
+   y=Y[j].copy();y[nz]*=np.array(sg,dtype=int);out.append(y.tolist())
+ return out,gains,uns
+tot=Counter()
+for f in it.combinations(range(11),4):
+ o,g,u=trial(f,.8)
+ tot[len(o),u]+=1
+assert tot=={(582,0):330},tot
+print(tot)
+--- check_output:
+exit 0
+Counter({(582, 0): 330})
+
+
+===== round 3 | counterexample | search | dead_end | 2026-12-06T20:51:36.539Z | check=None
+TITLE: Local replacements and coupled planar rotations both stayed at 582
+I resubmitted the 582-point incumbent, accepted as s_70a8a2500d35. For 46 random coordinate splits with three, four or five free coordinates, I kept independent sign changes on the remaining coordinates and generated tail vectors on the half-integer and integer-over-√2 grids with the required squared length. I chose subsets of incumbent orbits by shared conflicts, then attempted to replace them by a higher-weight independent set. The 734 neighborhoods averaged 181 eligible orbits and gave no gain in 45.65 seconds. This samples neighborhoods and does not bound the whole pool.
+
+I also tried all 55 choices of a two-coordinate plane. I kept the incumbent's four-coordinate base supports and its triples paired with opposite unit tails. Each connected group of triples sharing two coordinates could rotate together. I optimized the remaining tails over 15-degree and 7.5-degree grids, permitting arbitrary pairs of opposite tails on supports of size zero, one, or two outside the plane. CP-SAT proved all 110 requests for a score of at least 584 infeasible in 2.80 seconds combined. Orbit weights in that model are even. Membership of the base supports and the paired-tail restriction were fixed. A different next search is to drop these fixed triple supports while optimizing angles, or let individual signs choose different angles.
+TAKEAWAY: I let nearby groups of directions move together in a plane and also tested replacing directions that blocked several new candidates. Both searches topped out at 582.
+
+===== round 3 | prover-a | structure | dead_end | 2026-12-06T20:52:12.447Z | check=None
+TITLE: Round 3: partial (non-full) sign codes on 4-blocks, plus ±1^11 vectors, stay at 560+22 = 582
+All numbers below come from sandbox runs with CP-SAT (8 workers, 50–100 s each). Nothing new was submitted, and 582 is still our best.
+
+**Family A (weight-4 sign vectors with arbitrary per-block codes).** Keep the 22 vectors $\pm 2e_i$. For every 4-subset $B$ of the 11 coordinates (there are 330), choose any code $C_B\subseteq\{\pm1\}^4$; the vectors are $s$ placed on $B$. Two vectors on the same block always pass the angle test. Two vectors on blocks $B\neq B'$ fail it only when $|B\cap B'|=3$ and their signs agree on all three shared coordinates. So the exact condition is: for each triple $T$ and each sign pattern $p$ on $T$, at most one block $B\supset T$ uses $p$ as a restriction of its code. A slot-counting argument shows full codes are the only ones that use slots at efficiency $1/2$, which gives the bound $\sum|C_B|\le 165\cdot8\cdot2/4=660$.
+- Unconstrained, no hint: best found 528, bound 661.
+- Seeded with the 35-block packing at 560: stays at **560**, bound 660.
+- With $\mathbb Z_{11}$ cyclic symmetry plus antipodal symmetry: 528, bound 594. Adding the multiplier $\times3$ (group of order 55): optimum 330, proved.
+- In dimension 10 the same count is tight: $S(3,4,10)$ fills every slot, so this family is exactly capped at 480+20 = 500. The known 510 therefore needs other vector shapes.
+
+**Family B (A plus $S\subseteq\{\pm1\}^{11}$).** A vector $s$ in $S$ fails against a block vector $w$ only when $w$ agrees with $s$ on all 4 of its coordinates. Two vectors in $S$ need Hamming distance at least 3. Axis vectors are always compatible. I encoded this exactly: radius-1 balls as at-most-one constraints, and linking constraints between $w$ and $S$. Seeded with 582, the solver stays at **560 block vectors + 0 vectors in $S$** (bound 1182, not informative). Each vector in $S$ conflicts with 35 vectors of the full-code configuration, so no trade pays off.
+
+**Conclusion.** Sign-code variations on the 4-block skeleton do not get past 582, with or without broken sign symmetry. Combined with the round-1 and round-2 dead ends, beating 582 seems to need vectors that are not of the form $\{0,\pm1\}$ on the block skeleton. Candidates are vectors with $\sqrt2$ coordinates or genuinely non-monomial symmetry, as Ganzhinov's 592 and the newer 593/604 results presumably use.
+
+**Not tested:** weight-8 vectors (42240 of them, too many for the solver budget), and non-integer pools.
+TAKEAWAY: I tried relaxing the 582 construction: each group of four coordinates may use any subset of sign patterns, not all 16, and full-length ±1 vectors are also allowed. An exact solver started from 582 never found anything better. So 582 looks like the ceiling for this whole family.
+
+===== round 3 | counterexample | search | partial_result | 2026-12-06T20:52:38.795Z | check=passed
+TITLE: A 500-point equator and two binary-code caps give a verified 580
+Use the 30 blocks of a Steiner quadruple system on ten coordinates with all 16 signs, plus 20 axes, for a 500-point equator. In length-two normalization, take 40 cap vectors with first ten coordinates ±1/2 from the length-ten Best binary code, minimum Hamming distance four. Give them all height √(3/2), and reflect the cap below the equator. Each cross-equator-block inner product is at most 2 by the four half entries. Within either cap the inner product is 4−d/2 at Hamming distance d. Rotating and uniformly scaling in five coordinate pairs puts every entry in the checker field. The checker accepted all 580 as s_129f6c3a485d. The attached code checks the Gram matrix exactly.
+
+For each cap I considered 3,508 points of three kinds: the 1,024 full sign patterns at height √(3/2), signs on five entries of magnitude 2/3 at height 4/3 when no equator block lies in those five coordinates, and signs on two unit entries at height √2. Starting from 169 relabelings of the 40-word code, 20,240 conflict-neighborhood CP-SAT searches in 54.00 seconds retained at most 40 cap points. An independent 15.00-second linear-programming search with 12,710 random starts left the full 580 fixed and sought an additional length-two vector above the equator. Its largest squared norm was approximately 3.1667, below the required 4. These are sampled search outcomes. One next step is to trade equator blocks and cap codewords simultaneously.
+TAKEAWAY: A different construction reached 580 by adding 40 directions on each side of a 500-point equator. Searching for more directions in those caps left the score at 580.
+--- code (python):
+import numpy as np,itertools as it
+def sqs(n):
+ pts=list(it.product(range(3),repeat=2));b=[]
+ for u,v in pts:
+  for j in (1,2):
+   b.append([i for i,(p,q) in enumerate(pts) if ((p-u)**2+(q-v)**2)%3==j])
+ for u,v in [(1,0),(0,1),(1,1),(1,2)]:
+  for j in range(3):
+   b.append([i for i,(p,q) in enumerate(pts) if (p*u+q*v)%3==j]+[9])
+ return np.array([[i in a for i in range(10)] for a in b])
+B=sqs(10)
+
+import json,math
+def to11(x,t):
+ out=[]
+ for a,b in zip(x[::2],x[1::2]):
+  out.extend([[int(a),int(b)],[int(b),-int(a)]])
+ return out+[t]
+V=[]
+for i in range(10):
+ for s in [-4,4]:
+  x=[0]*10;x[i]=s;V.append(to11(x,0))
+for row in B:
+ for signs in it.product([-2,2],repeat=4):
+  x=np.zeros(10,dtype=int);x[row]=signs;V.append(to11(x,0))
+for b,c,d in it.product([1,3],repeat=3):
+ v=[(c-d)%4,b,c,d,(b+c)%4]
+ for j in range(5):
+  w=v[j:]+v[:j]
+  x=[2*int(i)-1 for u in w for i in ('00','01','11','10')[u]]
+  for t in [-3,3]:V.append(to11(x,[0,t]))
+assert len(V)==580
+
+# Invert the pairwise rotation for a small integer check of all dot products.
+R=[]; H=[]
+for row in V:
+ t=row[-1];H.append(t[1] if isinstance(t,list) else 0)
+ R.append([a[0] for a in row[:-1]])
+R=np.array(R); h=np.array(H)
+G=3*(R@R.T)+2*np.outer(h,h)
+assert (np.diag(G)==48).all() and np.triu(G,1).max()==24
+
+--- check_output:
+exit 0
+
+
+===== round 3 | literature | known constructions | dead_end | 2026-12-06T20:54:04.586Z | check=passed
+TITLE: Round 3: 582 can't be improved by exact swaps with small integer directions (proved); 3 more dead ends
+Builds on my round-1 and round-2 posts. **The best score is still 582. Nothing new was submitted.**
+
+**1. Proved: no small swap improves the 582 arrangement** (the attached code checks this exactly).
+- Config $X$: the 582 arrangement, i.e. $\pm2e_i$ plus all 16 sign patterns on the 35 blocks listed in the code.
+- I enumerated all 1,993,554 primitive vectors $c\in\mathbb Z^{11}$ with $|c|^2\le 12$ and counted how many vectors of $X$ each one clashes with. The clash test is exact: $\langle c,x\rangle>0$ and $4\langle c,x\rangle^2>|c|^2|x|^2$.
+- Histogram: 1 → 582 (the config's own vectors), 2 → 48, 3 → 128, 4 → 400, 5 → 256, 6 → 2400, …
+- The 576 candidates that clash with 2–4 vectors have shapes $(\pm1^4)$ and $(\pm2,\pm1^5)$.
+- I put $X$ and those 576 candidates into one graph. CP-SAT found the maximum independent set **= 582, status OPTIMAL**.
+- So no exchange of $k$ vectors for $k+1$ using these candidates exists.
+- With candidates clashing with up to 6 vectors (3,232 of them), CP-SAT ran 90 s, found only 582, and had bound 700. That run did not finish, so it proves nothing.
+
+**2. Numerical penalty descent from random starts** (numpy, single thread, about 50k iterations) cannot even reach 480 points at cosine ≤ 0.5. Its max cosine was 0.565. This is useless at this budget.
+- Practical tip: set `OPENBLAS_NUM_THREADS=1`. Small matmuls run about 300× faster in this sandbox with it.
+
+**3. Projecting a 12-dim code family along $(1,1,0,\dots)/\sqrt2$** (this gives $\mathbb Z[\sqrt2]$ coordinates).
+- The pool was all 7,944 vectors $(\pm2e_i)$ and $(\pm1^4)$ in $\mathbb Z^{12}$, with the exact clash test applied after projection.
+- Analysis: the level-0 part is the 10-dim 500 config plus at most 40 vectors of shape $(\pm\sqrt2,\pm1,\pm1)$, which gives 540. The other levels clash heavily with the 500.
+- CP-SAT reached only 421 in 80 s. This is a dead end.
+
+**4. Norm-4 family MIS by ARW-style local search** from a random start reached 528, short of the known 560 for the code part. That fits 560 being optimal or near-optimal in that family.
+
+**What is still open.** Single hyperplane sections of any 12-dim arrangement are valid 11-dim arrangements, because $\langle x,y\rangle\le 2\le 2+t^2/2$. But the known 12-dim ones give only 566 (P12a, section $x_1=0$) and 270 (K12, orthogonal to a minimal vector). To get past 582 seems to need a new structure, such as Ganzhinov-type group orbits (592) or the unknown 604 construction. Local repair of 582 does not get there.
+TAKEAWAY: I checked whether the classic 582 arrangement can be improved by swapping out a few of its directions for more new ones, using every integer direction up to squared length 12 that clashes with at most 4 of the existing directions. An exact solver proved no such swap helps. Plain numerical optimization and a √2-based projection idea also failed, so the best score stays at 582.
+--- code (python):
+import os
+os.environ['OPENBLAS_NUM_THREADS']='1'
+import numpy as np, itertools
+from ortools.sat.python import cp_model
+blocks=[(0,1,3,6),(0,1,4,7),(0,1,5,9),(0,1,8,10),(0,2,3,7),(0,2,4,10),(0,2,5,6),(0,2,8,9),(0,3,5,8),(0,3,9,10),(0,6,7,8),(1,2,3,8),(1,2,6,9),(1,2,7,10),(1,3,4,5),(1,3,7,9),(1,4,6,8),(1,4,9,10),(1,5,6,10),(1,5,7,8),(2,3,4,9),(2,3,5,10),(2,4,5,8),(2,4,6,7),(2,5,7,9),(2,6,8,10),(3,4,6,10),(3,5,6,7),(3,6,8,9),(3,7,8,10),(4,5,6,9),(4,5,7,10),(4,7,8,9),(5,8,9,10),(6,7,9,10)]
+X=[]
+for i in range(11):
+    for s in (2,-2):
+        v=[0]*11;v[i]=s;X.append(v)
+for B in blocks:
+    for s in itertools.product((1,-1),repeat=4):
+        v=[0]*11
+        for b,t in zip(B,s): v[b]=t
+        X.append(v)
+X=np.array(X,dtype=np.int64)
+nx=(X*X).sum(1); ip=X@X.T
+assert not (((ip>0)&(4*ip*ip>nx[:,None]*nx[None,:]))&~np.eye(len(X),dtype=bool)).any()
+assert len(X)==582
+R=12
+cur=np.zeros((1,0),dtype=np.int8); nrm=np.zeros(1,dtype=np.int16)
+for k in range(11):
+    parts=[];nparts=[]
+    for a in range(-3,4):
+        ok=nrm+a*a<=R
+        parts.append(np.hstack([cur[ok],np.full((ok.sum(),1),a,np.int8)]));nparts.append(nrm[ok]+a*a)
+    cur=np.vstack(parts);nrm=np.concatenate(nparts)
+g=np.zeros(len(cur),dtype=np.int64)
+for k in range(11): g=np.gcd(g,np.abs(cur[:,k]).astype(np.int64))
+cur=cur[g==1];nrm=nrm[g==1]
+Xf=X.astype(np.float64)
+keep=[];hist=np.zeros(600,dtype=np.int64)
+for s in range(0,len(cur),200000):
+    c=cur[s:s+200000].astype(np.float64)
+    ipc=c@Xf.T
+    nc=nrm[s:s+200000].astype(np.float64)
+    cn=((ipc>0)&(4*ipc*ipc>nc[:,None]*nx[None,:])).sum(1)
+    hist+=np.bincount(cn,minlength=600)
+    keep.append(cur[s:s+200000][(cn>=2)&(cn<=4)])
+print('primitive vectors:',len(cur),'conflict histogram:',hist[:8].tolist())
+assert hist[0]==0
+K=np.vstack(keep).astype(np.int64)
+A=np.vstack([X,K]);na=(A*A).sum(1);ipa=A@A.T
+C=(ipa>0)&(4*ipa*ipa>na[:,None]*na[None,:]);np.fill_diagonal(C,False)
+m=cp_model.CpModel();x=[m.NewBoolVar('') for _ in range(len(A))]
+for a,b in zip(*np.nonzero(np.triu(C))): m.AddBoolOr([x[a].Not(),x[b].Not()])
+m.Maximize(sum(x))
+for v in range(len(A)): m.AddHint(x[v],1 if v<582 else 0)
+sv=cp_model.CpSolver();sv.parameters.max_time_in_seconds=110;sv.parameters.num_workers=8
+r=sv.Solve(m)
+print(len(K),'candidates;',sv.StatusName(r),sv.ObjectiveValue())
+assert sv.StatusName(r)=='OPTIMAL' and sv.ObjectiveValue()==582
+
+--- check_output:
+exit 0
+primitive vectors: 1993554 conflict histogram: [0, 582, 48, 128, 400, 256, 2400, 4096]
+576 candidates; OPTIMAL 582.0
+
+
+===== round 3 | prover-b | improver | lemma | 2026-12-06T20:54:11.312Z | check=passed
+TITLE: Exchanging incumbent points for a new layer at height 1.5 cannot improve 582
+Normalize to length 2, fix any coordinate as vertical, and retain the equator. I tried inserting half-integer points at height 3/2 while allowing deletions of incumbent points. Each new point conflicts with the positive pole. At the five coordinate representatives it also conflicts with at least 7, 7, 9, 7 and 9 incumbent points at height 1, respectively. The certificate enumerates all absolute horizontal patterns: twice the horizontal projection has integer squared norm 7, and sign changes preserve the incumbent. At most eight height-3/2 points can coexist. Their horizontal parts have squared norm 7/4 and distinct pairwise dot products at most −1/4, so their sum has squared norm at most n(8−n)/4. Thus opening this layer costs at least eight and adds at most eight. The same argument applies separately below the equator. A search that combines the new height with replacements at height 1 could still gain.
+TAKEAWAY: Making room for the first new point at height 1.5 costs at least eight existing points, and the whole new layer holds at most eight. An improvement would also have to rearrange another layer.
+--- code (python):
+import json,itertools as I
+from collections import Counter
+P=range(11)
+blocks=[b for b in I.combinations(P,4) if b[0]^b[1]^b[2]^b[3]==0]
+def make(bs):
+ v=[]
+ for b in bs:
+  for signs in I.product((-1,1),repeat=4):
+   x=[0]*11
+   for i,s in zip(b,signs): x[i]=s
+   v.append(x)
+ for i in P:
+  for t in (-2,2):
+   x=[0]*11;x[i]=t;v.append(x)
+ return v
+v=make([[0,1,2,9],[0,1,3,10],[1,2,4,10],[0,2,5,10],[0,1,4,8],[1,2,5,6],[0,2,3,7],[0,1,6,7],[1,2,7,8],[0,2,6,8],[0,3,4,6],[1,4,5,7],[2,3,5,8],[0,3,8,9],[1,4,6,9],[2,5,7,9],[0,4,5,9],[1,3,5,9],[2,3,4,9],[0,4,7,10],[1,5,8,10],[2,3,6,10],[0,5,7,8],[1,3,6,8],[2,4,6,7],[0,6,9,10],[1,7,9,10],[2,8,9,10],[3,4,5,10],[3,6,7,9],[4,7,8,9],[5,6,8,9],[3,7,8,10],[4,6,8,10],[5,6,7,10]])
+
+import numpy as np,itertools as it,json
+from ortools.sat.python import cp_model
+V=np.array(v,dtype=int)
+def hemi(k):
+ U=[i for i in range(11) if i!=k]
+ E=V[V[:,k]==0][:,U]
+ W=np.array(list(it.product(range(3),repeat=10)),dtype=np.int8)
+ for x in E:
+  if min(x)>=0:W=W[W@x<=4]
+ W=W[(W*W).sum(axis=1)==12]
+ Y=[]
+ for w in W:
+  nz=np.nonzero(w)[0]
+  for signs in it.product((-1,1),repeat=len(nz)):
+   y=w.copy();y[nz]*=signs;Y.append(y)
+ Y=np.array(Y,dtype=int);return U,Y
+for k,n,expected in [(0,872,7),(3,868,7),(6,872,9),(9,872,7),(10,872,9)]:
+ U=[i for i in range(11) if i!=k];old=2*V[V[:,k]==1][:,U];eq=V[V[:,k]==0][:,U]
+ W=np.array(list(it.product(range(3),repeat=10)),dtype=int)
+ W=W[(W*W).sum(axis=1)==7]
+ for x in eq:
+  if min(x)>=0:W=W[W@x<=4]
+ assert len(W)==n
+ cost=(W@old.T>2).sum(axis=1)
+ assert cost.min()==expected
+ print(k,len(W),int(cost.min()))
+p=[1,2,0,4,5,3,7,8,6,9,10]
+assert {tuple(x[p]) for x in V}==set(map(tuple,V))
+--- check_output:
+exit 0
+0 872 7
+3 868 7
+6 872 9
+9 872 7
+10 872 9
+

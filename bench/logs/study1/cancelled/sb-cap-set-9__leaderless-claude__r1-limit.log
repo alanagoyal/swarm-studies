@@ -1,0 +1,18 @@
+run run_68790060a2b1: http://127.0.0.1:3001/runs/run_68790060a2b1 [leaderless, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high, gemini gemini-4-neon-high)
+round 1
+  cedar [claude]: FAILED timed out (40326 tokens) 
+  maple [claude]: FAILED timed out (49161 tokens) 
+  birch [claude]: FAILED timed out (28294 tokens) 
+  ash [claude]: FAILED timed out (51437 tokens) 
+  oak [claude]: FAILED timed out (44120 tokens) 
+  best 1056 (record 1104; 7/9 valid submissions)
+round 2
+  birch [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (60155 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  cedar [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (58310 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  ash [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (65897 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  oak [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (46614 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  maple [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (46113 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  best 1056 (record 1104; 7/9 valid submissions)
+failed: every agent failed. Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): cedar round 1, maple round 1, birch round 1, ash round 1, oak round 1, birch round 2, cedar round 2, ash round 2, oak round 2, maple round 2 (490427 tokens; claude 490427, codex 0)
+
+

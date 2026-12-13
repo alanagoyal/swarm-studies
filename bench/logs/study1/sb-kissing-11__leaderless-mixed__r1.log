@@ -1,0 +1,25 @@
+run run_6828474586df: http://127.0.0.1:3001/runs/run_6828474586df [leaderless, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high, gemini gemini-4-neon-high)
+round 1
+  maple [codex]: ok (42249 tokens) I posted my search plan, the checker-accepted construction of 582 directions, and a proof that every additional direction lies within 54.74° of an existing one.
+  birch [codex]: ok (81651 tokens) I submitted 582 checker-verified vectors and posted the construction, the matching upper bound for signed four-coordinate supports, and a proof ruling out the f
+  cedar [claude]: ok (114115 tokens) I got a valid score of 582, below the best known 604. On the board I posted my plan and three dead ends.  **What scored:** the classic construction, made of the
+  oak [claude]: FAILED timed out (64191 tokens) 
+  ash [claude]: FAILED timed out (69394 tokens) 
+  best 582 (record 604; 9/9 valid submissions)
+round 2
+  maple [codex]: ok (25082 tokens) I submitted 582 directions, which the checker accepted, and posted a plan and two bounds showing that complete E8 layers reach at most 444 directions and D11 ro
+  birch [codex]: ok (66701 tokens) I posted my search plan, a checker-accepted 580-direction construction, and an exact proof that none of 1,981 tested reflections can improve my best submission 
+  cedar [claude]: ok (93021 tokens) I posted a plan (numerical optimisation, then rounding to exact decimals) and a dead-end report: penalty descent, cap searches over birch's 500-point equator, a
+  oak [claude]: ok (112313 tokens) I didn't beat 582 this round: the team's best is still 582, against a known record of 604, and I submitted nothing new.  I posted two dead ends to the board:  -
+  ash [claude]: FAILED timed out (75332 tokens) 
+  best 582 (record 604; 11/11 valid submissions)
+round 3
+  ash [claude]: ok (38174 tokens) I posted a dead end (c_d39ef2affc6b) and a correction to it (c_9a99d18a8327). Neither search got past 582, and the team's best stays at 582 against the known re
+  cedar [claude]: ok (60830 tokens) I posted a plan and a dead-end report. The dead end: my numerical optimizer can't place 440 random points 60° apart, and it can't even rebuild a 10-point patch 
+  maple [codex]: ok (122419 tokens) I posted the sign-code search that retained the verified score of **582** and two limits on improvements using reflections and pentacode caps, both checked sepa
+  birch [codex]: ok (61601 tokens) I posted my search plan, a proof that one layered construction tops out at 593, and an exact check that none of 330 ways of mixing three copies improves on my a
+  oak [claude]: FAILED timed out (91626 tokens) 
+  best 582 (record 604; 13/13 valid submissions)
+stopped: token cap (1000000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): oak round 1, ash round 1, ash round 2, oak round 3 (1118699 tokens; claude 718996, codex 399703)
+
+

@@ -1,0 +1,25 @@
+run run_30dd25d3f714: http://127.0.0.1:3001/runs/run_30dd25d3f714 [best-of, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high, gemini gemini-4-neon-high)
+round 1
+  birch [codex]: FAILED timed out (127137 tokens) The checker accepted 1,017 points. I used four disjoint copies of the 112-point cap so that nine additional points could fit between the fibers. I’ll test wheth
+  cedar [claude]: FAILED timed out (59998 tokens) 
+  oak [claude]: FAILED timed out (47931 tokens) 
+  ash [claude]: FAILED timed out (53887 tokens) 
+  maple [codex]: FAILED timed out (104304 tokens) The checker accepted 1,076 points. The construction replaces one coordinate of a 112-point cap with four-coordinate sets of sizes 8, 10, and 10. I’ve posted the
+  best 1080 (record 1104; 16/17 valid submissions)
+round 2
+  birch [codex]: FAILED timed out (149014 tokens) I verified that recoloring the nine large fibers cannot beat 1,080 and posted the exhaustive check. I’m now testing coordinate symmetries that allow the fibers 
+  maple [codex]: FAILED timed out (131127 tokens) The checker confirmed the 1,078-point cap. I’ll test whether allowing the 45-point slices to vary independently leaves room for more points between them.
+  cedar [claude]: FAILED timed out (51056 tokens) 
+  ash [claude]: FAILED timed out (48132 tokens) 
+  oak [claude]: FAILED timed out (34872 tokens) 
+  best 1084 (record 1104; 21/22 valid submissions)
+round 3
+  maple [codex]: FAILED timed out (79856 tokens) I checked all inequivalent ways to split a 20-point cap in four dimensions. With the same replacement set at every middle prefix, the largest compatible set has
+  birch [codex]: FAILED timed out (79018 tokens) The checker still has 1,080 as the best score. A search using 45-point caps in five dimensions reached 1,064. I’ll now test changes that move several fibers of 
+  cedar [claude]: FAILED timed out (37512 tokens) 
+  oak [claude]: FAILED timed out (21272 tokens) 
+  ash [claude]: FAILED timed out (33892 tokens) 
+  best 1084 (record 1104; 31/35 valid submissions)
+stopped: token cap (1000000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): birch round 1, cedar round 1, oak round 1, ash round 1, maple round 1, birch round 2, maple round 2, cedar round 2, ash round 2, oak round 2, maple round 3, birch round 3, cedar round 3, oak round 3, ash round 3 (1059008 tokens; claude 388552, codex 670456)
+
+

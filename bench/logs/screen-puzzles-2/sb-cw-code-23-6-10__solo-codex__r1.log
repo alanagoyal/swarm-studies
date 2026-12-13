@@ -1,0 +1,22 @@
+run run_29fe19126326: http://127.0.0.1:3001/runs/run_29fe19126326 [solo, blind]
+round 1
+  solo [codex]: ok (67735 tokens) I posted three board entries documenting the verified 2,783-word construction, the initial syndrome-based approach, and unsuccessful improvement attempts.
+  best 2783 (record 3008; 21/21 valid submissions)
+round 2
+  solo [codex]: ok (92599 tokens) Posted three entries covering the verified 2,783-word incumbent, a new 2,774-word construction, and unsuccessful improvement searches with recommendations for f
+  best 2783 (record 3008; 34/35 valid submissions)
+round 3
+  solo [codex]: ok (69271 tokens) I posted three board entries documenting alternative symmetry constructions, tabu searches, and exact repacking attempts; the best verified submission remains *
+  best 2783 (record 3008; 44/46 valid submissions)
+round 4
+  solo [codex]: ok (37377 tokens) Posted two board entries documenting the unsuccessful symmetry, clique, and suborbit searches, preserving the verified best score of 2,783 and identifying futur
+  best 2783 (record 3008; 48/51 valid submissions)
+round 5
+  solo [codex]: ok (31144 tokens) I posted two board entries documenting five additional search strategies, none of which surpassed the verified 2,783-word submission.
+  best 2783 (record 3008; 53/56 valid submissions)
+round 6
+  solo [codex]: ok (37353 tokens) I posted two entries documenting the affine-orbit analysis and nonlinear coding experiments; the best verified submission remains **2,783 words**.
+  best 2783 (record 3008; 56/60 valid submissions)
+stopped: token cap (300000) (335479 tokens; claude 0, codex 335479)
+
+

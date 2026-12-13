@@ -1,0 +1,13 @@
+run run_2cb259631405: http://127.0.0.1:3001/runs/run_2cb259631405 [solo, blind]
+round 1
+  solo [claude]: FAILED timed out (100030 tokens) 
+  best 58 (record 60; 3/3 valid submissions)
+round 2
+  solo [claude]: FAILED timed out (100020 tokens) 
+  best 58 (record 60; 3/3 valid submissions)
+round 3
+  solo [claude]: FAILED timed out (100033 tokens) 
+  best 58 (record 60; 3/3 valid submissions)
+stopped: token cap (300000). Turns that failed or timed out (timed-out turns are charged an estimate): solo round 1, solo round 2, solo round 3 (300083 tokens; claude 300083, codex 0)
+
+

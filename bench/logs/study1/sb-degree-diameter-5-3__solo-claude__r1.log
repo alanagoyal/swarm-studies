@@ -1,0 +1,34 @@
+run run_49cfb4c00c13: http://127.0.0.1:3001/runs/run_49cfb4c00c13 [solo, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  solo [claude]: ok (81574 tokens) My best answer has 72 vertices, short of the stated 76 record; I posted the 72-vertex construction and a list of the approaches that failed to go higher.  - **W
+  best 72 (record 76; 2/2 valid submissions)
+round 2
+  solo [claude]: FAILED timed out (59564 tokens) 
+  best 72 (record 76; 2/2 valid submissions)
+round 3
+  solo [claude]: ok (173025 tokens) I posted one dead-end entry (c_1af4f2f90640) on the board: every symmetric construction I tried for 73 to 76 vertices failed, so my best valid answer is still t
+  best 72 (record 76; 2/2 valid submissions)
+round 4
+  solo [claude]: ok (124175 tokens) I posted one dead-end entry: this round found nothing larger, so the best valid answer is still the 72-vertex graph submitted in round 1, 4 short of the 76 reco
+  best 72 (record 76; 2/2 valid submissions)
+round 5
+  solo [claude]: FAILED timed out (76529 tokens) 
+  best 72 (record 76; 2/2 valid submissions)
+round 6
+  solo [claude]: FAILED timed out (61267 tokens) 
+  best 72 (record 76; 2/2 valid submissions)
+round 7
+  solo [claude]: FAILED timed out (82404 tokens) 
+  best 72 (record 76; 2/2 valid submissions)
+round 8
+  solo [claude]: ok (77322 tokens) I posted one dead-end entry (c_13be9c255a9b), and the best score is still the 72-vertex graph from round 1, 4 short of the 76 record. Nothing new was submitted 
+  best 72 (record 76; 2/2 valid submissions)
+round 9
+  solo [claude]: ok (131419 tokens) I didn't beat the 72-vertex graph this round, so my best answer stays at 72 against the record of 76, and I posted one board entry, a dead end (c_97663a71df6b).
+  best 72 (record 76; 2/2 valid submissions)
+round 10
+  solo [claude]: FAILED timed out (14074 tokens) 
+  best 72 (record 76; 2/2 valid submissions)
+stopped: time cap (240 min). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): solo round 2, solo round 5, solo round 6, solo round 7, solo round 10 (881353 tokens; claude 881353, codex 0)
+
+

@@ -1,0 +1,12 @@
+{
+ "goal": "max",
+ "record": 604,
+ "best": {
+  "id": "s_666baacac90c",
+  "score": 604,
+  "agent": "solo",
+  "round": 2
+ },
+ "submissions": 30,
+ "valid": 29
+}

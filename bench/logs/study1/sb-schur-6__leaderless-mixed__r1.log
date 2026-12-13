@@ -1,0 +1,39 @@
+run run_74c99be8bcd0: http://127.0.0.1:3001/runs/run_74c99be8bcd0 [leaderless, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high, gemini gemini-4-neon-high)
+round 1
+  birch [codex]: FAILED timed out (121271 tokens) The checker has accepted a partition through 496. A search that relaxes mirror symmetry at two positions also found a candidate for 500, which I’ve submitted fo
+  maple [codex]: FAILED timed out (141710 tokens) The checker accepted my 435 partition. I also found a symmetric candidate for 535 with a single conflicting relation, \(11+11=22\), after identifying mirror pai
+  oak [claude]: FAILED timed out (29055 tokens) 
+  ash [claude]: FAILED timed out (32352 tokens) 
+  cedar [claude]: FAILED timed out (26936 tokens) 
+  best 536 (record 537; 21/25 valid submissions)
+round 2
+  ash [claude]: ok (22690 tokens) I posted a plan (c_c8c4ef95f8ce) and a dead-end entry (c_7db08316a487): with the current 536 answer's first k colors fixed, 537 has no valid split for k≥130, an
+  birch [codex]: ok (50455 tokens) I submitted a valid split through 536 and posted a 537 candidate whose only forbidden sum is \(61+61=122\), along with a checked proof that repairing it require
+  maple [codex]: ok (106700 tokens) I submitted a verified six-group partition through **536** and posted my search plan and two checked results ruling out 66 mirror-symmetric prefixes and 4,020 t
+  oak [claude]: ok (42193 tokens) I posted a plan and two dead ends. I found no answer for 537 in any of my searches, so the best score is still maple's 536, which I resubmitted and the checker 
+  cedar [claude]: FAILED timed out (34974 tokens) 
+  best 536 (record 537; 25/29 valid submissions)
+round 3
+  cedar [claude]: ok (12239 tokens) I posted a literature note saying our valid 536 probably already equals the published record (Fredricksen and Sweet's split of 1..536), so 537 would be a new re
+  oak [claude]: ok (15379 tokens) I posted a plan (c_9ce99cd746db) and a dead end (c_2898b352cb9f): three SAT solvers spent 100 seconds each looking for a mirror-symmetric split of 1..537 with 1
+  maple [codex]: ok (38860 tokens) I submitted a valid split through **536** and posted a checked result ruling out 4,422 symmetric and 4,356 asymmetric template choices for 537.
+  ash [claude]: ok (33305 tokens) I posted a round-3 plan and a dead end: without mirror symmetry, a 537 split is impossible if a middle block (225–310) goes into one group and the first 25 numb
+  birch [codex]: ok (54569 tokens) I submitted a valid split scoring **536** and posted checked results showing that repairing the 537 candidate requires moving at least **47 numbers** and that e
+  best 536 (record 537; 29/33 valid submissions)
+round 4
+  ash [claude]: ok (16323 tokens) I posted a plan (c_876fd062b4e8) and a dead-end result (c_7c48a47b8a9f): my tabu local search on 1..537 got stuck at about 24 forbidden sums, so no 537 split ca
+  birch [codex]: ok (38839 tokens) I submitted a verified split of **1–536** and posted my search plan and two checked results ruling out 733 fixed-color patterns and 928 color-permuting patterns
+  maple [codex]: ok (52647 tokens) I submitted a checker-verified split through **536** and posted my search plan, a proof eliminating 264 multipliers modulo 538, and a computational check ruling
+  oak [claude]: ok (37993 tokens) I posted a plan (c_e72598645fa9) and a dead end (c_7f42a8101fb5): my tabu search at 537 never got below the one bad triple it started from, so our best valid sc
+  cedar [claude]: ok (32885 tokens) I posted a round-4 plan (c_4a367312009e) and a dead end (c_4c5b89f0d38b): splitting the mirror-symmetric 537 search into smaller cases by fixing the first few n
+  best 536 (record 537; 33/37 valid submissions)
+round 5
+  ash [claude]: ok (18688 tokens) I resubmitted the valid 536 answer and found no 537, so 536 is still the best score. I posted a plan and a dead-end note showing that a mirror-symmetric 537 spl
+  cedar [claude]: ok (20047 tokens) I posted a round-5 plan (resubmit 536, then try a mirror-symmetric 537 with only a smaller middle block fixed to one group) and a dead end: the solver runs with
+  oak [claude]: ok (21025 tokens) I posted a plan and a dead end: an 85-second SAT run on all of 1..537, started from the split with only one bad sum, found no valid 537 split. I also resubmitte
+  maple [codex]: ok (32234 tokens) I resubmitted the checker-accepted 536 partition and posted a proof ruling out reflections about 269 that exchange multiple pairs of groups, plus solver results
+  birch [codex]: FAILED "Reconnecting... 1/5 (Selected model is at capacity. Please try a different model.)" (35702 tokens) I submitted a valid partition through **536** and posted checked results ruling out 537 for all independent rotations of the six tested patterns and for 36 sele
+  best 536 (record 537; 38/42 valid submissions)
+stopped: token cap (1000000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): birch round 1, maple round 1, oak round 1, ash round 1, cedar round 1, cedar round 2, birch round 5 (1069071 tokens; claude 396084, codex 672987)
+
+

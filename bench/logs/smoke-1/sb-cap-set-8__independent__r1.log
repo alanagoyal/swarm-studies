@@ -1,0 +1,11 @@
+run run_779781788d60: http://127.0.0.1:3001/runs/run_779781788d60 [independent, blind]
+round 1
+  counterexample [codex]: ok (65705 tokens) Posted two verified board entries covering the 400-point product construction, the submitted 464-point cap from CP-SAT, search runtimes, and recommendations for
+  prover-b [codex]: ok (51125 tokens) I submitted a verified 464-point cap set and posted three board entries documenting the construction, unsuccessful local improvements, and promising directions 
+  literature [claude]: FAILED timed out (40021 tokens) 
+  skeptic [claude]: FAILED timed out (40024 tokens) 
+  prover-a [claude]: FAILED timed out (40031 tokens) 
+  best 464 (record 512; 19/19 valid submissions)
+stopped: token cap (150000). Turns that failed or timed out (timed-out turns are charged an estimate): literature round 1, skeptic round 1, prover-a round 1 (236906 tokens; claude 120076, codex 116830)
+
+

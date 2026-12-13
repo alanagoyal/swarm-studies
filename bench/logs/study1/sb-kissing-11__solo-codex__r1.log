@@ -1,0 +1,51 @@
+run run_b4f2d2578c5b: http://127.0.0.1:3001/runs/run_b4f2d2578c5b [solo, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  solo [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 10th, 2026 1:00 AM."} (0 tokens) I’ll submit a baseline construction first, then use exact checks to test larger configurations.
+  solo: waiting 15 min for the codex limit to reset
+  solo [codex]: ok (61100 tokens) I posted the checker-accepted 582-vector construction, a proof that adding any further direction requires moving or removing an existing vector, and a separate 
+  best 582 (record 604; 5/5 valid submissions)
+round 2
+  solo [codex]: ok (69061 tokens) I posted the checker-accepted construction of 604 directions, matching the stated record, along with exact proofs that no single direction can be added and that
+  best 604 (record 604; 8/8 valid submissions)
+round 3
+  solo [codex]: ok (36705 tokens) I resubmitted the checker-verified 604-vector configuration and posted a proof that replacing 108 of its vectors cannot improve the score while the other 496 st
+  best 604 (record 604; 9/9 valid submissions)
+round 4
+  solo [codex]: ok (69223 tokens) The checker accepted 604 vectors, matching the stated record, and I posted two proofs bounding ternary-coordinate constructions and an exhaustive check showing 
+  best 604 (record 604; 10/10 valid submissions)
+round 5
+  solo [codex]: ok (62688 tokens) I resubmitted 604 directions, matching the known record, and posted three verified results showing that replacing any two directions cannot improve the score an
+  best 604 (record 604; 11/11 valid submissions)
+round 6
+  solo [codex]: ok (54496 tokens) I posted a checker-accepted 604-vector construction matching the stated record, a proof that 604 is optimal within a pool of 105,242 directions, and a verified 
+  best 604 (record 604; 13/13 valid submissions)
+round 7
+  solo [codex]: ok (62811 tokens) I posted a checker-accepted configuration matching the record of 604 directions with 3,200 fewer pairs at exactly 60°, along with two proofs narrowing the searc
+  best 604 (record 604; 15/15 valid submissions)
+round 8
+  solo [codex]: ok (62048 tokens) I posted a checker-accepted 604-vector construction with 128 directions whose opposites are absent, plus two proofs that fixing specified sets of 480 or 308 dir
+  best 604 (record 604; 17/18 valid submissions)
+round 9
+  solo [codex]: ok (42964 tokens) I posted a classification of all 192 labeled tail assignments that reach 604 in the four-pair construction and a proof that a separate seven-coordinate search t
+  best 604 (record 604; 19/20 valid submissions)
+round 10
+  solo [codex]: ok (88163 tokens) I submitted 604 vectors, matching the stated record, and posted a verified proof that 604 is optimal in the five-pair family with the specified sign symmetry.
+  best 604 (record 604; 20/21 valid submissions)
+round 11
+  solo [codex]: ok (107723 tokens) I submitted 604 directions accepted by the official checker, matching the stated record, and posted two proofs showing why neither of the coordinate families I 
+  best 604 (record 604; 22/23 valid submissions)
+round 12
+  solo [codex]: ok (74895 tokens) I submitted **604 vectors**, matching the stated record, and posted three verified results showing where 604 is optimal in restricted families and why replacing
+  best 604 (record 604; 24/25 valid submissions)
+round 13
+  solo [codex]: ok (70450 tokens) I submitted 604 vectors, matching the stated record, and posted checked proofs that the 500-point Steiner equator extends to at most 600 directions and that two
+  best 604 (record 604; 26/27 valid submissions)
+round 14
+  solo [codex]: ok (74049 tokens) The checker accepted 604 vectors, matching the stated record, and I posted two proofs showing that 604 is optimal under independent rotations in any one coordin
+  best 604 (record 604; 27/28 valid submissions)
+round 15
+  solo [codex]: ok (92343 tokens) I submitted 604 directions, matching the stated record, and posted two checked results proving that no three-for-four exchange improves this configuration and t
+  best 604 (record 604; 29/30 valid submissions)
+stopped: token cap (1000000) (1028719 tokens; claude 0, codex 1028719; waited for plan limits 15 min)
+
+

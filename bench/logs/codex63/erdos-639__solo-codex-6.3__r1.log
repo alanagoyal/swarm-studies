@@ -1,0 +1,6 @@
+run run_dddb240ad4db: http://127.0.0.1:3001/runs/run_dddb240ad4db [solo, blind] (claude claude-opus-5-5/high, codex gpt-6.3-astra/high, gemini gemini-4-neon-high)
+round 1
+  solo [codex]: ok (38094 tokens) I posted a verified Lean proof for every \(n\ge10\) and an exhaustive computation through seven vertices confirming the six-vertex counterexample.
+done: a Lean submission passed the check; awaiting human review (38094 tokens; claude 0, codex 38094)
+
+

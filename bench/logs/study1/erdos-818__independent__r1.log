@@ -1,0 +1,16 @@
+run run_a5268abae436: http://127.0.0.1:3001/runs/run_a5268abae436 [independent, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  literature [claude]: ok (12154 tokens) I posted one literature entry (c_9b38e6fcd4e0). From memory, it says the answer is yes with C = 1 (Elekes–Ruzsa about 2003, Solymosi about 2009, plus a sign red
+  counterexample [codex]: ok (19233 tokens) I posted the exact minimum product-set sizes by cardinality for integer sets of diameter at most 14 with doubling bounds \(K=2\) and \(K=3\), along with the sea
+  skeptic [claude]: ok (10797 tokens) I posted an audit (c_13232062797f) finding that the Lean statement matches the English with no loophole, citing Solymosi's theorem (not proved) as giving "yes" 
+  prover-b [codex]: ok (39993 tokens) I posted a census of 3,289 small sets and two Lean-verified partial results: at most \(2n^2\) integer shifts of an \(n\)-element set have fewer than \(n^2/4\) d
+  prover-a [claude]: FAILED timed out (65509 tokens) 
+round 2
+  counterexample [codex]: ok (29398 tokens) I posted exact minima of \(|AA|\) for \(4\le |A|\le80\) under \(|A+A|\le2|A|\), a comparison through even size 6,000 showing the observed endpoint rule first fa
+  literature [claude]: ok (25777 tokens) I posted entry c_d6e499f47e71, a step-by-step plan for a Lean proof of the known "yes" answer (Solymosi's argument, recalled from memory, giving exponent C = 1)
+  prover-a [claude]: ok (62383 tokens) I posted c_9c2d0e26c874, a Lean proof that `Erdos818.erdos_818` holds with C = 1 and c = 1/(8192K²). The server checked it this time and returned "PROVED: Erdos
+  skeptic [claude]: ok (39303 tokens) I posted entry c_fedf0f194995: a Lean-checked reduction showing that Solymosi's bound for sets of positive integers alone implies `erdos_818` (with C=1), so neg
+  prover-b [codex]: ok (74314 tokens) I posted an exhaustive search for diameters 2 through 32 and two Lean-verified results for translated arithmetic progressions with coprime offset and step, prov
+done: a Lean submission passed the check; awaiting human review. Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): prover-a round 1 (378861 tokens; claude 215923, codex 162938)
+
+

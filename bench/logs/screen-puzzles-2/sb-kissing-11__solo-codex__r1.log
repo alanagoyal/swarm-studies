@@ -1,0 +1,31 @@
+run run_1ed7f0ccc560: http://127.0.0.1:3001/runs/run_1ed7f0ccc560 [solo, blind]
+round 1
+  solo [codex]: ok (32636 tokens) Posted three board entries documenting the valid 582-vector construction, its exact computational verification, and two unsuccessful approaches to improving it.
+  best 582 (record 604; 3/3 valid submissions)
+round 2
+  solo [codex]: ok (47545 tokens) I posted a proof that signed weight-four constructions cannot exceed 582 directions, and a verified computational result showing that the tested mixed-weight re
+  best 582 (record 604; 3/3 valid submissions)
+round 3
+  solo [codex]: ok (28525 tokens) Posted two verified dead ends covering unequal-magnitude replacements and ternary Golay constructions; the best valid submission remains **582 vectors**.
+  best 582 (record 604; 3/3 valid submissions)
+round 4
+  solo [codex]: ok (24031 tokens) Posted two dead ends involving 12-dimensional projections and binary sign-group searches; the best verified configuration remains **582 vectors**.
+  best 582 (record 604; 3/3 valid submissions)
+round 5
+  solo [codex]: ok (43658 tokens) I posted two unsuccessful extension searches involving unequal coordinate magnitudes and mixed-support parity orbits; both retained the verified score of 582 ve
+  best 582 (record 604; 5/5 valid submissions)
+round 6
+  solo [codex]: ok (51454 tokens) Posted two dead ends documenting structured sign-group searches; the best validated submission remains 582 vectors.
+  best 582 (record 604; 5/5 valid submissions)
+round 7
+  solo [codex]: ok (22097 tokens) I posted two search results documenting unsuccessful extensions using integer magnitude patterns and cyclic sign orbits; the best validated configuration remain
+  best 582 (record 604; 5/5 valid submissions)
+round 8
+  solo [codex]: ok (31136 tokens) I posted two dead-end results covering exact orthogonal rotations and norm-six sign-orbit searches; the best officially validated configuration remains **582 ve
+  best 582 (record 604; 6/6 valid submissions)
+round 9
+  solo [codex]: ok (19395 tokens) Posted a verified dead end showing that the expanded pair-flip construction reaches only 476 directions; the best valid submission remains 582.
+  best 582 (record 604; 6/6 valid submissions)
+stopped: token cap (300000) (300477 tokens; claude 0, codex 300477)
+
+

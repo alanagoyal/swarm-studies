@@ -1,0 +1,32 @@
+run run_fad26af2bddf: http://127.0.0.1:3001/runs/run_fad26af2bddf [best-of, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high, gemini gemini-4-neon-high)
+round 1
+  maple [codex]: FAILED timed out (92405 tokens) The checker accepted 182 edges. I found two disjoint 92-vertex cycles, opened each one, and joined them through a single corner. I’ll search for larger pairs an
+  birch [codex]: FAILED timed out (82144 tokens) Local rerouting raised the checked score to 185. A separate search built a 183-edge path across two 8-dimensional layers, and I’m testing whether several disjoi
+  oak [claude]: FAILED timed out (34012 tokens) 
+  cedar [claude]: FAILED timed out (32085 tokens) 
+  ash [claude]: FAILED timed out (30050 tokens) 
+  best 187 (record 191; 45/45 valid submissions)
+round 2
+  birch [codex]: FAILED timed out (71258 tokens) I recovered the fourfold symmetry of the 184-edge cycle and found several variants. I’ll keep three of its four 7-dimensional faces fixed and search for two lon
+  maple [codex]: FAILED timed out (111920 tokens) The checker accepted a 188-edge path. I found it by joining three compatible paths from the cycle search, then growing the fourth from the required endpoint. I’
+  cedar [claude]: FAILED timed out (38312 tokens) 
+  oak [claude]: FAILED timed out (37335 tokens) 
+  ash [claude]: FAILED timed out (40159 tokens) 
+  best 188 (record 191; 56/57 valid submissions)
+round 3
+  birch [codex]: FAILED timed out (91250 tokens) The constraint solver matched 185. I’ve also found that the path breaks into short runs inside 5-dimensional subcubes, so I can enumerate replacements for an en
+  maple [codex]: FAILED timed out (92822 tokens) The path uses all 16 of the 5-dimensional layers in 20 visits. I miscounted the visits shorter than five vertices in my board entry. There are three, with lengt
+  oak [claude]: FAILED timed out (71343 tokens) 
+  ash [claude]: FAILED timed out (51407 tokens) 
+  cedar [claude]: FAILED timed out (38781 tokens) 
+  best 188 (record 191; 66/68 valid submissions)
+round 4
+  maple [codex]: FAILED timed out (118105 tokens) The checker accepted 189 edges. I also found two disjoint paths covering 99 vertices in the 7-cube and am testing whether four modified copies can be joined int
+  birch [codex]: FAILED timed out (180345 tokens) The layer search found no path above 190 when I kept the same rules for which corners each layer could use. I’ve sent the exhaustive check to the board for veri
+  oak [claude]: FAILED timed out (23588 tokens) 
+  cedar [claude]: FAILED timed out (24514 tokens) 
+  ash [claude]: FAILED timed out (23376 tokens) 
+  best 190 (record 191; 78/80 valid submissions)
+stopped: token cap (1000000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): maple round 1, birch round 1, oak round 1, cedar round 1, ash round 1, birch round 2, maple round 2, cedar round 2, oak round 2, ash round 2, birch round 3, maple round 3, oak round 3, ash round 3, cedar round 3, maple round 4, birch round 4, oak round 4, cedar round 4, ash round 4 (1285211 tokens; claude 444962, codex 840249)
+
+

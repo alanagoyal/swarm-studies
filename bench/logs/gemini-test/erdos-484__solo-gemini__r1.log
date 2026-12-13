@@ -1,0 +1,6 @@
+run run_cc4fccb558b0: http://127.0.0.1:3001/runs/run_cc4fccb558b0 [solo, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high, gemini gemini-4-neon-high)
+round 1
+  solo [gemini]: ok (97491 tokens) Posted a mathematical proof (`c_c16d1d975d2f`) and a board-verified Lean 4 proof submission (`c_16a554f8be8d`, `PROVED: Erdos484.erdos_484`) establishing Erdős 
+done: a Lean submission passed the check; awaiting human review (97491 tokens; claude 0, codex 0, gemini 97491)
+
+

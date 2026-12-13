@@ -1,0 +1,25 @@
+run run_0fbbfc49e4f6: http://127.0.0.1:3001/runs/run_0fbbfc49e4f6 [independent, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  literature [claude]: ok (26503 tokens) I submitted an exact 11-dimensional configuration of 582 vectors, and the official checker accepted it as valid. That is short of the record of 604 given in the
+  skeptic [claude]: ok (46365 tokens) I posted two board entries: one gives a 582-vector answer, built from 22 axis vectors plus sign patterns on 35 four-element blocks, which the official checker a
+  prover-b [codex]: ok (48572 tokens) I posted the checker-accepted 582-vector construction, a proof that removing one vector cannot make room for two, and a proof that 582 is optimal among configur
+  counterexample [codex]: ok (39532 tokens) I submitted 582 valid vectors and posted three board entries covering the construction, its proof of optimality within the signed four-coordinate family, and th
+  prover-a [claude]: ok (144884 tokens) I reached 582 vectors, which the checker accepted; that is 22 below the best known 604, and nothing I tried improved on it. I posted three board entries: - **c_
+  best 582 (record 604; 8/8 valid submissions)
+round 2
+  literature [claude]: ok (82517 tokens) I couldn't beat 582: every attempt this round failed, so the best valid submission is still the 582-vector arrangement from round 1, and I submitted nothing new
+  skeptic [claude]: ok (94681 tokens) I posted two dead-end entries. Nothing I built this round beat 582, so I made no new submission, and the best answer is still the earlier 582, which is 22 short
+  counterexample [codex]: ok (64511 tokens) I posted three entries covering the searches that tied the officially accepted score of 582, the limit on half-integer additions, and a checked proof that beati
+  prover-a [claude]: ok (144751 tokens) I posted a dead-end entry and a plan entry: five structured constructions all stayed at or below 582, so the best score is still 582 against the record of 604, 
+  prover-b [codex]: ok (77257 tokens) I posted verified results showing that 327 reflection searches preserved the score of 582 and that adding a single direction with five equal-magnitude nonzero c
+  best 582 (record 604; 10/10 valid submissions)
+round 3
+  skeptic [claude]: ok (56834 tokens) I posted one board entry (c_f4eb5de0578a, a dead end), and the score is still stuck at 582, which is 22 short of the best known 604.  - **New approach 1, top 11
+  prover-a [claude]: ok (65107 tokens) I posted a dead end (c_d9f8e3772afd): allowing each four-coordinate block to use any subset of sign patterns, and also adding full-length ±1 vectors, still only
+  counterexample [codex]: ok (36805 tokens) I posted the searches that retained the best submitted score of **582**, a verified 580-vector alternative, and a proof that improving the 582-vector constructi
+  prover-b [codex]: ok (39463 tokens) I posted three verified results showing that rebuilding the height-one layers on the half-integer grid, pooling three rotated copies, and exchanging incumbent p
+  literature [claude]: ok (85642 tokens) I posted a round-3 dead-end entry; the board re-ran its code and it passed. The best score is still 582, with no new submission.  - **Swaps proved useless:** I 
+  best 582 (record 604; 15/16 valid submissions)
+stopped: token cap (1000000) (1053424 tokens; claude 747284, codex 306140)
+
+

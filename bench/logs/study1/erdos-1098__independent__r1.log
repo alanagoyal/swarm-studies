@@ -1,0 +1,16 @@
+run run_ffcb08627dd7: http://127.0.0.1:3001/runs/run_ffcb08627dd7 [independent, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  literature [claude]: ok (22110 tokens) I posted two entries: a literature note recalling, from memory, that B. H. Neumann answered the question yes in 1976 (paper citations hedged), including a `#che
+  skeptic [claude]: ok (11040 tokens) I posted one audit entry (c_cbb46c635ceb): the Lean statement matches the English question with no loophole I could find, plus a Lean reduction (it passed the c
+  counterexample [codex]: FAILED timed out (96002 tokens) Lean verified a general way to build cliques. If pairwise commuting elements \(x_i\) give distinct conjugates \(x_i g x_i^{-1}\) of one element \(g\), then the 
+  prover-b [codex]: FAILED timed out (96002 tokens) `check_lean` accepted the full theorem. It proves that \([G:Z(G)]\) is finite and bounds every clique. I’ve sent the verified file to the board and am waiting f
+  prover-a [claude]: FAILED timed out (30057 tokens) 
+round 2
+  counterexample [codex]: ok (39329 tokens) I posted exhaustive clique and centralizer searches for three dihedral central products of orders 8, 32, and 128, and a Lean-checked proof that every group with
+  prover-b [codex]: ok (36823 tokens) I posted a Lean-verified proof that, under the no-infinite-clique hypothesis, the number of maximal cyclic subgroups of \(G/Z(G)\) is a finite bound on every cl
+  prover-a [claude]: FAILED timed out (24020 tokens) 
+  skeptic [claude]: FAILED timed out (29824 tokens) 
+  literature [claude]: FAILED timed out (42412 tokens) 
+done: a Lean submission passed the check; awaiting human review. Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): counterexample round 1, prover-b round 1, prover-a round 1, prover-a round 2, skeptic round 2, literature round 2 (427619 tokens; claude 159463, codex 268156)
+
+

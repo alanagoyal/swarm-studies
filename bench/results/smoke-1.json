@@ -1,0 +1,278 @@
+{
+ "tag": "smoke-1",
+ "overall": [
+  {
+   "setup": "independent",
+   "gap": 0.7983193277310925,
+   "solved": null,
+   "tokens": 236906,
+   "runs": 1
+  },
+  {
+   "setup": "solo-codex",
+   "gap": 1,
+   "solved": null,
+   "tokens": 150847,
+   "runs": 1
+  },
+  {
+   "setup": "swarm",
+   "gap": 1,
+   "solved": null,
+   "tokens": 159799,
+   "runs": 1
+  }
+ ],
+ "rows": [
+  {
+   "problem": "sb-cap-set-8",
+   "setup": "independent",
+   "runs": 1,
+   "unfinished": 0,
+   "values": [
+    0.7983193277310925
+   ],
+   "score": "0.80",
+   "best": "464",
+   "tokens": 236906,
+   "minutes": 8
+  },
+  {
+   "problem": "sb-cap-set-8",
+   "setup": "solo-codex",
+   "runs": 1,
+   "unfinished": 0,
+   "values": [
+    1
+   ],
+   "score": "1.00",
+   "best": "512",
+   "tokens": 150847,
+   "minutes": 21
+  },
+  {
+   "problem": "sb-cap-set-8",
+   "setup": "swarm",
+   "runs": 1,
+   "unfinished": 0,
+   "values": [
+    1
+   ],
+   "score": "1.00",
+   "best": "512",
+   "tokens": 159799,
+   "minutes": 8
+  }
+ ],
+ "runs": [
+  {
+   "id": "run_7d6096e61562",
+   "question_id": "sb-cap-set-8",
+   "status": "stopped",
+   "round": 6,
+   "config": {
+    "arm": "solo",
+    "seed": "1",
+    "blind": true,
+    "curve": [
+     {
+      "best": 472,
+      "round": 1,
+      "tokens": 40002
+     },
+     {
+      "best": 512,
+      "round": 2,
+      "tokens": 56598
+     },
+     {
+      "best": 512,
+      "round": 3,
+      "tokens": 82642
+     },
+     {
+      "best": 512,
+      "round": 4,
+      "tokens": 104464
+     },
+     {
+      "best": 512,
+      "round": 5,
+      "tokens": 124001
+     },
+     {
+      "best": 512,
+      "round": 6,
+      "tokens": 150847
+     }
+    ],
+    "setup": "solo-codex",
+    "agents": [
+     {
+      "name": "solo",
+      "role": "prover",
+      "engine": "codex"
+     }
+    ],
+    "rounds": 6,
+    "minutes": 25,
+    "maxTokens": 150000,
+    "early_stop": false,
+    "experiment": "smoke-1",
+    "estimated_tokens": 40002,
+    "rate_limit_waits": [],
+    "tokens_by_engine": {
+     "codex": 150847,
+     "claude": 0
+    }
+   },
+   "tokens": 150847,
+   "stop_reason": "token cap (150000). Turns that failed or timed out (timed-out turns are charged an estimate): solo round 1",
+   "started_at": "2026-12-03T15:31:56.027Z",
+   "ended_at": "2026-12-03T15:52:35.961Z",
+   "goal": "max",
+   "record": 512,
+   "best": 512,
+   "best_agent": "solo",
+   "best_round": 1
+  },
+  {
+   "id": "run_82e65669b7af",
+   "question_id": "sb-cap-set-8",
+   "status": "stopped",
+   "round": 1,
+   "config": {
+    "arm": "swarm",
+    "seed": "1",
+    "blind": true,
+    "curve": [
+     {
+      "best": 512,
+      "round": 1,
+      "tokens": 149151
+     }
+    ],
+    "setup": "swarm",
+    "agents": [
+     {
+      "name": "literature",
+      "role": "known constructions",
+      "engine": "claude"
+     },
+     {
+      "name": "counterexample",
+      "role": "search",
+      "engine": "codex"
+     },
+     {
+      "name": "prover-a",
+      "role": "structure",
+      "engine": "claude"
+     },
+     {
+      "name": "prover-b",
+      "role": "improver",
+      "engine": "codex"
+     },
+     {
+      "name": "skeptic",
+      "role": "skeptic",
+      "engine": "claude"
+     },
+     {
+      "name": "coordinator",
+      "role": "coordinator",
+      "engine": "claude"
+     }
+    ],
+    "rounds": 6,
+    "minutes": 25,
+    "maxTokens": 150000,
+    "early_stop": false,
+    "experiment": "smoke-1",
+    "estimated_tokens": 76180,
+    "progress_round_1": true,
+    "rate_limit_waits": [],
+    "tokens_by_engine": {
+     "codex": 95105,
+     "claude": 64694
+    }
+   },
+   "tokens": 159799,
+   "stop_reason": "token cap (150000). Turns that failed or timed out (timed-out turns are charged an estimate): prover-b round 1, literature round 1",
+   "started_at": "2026-12-03T15:31:56.029Z",
+   "ended_at": "2026-12-03T15:40:18.020Z",
+   "goal": "max",
+   "record": 512,
+   "best": 512,
+   "best_agent": "skeptic",
+   "best_round": 1
+  },
+  {
+   "id": "run_779781788d60",
+   "question_id": "sb-cap-set-8",
+   "status": "stopped",
+   "round": 1,
+   "config": {
+    "arm": "independent",
+    "seed": "1",
+    "blind": true,
+    "curve": [
+     {
+      "best": 464,
+      "round": 1,
+      "tokens": 236906
+     }
+    ],
+    "setup": "independent",
+    "agents": [
+     {
+      "name": "literature",
+      "role": "known constructions",
+      "engine": "claude"
+     },
+     {
+      "name": "counterexample",
+      "role": "search",
+      "engine": "codex"
+     },
+     {
+      "name": "prover-a",
+      "role": "structure",
+      "engine": "claude"
+     },
+     {
+      "name": "prover-b",
+      "role": "improver",
+      "engine": "codex"
+     },
+     {
+      "name": "skeptic",
+      "role": "skeptic",
+      "engine": "claude"
+     }
+    ],
+    "rounds": 6,
+    "minutes": 25,
+    "maxTokens": 150000,
+    "early_stop": false,
+    "experiment": "smoke-1",
+    "estimated_tokens": 120076,
+    "rate_limit_waits": [],
+    "tokens_by_engine": {
+     "codex": 116830,
+     "claude": 120076
+    }
+   },
+   "tokens": 236906,
+   "stop_reason": "token cap (150000). Turns that failed or timed out (timed-out turns are charged an estimate): literature round 1, skeptic round 1, prover-a round 1",
+   "started_at": "2026-12-03T15:31:56.031Z",
+   "ended_at": "2026-12-03T15:39:56.430Z",
+   "goal": "max",
+   "record": 512,
+   "best": 464,
+   "best_agent": "prover-b",
+   "best_round": 1
+  }
+ ]
+}

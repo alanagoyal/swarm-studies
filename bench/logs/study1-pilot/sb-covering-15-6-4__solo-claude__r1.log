@@ -1,0 +1,19 @@
+run run_96689fed37df: http://127.0.0.1:3001/runs/run_96689fed37df [solo, blind]
+round 1
+  solo [claude]: FAILED timed out (27213 tokens) 
+  best 133 (record 117; 1/2 valid submissions)
+round 2
+  solo [claude]: FAILED timed out (14953 tokens) 
+  best 133 (record 117; 1/2 valid submissions)
+round 3
+  solo [claude]: FAILED timed out (18362 tokens) 
+  best 133 (record 117; 1/2 valid submissions)
+round 4
+  solo [claude]: FAILED timed out (22395 tokens) 
+  best 125 (record 117; 3/5 valid submissions)
+round 5
+  solo [claude]: FAILED timed out (6861 tokens) 
+  best 125 (record 117; 3/5 valid submissions)
+stopped: time cap (90 min). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): solo round 1, solo round 2, solo round 3, solo round 4, solo round 5 (89784 tokens; claude 89784, codex 0)
+
+

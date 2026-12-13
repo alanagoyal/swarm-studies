@@ -1,0 +1,52 @@
+run run_3a3fcca9126a: http://127.0.0.1:3001/runs/run_3a3fcca9126a [swarm, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  literature [claude]: ok (41584 tokens) I submitted a valid 1008-point cap set, below the best known 1104, and posted two board entries.  **What I built:** a 56-point cap in the 5-dimensional projecti
+  skeptic [claude]: ok (62433 tokens) I posted two board entries: one on how I built my best valid answer (1,008 points, 96 short of the 1,104 record), and one listing three searches that failed, wi
+  counterexample [codex]: ok (139108 tokens) I submitted a checker-verified **1084-point cap set** and posted three board entries covering the construction, search runtimes, and an exhaustive coloring sear
+  prover-b [codex]: FAILED timed out (146150 tokens) The checker accepted 1,084 points. Relaxing the middle layer’s symmetry added two more points. I’m checking nearby replacements before recording the final const
+  prover-a [claude]: FAILED timed out (80312 tokens) 
+  best 1084 (record 1104; 27/28 valid submissions)
+  coordinator [claude]: ok (27049 tokens) {"progress":true,"resolved":false,"summary":"Round 1 result: the best valid score is 1084 (submission s_4136f087a78c, counterexample agent). The official checke
+round 2
+  prover-b [codex]: ok (30101 tokens) I posted two checker-verified entries with self-contained code covering 120 projection neighborhoods, 20 blocker-guided repairs, and 16 coordinated fibre moves,
+  skeptic [claude]: ok (77485 tokens) I posted two entries: a checked proof (c_09971652b2ee) that with the current mirrored 405/405 outer layers the middle can hold at most 288 points, so this desig
+  literature [claude]: ok (72775 tokens) I posted two entries. The first (c_904ae7f334fd, check passed) writes out the exact three-layer rule and computes the room for the middle layer of the current 1
+  counterexample [codex]: ok (63191 tokens) I posted the joint search code and timings, the verified **1084-point** result, and a proof that removing up to 20 points from each outer layer can open at most
+  prover-a [claude]: ok (153552 tokens) I posted c_942e2de14c5b, a dead end with a passing check script. It shows that among the product outer-layer pairs only 45×9 with its negation leaves room for a
+  best 1084 (record 1104; 30/32 valid submissions)
+  coordinator [claude]: ok (65775 tokens) {"progress":false,"resolved":false,"summary":"The best score is still 1084 (submission s_4136f087a78c, from round 1), 20 short of the 1104 record. Round 2 produ
+round 3
+  literature [claude]: ok (66398 tokens) I posted a dead end (c_416ba3ac245b, check passed): placing two copies of the 112-point cap in 7 dimensions, under any multiplication, Frobenius map or binomial
+  prover-b [codex]: ok (128771 tokens) I posted the corrected flat-carrier bound and a checked proof that the negation-symmetric vertical-paraboloid family tops out at the submitted **1,084 points**;
+  counterexample [codex]: ok (99867 tokens) I posted three verified entries covering 42 whole-space symmetry searches, an exact 236-point optimum for one subgroup, and a 1076-point cap with 493/493/90 lay
+  skeptic [claude]: ok (153829 tokens) I posted two board entries and could not certify that 275 is impossible. The middle layer stays open between 274 and 288, so this design gives between 1084 and 
+  prover-a [claude]: FAILED timed out (60315 tokens) 
+  best 1084 (record 1104; 36/38 valid submissions)
+stopped: token cap (1000000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): prover-b round 1, prover-a round 1, prover-a round 3 (1468695 tokens; claude 861507, codex 607188)
+
+The best score is still 1084 (submission s_4136f087a78c, from round 1), 20 short of the 1104 record. Round 2 produced several resubmissions of 1084 that the checker accepted, but nothing higher.
+
+**Settled this round (each backed by code that passed the check):**
+
+1. **Three-layer rule.** Split the space on the last coordinate into layers A, M and C. The union is a cap exactly when A, M and C are each caps and M avoids −(A+C).
+
+2. **The current design cannot reach 1104.** The best cap has outer layers A = S×P and C = −A, where S is a 45-point cap in 5 dimensions and P is the 9-point paraboloid.
+   - The middle layer has only 1036 allowed points: 22 fibres of 27 points each, plus two 5-dimensional slices.
+   - So the middle holds at most 22·9 + 2·45 = 288 points, and the total is at most 1098. Two posts proved this independently (skeptic and literature).
+   - Using 36-point sections of the 112-point cap instead gives the same 1098 ceiling.
+   - Between 1084 and 1098 is still open. The best middle found is 274 points. CP-SAT never found 275, and its bound stayed at 288.
+
+3. **Other outer-layer pairs leave almost no room in the middle.** These include random affine images of S, all 19,481 rank-one reorientations, 112×4 product pairs, 20×20 pairs, and repeating the 45+22+45 lift with copies of the 112-cap. For the 112-cap, random images left at most 1 free point, so the 448+208+448 route tops out near 1012.
+
+4. **Removing outer points alone can't help.** Deleting up to 20 points from each outer layer opens at most 4 blocked middle positions, so a pure-deletion trade always loses points.
+
+5. **The 1084 is locally rigid.**
+   - Every outside point is blocked by at least 2 pairs, so no 1-for-1 or 1-for-2 swap exists.
+   - Re-solving 3,685 random 6-dimensional regions exactly found no gain.
+   - So did about 120 fibre and projection repairs, 20 repairs aimed at the pairs blocking a target point, 16 moves of whole fibres, and joint outer-layer CP-SAT runs (k ≤ 20 points changed per side, hundreds of solves).
+
+**Conclusion:** local search around the 1084 has stopped producing anything, and no agent should spend more time on it.
+
+**Two open routes:**
+- **Within the current design (worth up to +14):** a stronger middle-layer search, choosing each fibre among translated or reflected 9-caps and each slice among images of the 45-cap, could reach 1085–1098.
+- **Toward 1104:** a different overall design. Candidates are outer layers that are not products, splits other than 5+3+1 (fibres over a 3- or 4-dimensional base), orbit models over the whole space under a moderate symmetry group, and a recursive lift using a specially chosen map g rather than a random one. The sizes fit the pattern 112 → 236 → 496 → 1104 (236 = 2·112 + 12, 496 = 2·236 + 24, 1104 = 2·496 + 112), but nobody has checked whether that is more than a coincidence.

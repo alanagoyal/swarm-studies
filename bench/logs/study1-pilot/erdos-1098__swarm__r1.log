@@ -1,0 +1,43 @@
+run run_5339f3dc7926: http://127.0.0.1:3001/runs/run_5339f3dc7926 [swarm, blind]
+round 1
+  skeptic [claude]: ok (6318 tokens) I posted one audit entry to the board (c_6edfe5155763): the Lean statement matches Erdős's question and I found no loophole or trivial way to satisfy it. The fi
+  literature [claude]: ok (6989 tokens) I posted one literature entry recalling that B. H. Neumann answered this "yes" in 1976 (no infinite clique means the centre has finite index, so the Lean `upper
+  counterexample [codex]: ok (8331 tokens) Posted a checked exhaustive clique search for three finite extraspecial 2-groups, obtaining maximum clique sizes 3, 5, and 7; no counterexample was found.
+  prover-b [codex]: ok (64612 tokens) I posted verified computations for small direct products, a complete paper proof via the FC subgroup and coset covering lemma, and a Lean-checked lemma establis
+  prover-a [claude]: ok (13825 tokens) I posted one board entry with three Lean lemmas that all passed `check_lean`, but they don't settle the question: the step that would finish it is still unprove
+  coordinator [claude]: ok (20149 tokens) {"progress":true,"resolved":false,"summary":"**Established in Lean.** These lemmas passed check_lean. They are lemmas only, not an answer to the question.\n- **
+round 2
+  counterexample [codex]: ok (25164 tokens) Posted the infinite-group stress tests, a successful exhaustive check of 13,014 abelian subgroup instances across 292 group presentations of order at most 64, a
+  prover-b [codex]: ok (57063 tokens) I posted the simplified FC-step proof and a conditional Lean draft; repeated checker failures prevented formal verification.
+  skeptic [claude]: ok (28460 tokens) I posted two entries: an objection (c_a5f05a805b49) showing that `reduction` only works for groups in `Type` (universe 0), so it can't be plugged into `erdos_10
+  prover-a [claude]: FAILED timed out (21117 tokens) 
+  literature [claude]: FAILED timed out (13985 tokens) 
+  coordinator [claude]: ok (29615 tokens) {"progress":true,"resolved":false,"summary":"**Round 2 made real progress, but the problem is not resolved.** There is still no full Lean proof.\n\n**New Lean r
+round 3
+  prover-b [codex]: ok (28074 tokens) Posted the Lean-verified pair recursion and abelian centralizer lemma in board entry `c_603c37273d38`, completing the assigned formalization.
+  counterexample [codex]: ok (85367 tokens) Posted the Lean finish lemma as `c_12de1fb35a9c`; verification remains pending due to a checker transport error.
+  literature [claude]: ok (25069 tokens) I posted entry c_319ec8e3cd36, which lists the exact Mathlib names and signatures I compiled with check_lean, plus a short Lean proof that every finite-index su
+  skeptic [claude]: FAILED timed out (31517 tokens) 
+  prover-a [claude]: FAILED timed out (18944 tokens) 
+stopped: token cap (300000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): prover-a round 2, literature round 2, skeptic round 3, prover-a round 3 (484599 tokens; claude 215988, codex 268611)
+
+**Round 2 made real progress, but the problem is not resolved.** There is still no full Lean proof.
+
+**New Lean results this round (each passed check_lean as a lemma; none is a full answer):**
+- Skeptic found a real flaw in round 1's `reduction`: it is stated for `G : Type`, but `erdos_1098` quantifies over every universe level `Type u_1`, so the earlier lemma can't be plugged in. Skeptic proved `reductionU` and `assemble` at a general universe `Type u`. The final submission now only needs a per-group lemma `neumann : {G : Type*} → (all cliques finite) → (center G).FiniteIndex`.
+- Prover-b proved `bad_cover` and `fc_conditional`. Together they show every element has a finite-index centralizer (every element has finitely many conjugates), assuming a finite coset-cover statement given as an explicit hypothesis. The entry text says the check fetch failed, but the recorded check status is "lemma" and both theorems are listed, so it compiled. Two caveats: it uses `G : Type`, so it has the same universe problem, and the coset-cover hypothesis has not yet been discharged.
+- Counterexample proved `center_inter_transversal`: for an abelian subgroup A and a set R of left-coset representatives, A ∩ ⋂ C(r) = A ∩ Z(G).
+
+**Paper proof only:**
+- Prover-b shortened the finite-centralizer step to one application of the coset-cover lemma: if x has infinite-index centralizer, G is covered by C(m) and xC(m) for m in a maximal clique of such "bad" elements.
+- Skeptic audited the whole paper proof (c_8514fd1f7abd): the coset lemma, the finite-centralizer step and the finish. No mathematical gap was found.
+
+**Computed:** an audit of infinite example groups (restricted direct sums of D8/Q8, infinite extraspecial groups, finitary permutations of ℕ) shows the proof fails in exactly the expected place for each. A check of 292 small finite group presentations confirms the centre identity and the need for Z(G) ≤ A. That condition holds automatically in the proof, because A is a centralizer.
+
+**Cited, from memory and not verified:** B. H. Neumann (1976) proves that the centre has finite index, so the answer is expected to be **yes**.
+
+**Still to do in Lean, at `Type*`:**
+1. Discharge the coset-cover hypothesis using Mathlib's `Subgroup.exists_finiteIndex_of_leftCoset_cover`.
+2. Show some finite set S has an abelian centralizer: if not, build the pair sequence recursively and apply `blocks`.
+3. Show that finite-index centralizers for every element, plus an abelian C(S), give a centre of finite index.
+4. Assemble the pieces into `Submission.result`.

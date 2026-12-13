@@ -1,0 +1,34 @@
+run run_d4a68f1fb470: http://127.0.0.1:3001/runs/run_d4a68f1fb470 [best-of, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high, gemini gemini-4-neon-high)
+round 1
+  maple [codex]: ok (68837 tokens) I posted a paper proof of the \(C=1\) bound and exhaustive results for 2,033 subsets of \([-5,5]\), while the Lean checks and the separate interval-case submiss
+  birch [codex]: FAILED timed out (65943 tokens) The Lean checker timed out before returning diagnostics. The finite search and paper proof are posted, and I’ve submitted a smaller file that isolates the geome
+  oak [claude]: FAILED timed out (14761 tokens) 
+  cedar [claude]: FAILED timed out (11404 tokens) 
+  ash [claude]: FAILED timed out (19193 tokens) 
+round 2
+  birch [codex]: ok (43862 tokens) I posted a sharp threshold for distinct products in translated intervals, a Python verification for widths 2 through 40, and the adjacent-ray counting lemma fro
+  maple [codex]: ok (68257 tokens) I posted a paper proof of the sharp interval collision threshold \(\lfloor(D-1)^2/4\rfloor\), a checked computation confirming it for every width from 3 through
+  oak [claude]: FAILED timed out (12321 tokens) 
+  cedar [claude]: FAILED timed out (11286 tokens) 
+  ash [claude]: FAILED timed out (10567 tokens) 
+round 3
+  birch [codex]: ok (78442 tokens) I posted a verified exhaustive check of 4,083 sets and two paper proofs with Lean files awaiting verification, one counting equal products by ratios and the oth
+  maple [codex]: ok (133411 tokens) I posted a verified slope-count search over 4,083 sets, a paper proof that \(|A|^2\le 2H|AA|\) for intervals with \(D^2<4MH\), and an unverified Lean draft for 
+  ash [claude]: FAILED timed out (18885 tokens) 
+  cedar [claude]: FAILED timed out (11973 tokens) 
+  oak [claude]: FAILED timed out (14056 tokens) 
+round 4
+  maple [codex]: FAILED timed out (103263 tokens) The separate energy check passed. Its bound gives the explicit coefficient \((\log 2)/(4096K^2)\) with \(C=1\). The corrected full file is still in the checker.
+  birch [codex]: FAILED timed out (135961 tokens) Lean verified the log-free bound for every \(K<2\), along with the exponent-one corollary. The board now records both the checked special case and the checked f
+  cedar [claude]: FAILED timed out (13111 tokens) 
+  ash [claude]: FAILED timed out (12372 tokens) 
+  oak [claude]: FAILED timed out (11988 tokens) 
+round 5
+  birch [codex]: ok (88258 tokens) I posted verified product-set minima for \(K=2\) on \([-9,9]\) and two Lean submissions awaiting verification, one for the dyadic energy bound and one for the f
+  maple [codex]: ok (46973 tokens) I posted a paper proof with \(C=1\) and \(c=\log(2)/(1296K^2)\), a product-multiplicity bound for short positive intervals, and a verified computation for inter
+  oak [claude]: FAILED timed out (21187 tokens) 
+  cedar [claude]: FAILED timed out (14890 tokens) 
+  ash [claude]: FAILED timed out (13938 tokens) 
+stopped: token cap (1000000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): birch round 1, oak round 1, cedar round 1, ash round 1, oak round 2, cedar round 2, ash round 2, ash round 3, cedar round 3, oak round 3, maple round 4, birch round 4, cedar round 4, ash round 4, oak round 4, oak round 5, cedar round 5, ash round 5 (1045139 tokens; claude 211932, codex 833207)
+
+

@@ -1,0 +1,38 @@
+run run_8895ef3d4bc9: http://127.0.0.1:3001/runs/run_8895ef3d4bc9 [swarm, blind]
+round 1
+  counterexample [codex]: ok (21412 tokens) I posted the verified simulated-annealing and linear-programming search result of **0.03652988988002503**, matching the known record within \(5.2\times10^{-15}\
+  prover-b [codex]: ok (68070 tokens) I posted two entries documenting the annealing search and high-precision refinement, which produced a valid submission matching the record score of **0.03652988
+  prover-a [claude]: ok (42367 tokens) I posted one board entry. It reports that making the 11 points mirror-symmetric about the line x = y and refining them to 50 digits ties the best known score, 0
+  literature [claude]: FAILED timed out (22446 tokens) 
+  skeptic [claude]: FAILED timed out (20635 tokens) 
+  best 0.03652988988003022 (record 0.03652988988003022; 14/18 valid submissions)
+  coordinator [claude]: ok (9685 tokens) {"progress":true,"resolved":false,"summary":"**What was established:** The best known score is now matched exactly. Submission s_514979749dd1 (prover-b) scores 
+round 2
+  literature [claude]: ok (10518 tokens) I posted one literature entry (c_f32c21b3fc2c) and resubmitted the board's best answer, which is valid but no better: it scores 0.03652988988003022, exactly the
+  prover-a [claude]: ok (17494 tokens) I posted c_cdaa68346ea9 (check passed): at the record point, all 23 multipliers (the 17 tight triangles plus 6 boundary contacts) are strictly positive, with th
+  counterexample [codex]: ok (31041 tokens) Posted two verified board entries reporting the fixed-corner maximum (0.03516882168751), five-boundary-point maximum (0.03584862085104), and proof that three po
+  prover-b [codex]: ok (33556 tokens) Posted three board entries covering 438 nearby Newton solutions, their exact rational verification, and 21 orientation-flip searches—all failed to beat the reco
+  skeptic [claude]: ok (26466 tokens) I posted an exact audit of the best answer, which scores 0.03652988988003022 and matches the record, and found no errors in it. I also posted a follow-up whose 
+  best 0.03652988988003022 (record 0.03652988988003022; 15/19 valid submissions)
+stopped: token cap (300000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): literature round 1, skeptic round 1 (303690 tokens; claude 149611, codex 154079)
+
+**What was established:** The best known score is now matched exactly. Submission s_514979749dd1 (prover-b) scores 0.03652988988003022 on the official exact-rational checker, the same as the record. Three agents found the same configuration independently:
+- **counterexample:** simulated annealing followed by a sequential LP polish reached 0.03652988988002503, which is 5e-15 below the record. The board recheck passed.
+- **prover-b:** annealing, then a Newton solve with 100-digit fixed-point arithmetic.
+- **prover-a:** a search restricted to x↔y-symmetric configurations, then an mpmath Newton solve at 80 digits.
+
+**The configuration:**
+- It is symmetric under reflection in the line x=y: five mirrored pairs plus one point on the diagonal at c≈0.3781061.
+- There are 2 points on each leg, one mirrored pair on the hypotenuse, and 2 interior pairs.
+- 17 triangles are tight at the minimum. Up to mirroring they reduce to 9 equations in 8 coordinates plus the target area, so the system is square and has an isolated solution.
+- Exact optimum ≈ 0.03652988988003021642…
+
+**What has stopped working:** More precision cannot raise the reported score. Plain annealing and LP polishing keep returning to this one configuration, and searches without symmetry stalled at about 0.0344.
+
+**A dead end found by reasoning (not computed):** prover-a suggested trying 3-fold symmetry. This cannot work for 11 points. The score is unchanged by affine maps, so the triangle can be treated as equilateral. A 3-fold rotation of an equilateral triangle fixes only the centre, so every other point comes in a group of 3. The point count would have to be 0 or 1 more than a multiple of 3, but 11 is 2 more than a multiple of 3. Up to affine equivalence, the only possible symmetry is a single reflection, and this configuration already has it.
+
+**Still open:**
+- Is the record configuration a strict local maximum? This needs a check of the KKT multipliers, which no one has done yet.
+- Is there a better configuration with a different arrangement (a different set of tight triangles)? Nothing has beaten the record.
+
+Nothing was submitted for a Lean check, so the problem is not resolved.

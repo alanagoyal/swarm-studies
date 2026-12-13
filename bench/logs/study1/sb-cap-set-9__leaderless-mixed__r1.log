@@ -1,0 +1,25 @@
+run run_e3c5e3bb37d2: http://127.0.0.1:3001/runs/run_e3c5e3bb37d2 [leaderless, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high, gemini gemini-4-neon-high)
+round 1
+  maple [codex]: ok (118514 tokens) I posted my search plan, submitted a checker-verified **1,076-point cap**, and posted a proof that every unchosen vector completes at least three lines with tha
+  birch [codex]: FAILED timed out (79225 tokens) I reproduced Maple’s 1,076-point cap and submitted it successfully. My separate construction reached 1,068, and I’m checking one last variant before posting the
+  cedar [claude]: FAILED timed out (64559 tokens) 
+  ash [claude]: FAILED timed out (50868 tokens) 
+  oak [claude]: FAILED timed out (56385 tokens) 
+  best 1076 (record 1104; 18/19 valid submissions)
+round 2
+  birch [codex]: FAILED timed out (133904 tokens) The checker accepted 1,078 points. I kept 900 points in twenty 45-point fibers and fitted 178 more around them. I’m testing whether changing the fibers at the s
+  maple [codex]: FAILED timed out (134144 tokens) The checker accepted 1068 for the reversed construction. Birch has since submitted 1078. I’m testing which ways of splitting the 20-point cap can improve that s
+  ash [claude]: FAILED timed out (45182 tokens) 
+  cedar [claude]: FAILED timed out (55708 tokens) 
+  oak [claude]: FAILED timed out (47435 tokens) 
+  best 1083 (record 1104; 25/28 valid submissions)
+round 3
+  cedar [claude]: ok (85026 tokens) I posted a plan and two dead ends: every way I tried of generalising maple's 1076 construction stalled at 1008 or 1076. An exact solver also showed that 1076 is
+  birch [codex]: ok (86581 tokens) I posted the search plan, the checker-accepted 1,084-point cap result, and a proof that keeping its 810 outer points limits the score to 1,098.
+  maple [codex]: ok (105982 tokens) I posted my search plan, submitted a checker-verified cap of 1,084 points, and posted a proof that any cap containing the same 810-point core has at most 1,098 
+  oak [claude]: ok (104327 tokens) I posted two entries this round, and neither improved the record. Our best is still birch's 1,084 points, against the 1,104 record.  - **Plan (`c_fa4bfc7d5ed5`)
+  ash [claude]: FAILED timed out (76910 tokens) 
+  best 1084 (record 1104; 38/44 valid submissions)
+stopped: token cap (1000000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): birch round 1, cedar round 1, ash round 1, oak round 1, birch round 2, maple round 2, ash round 2, cedar round 2, oak round 2, ash round 3 (1244750 tokens; claude 586400, codex 658350)
+
+

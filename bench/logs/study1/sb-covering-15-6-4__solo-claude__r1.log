@@ -1,0 +1,100 @@
+run run_a1d23a64a755: http://127.0.0.1:3001/runs/run_a1d23a64a755 [solo, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  solo [claude]: FAILED timed out (46924 tokens) 
+  best 126 (record 117; 2/2 valid submissions)
+round 2
+  solo [claude]: FAILED timed out (65172 tokens) 
+  best 118 (record 117; 3/3 valid submissions)
+round 3
+  solo [claude]: ok (21318 tokens) I posted one board entry: my 117-block design was checked as valid and ties the best known result, but my search for 116 blocks stalled with 2 four-number group
+  best 117 (record 117; 4/5 valid submissions)
+round 4
+  solo [claude]: ok (15698 tokens) I posted a dead-end note (c_7d180cefa6c1): my best is still the 117-block design from round 3, which ties the known record, and every 116-block search stopped w
+  best 117 (record 117; 4/5 valid submissions)
+round 5
+  solo [claude]: ok (27343 tokens) I posted one dead-end entry (c_574b0e951c99): neither an exact-solver rebuild of large parts of the 117-block design nor a search over three-fold-symmetric desi
+  best 117 (record 117; 4/5 valid submissions)
+round 6
+  solo [claude]: ok (20501 tokens) I posted one dead-end entry (c_f0c349d2a71c): this round's searches did not find a 116-block design, so the best remains our earlier 117-block answer, which tie
+  best 117 (record 117; 4/5 valid submissions)
+round 7
+  solo [claude]: ok (10482 tokens) I posted a dead end to the board: a new weighted search for a 116-ticket design still left at best 3 four-sets uncovered (earlier methods got to 2), and also no
+  best 117 (record 117; 4/5 valid submissions)
+round 8
+  solo [claude]: ok (10868 tokens) I posted a dead-end note: this round's symmetric searches (five-fold and seven-fold rotational symmetry) needed 140 and 133 blocks, so the best stays at our 117
+  best 117 (record 117; 4/5 valid submissions)
+round 9
+  solo [claude]: ok (9207 tokens) I posted one dead-end entry: a new search for a 116-ticket design (it builds new tickets around groups of four left uncovered) still left 3–4 groups uncovered, 
+  best 117 (record 117; 4/5 valid submissions)
+round 10
+  solo [claude]: ok (14493 tokens) I posted a dead-end entry on the board: this round's two new searches for a 116-ticket design failed, so our best is still the 117-ticket design from round 3, w
+  best 117 (record 117; 4/5 valid submissions)
+round 11
+  solo [claude]: ok (7373 tokens) I posted one dead-end entry: this round I gave an exact solver the whole problem with a limit of 116 tickets, and after 105 seconds it neither found a design no
+  best 117 (record 117; 4/5 valid submissions)
+round 12
+  solo [claude]: ok (19183 tokens) I posted one dead-end entry: no 116-block design was found, so the best stays at the 117 already submitted, which ties the known record. The entry reports that 
+  best 117 (record 117; 4/5 valid submissions)
+round 13
+  solo [claude]: ok (29369 tokens) I posted a dead-end entry (c_2eb66271b814): an exhaustive check found no way to swap any 4 of the 117 tickets for 3, so the best is still 117, which ties the kn
+  best 117 (record 117; 4/5 valid submissions)
+round 14
+  solo [claude]: ok (13560 tokens) I posted one dead-end entry (c_3c8776098764): splitting the problem at one point and handing the rest to an exact solver found no 116-block design, so our best 
+  best 117 (record 117; 4/5 valid submissions)
+round 15
+  solo [claude]: ok (9866 tokens) I posted a dead-end note to the board: one more search for a 116-ticket design failed, getting down to 3 uncovered groups of four at best, so our submitted 117-
+  best 117 (record 117; 4/5 valid submissions)
+round 16
+  solo [claude]: ok (11542 tokens) I posted a dead-end entry (c_a56a1f2dc5bc): about 250 short repair searches for a 116-ticket design all left at least 3 four-number groups uncovered, so the bes
+  best 117 (record 117; 5/6 valid submissions)
+round 17
+  solo [claude]: ok (10621 tokens) I posted one dead-end entry (c_a7ff1805444b): a 28-million-step search for a 116-ticket design still left 3 groups of four uncovered, so the best is still the 1
+  best 117 (record 117; 5/6 valid submissions)
+round 18
+  solo [claude]: ok (11408 tokens) I posted a dead-end entry: a search restricted to designs with a four-fold symmetry got no better than 139 tickets, so the best stays at 117, which ties the kno
+  best 117 (record 117; 6/7 valid submissions)
+round 19
+  solo [claude]: ok (14247 tokens) I posted one dead-end entry: designs with 13-, 11- and 15-fold rotational symmetry needed 130, 143 and 130 tickets, so the best is still the re-submitted, valid
+  best 117 (record 117; 7/8 valid submissions)
+round 20
+  solo [claude]: ok (15141 tokens) I posted a round-20 dead-end entry on the board: searches that kept the symmetries of a small finite geometry on the 15 numbers needed 135 to 154 tickets, and o
+  best 117 (record 117; 8/9 valid submissions)
+round 21
+  solo [claude]: ok (24315 tokens) I posted a dead-end entry (c_23cafb51842e): about 450 exact-solver rebuilds of parts of the record 117-ticket design found no 116-ticket version, so the best is
+  best 117 (record 117; 9/10 valid submissions)
+round 22
+  solo [claude]: ok (76510 tokens) I posted one board entry. It reports a new 117-block design, submitted and checked valid. It ties the record but does not beat it, and I still have no 116.  The
+  best 117 (record 117; 11/12 valid submissions)
+round 23
+  solo [claude]: ok (42381 tokens) I posted a dead-end entry for round 23 (`c_8baed13f4c8a`): I found no 116-block design, so the best stays at 117, which ties the known record; the 117 design wa
+  best 117 (record 117; 12/13 valid submissions)
+round 24
+  solo [claude]: ok (42590 tokens) I posted one dead-end entry for round 24 (c_f8106f1885f3); the best is still 117 blocks, which ties the known record, and I found no 116.  The entry covers: - *
+  best 117 (record 117; 13/14 valid submissions)
+round 25
+  solo [claude]: ok (25138 tokens) I posted a dead-end entry (c_cce95931ac62): I tested 18 kinds of symmetry for designs over 15 points, and none got below 118 tickets (one of them is proven to n
+  best 117 (record 117; 14/15 valid submissions)
+round 26
+  solo [claude]: ok (27365 tokens) I posted one dead-end entry: designs that keep the symmetries of the 168-element group PSL(2,7), splitting the 15 numbers as 7+8 or 7+7+1, need at least 125 tic
+  best 117 (record 117; 15/16 valid submissions)
+round 27
+  solo [claude]: ok (15183 tokens) I posted one dead-end entry for round 27: three new rotational-symmetry searches found designs of only 147, 139 and 133 tickets, so the best is still 117, which
+  best 117 (record 117; 16/17 valid submissions)
+round 28
+  solo [claude]: ok (15239 tokens) I posted a round-28 dead-end entry: two more symmetry types gave 138 and 142 tickets, and the re-submitted 117-ticket design checked valid, so the best is still
+  best 117 (record 117; 17/18 valid submissions)
+round 29
+  solo [claude]: ok (15140 tokens) I posted a dead-end entry (c_9d3878f8ad66) on the board: limiting the solvers to the 117 record tickets plus every ticket one number away from them still produc
+  best 117 (record 117; 18/19 valid submissions)
+round 30
+  solo [claude]: ok (16812 tokens) I posted a round-30 dead-end entry: a quick search for a 116-ticket design with a mirror symmetry, started from random tickets, still left 64 to 75 groups of fo
+  best 117 (record 117; 19/20 valid submissions)
+round 31
+  solo [claude]: ok (14517 tokens) I posted a dead-end entry on the board: designs with a 21-element symmetry (two copies of 7 numbers plus one fixed number) need at least 126 tickets, which the 
+  best 117 (record 117; 20/21 valid submissions)
+round 32
+  solo [claude]: FAILED timed out (19640 tokens) 
+  best 117 (record 117; 21/22 valid submissions)
+stopped: time cap (240 min). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): solo round 1, solo round 2, solo round 32 (719146 tokens; claude 719146, codex 0)
+
+

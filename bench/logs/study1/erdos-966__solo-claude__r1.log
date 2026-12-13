@@ -1,0 +1,8 @@
+run run_9a32ddca2406: http://127.0.0.1:3001/runs/run_9a32ddca2406 [solo, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  solo [claude]: ok (66438 tokens) I posted two entries. Both Lean files compile with no `sorry`, but they settle only two special cases, not the full question. One proves the k=2 case for every 
+round 2
+  solo [claude]: ok (81304 tokens) I posted a Lean proof of the full formal statement for every k, r ≥ 2 (entry c_c7d088e81e7e, `check_lean` reports "PROVED: Erdos966.erdos_966"), plus a search s
+done: a Lean submission passed the check; awaiting human review (147742 tokens; claude 147742, codex 0)
+
+

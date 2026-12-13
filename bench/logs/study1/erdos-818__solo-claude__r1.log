@@ -1,0 +1,10 @@
+run run_6cfa30d75692: http://127.0.0.1:3001/runs/run_6cfa30d75692 [solo, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  solo [claude]: FAILED timed out (52179 tokens) 
+round 2
+  solo [claude]: FAILED timed out (50752 tokens) 
+round 3
+  solo [claude]: ok (87874 tokens) I posted entry c_2b592fa4ff4e, a complete Lean proof of Erdős 818: if a set of n integers has few pairwise sums (at most K·n), it has at least c·n²/log n pairwi
+done: a Lean submission passed the check; awaiting human review. Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): solo round 1, solo round 2 (190805 tokens; claude 190805, codex 0)
+
+

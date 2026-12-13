@@ -1,0 +1,115 @@
+{
+ "tag": "screen-puzzles-3",
+ "overall": [
+  {
+   "setup": "solo-codex",
+   "gap": 1.0256410256410255,
+   "solved": null,
+   "tokens": 340020,
+   "runs": 1
+  }
+ ],
+ "rows": [
+  {
+   "problem": "sb-vdw-8-3",
+   "setup": "solo-codex",
+   "runs": 1,
+   "unfinished": 0,
+   "values": [
+    1.0256410256410255
+   ],
+   "score": "1.03",
+   "best": "530",
+   "tokens": 340020,
+   "minutes": 44
+  }
+ ],
+ "runs": [
+  {
+   "id": "run_e1297ef65ec3",
+   "question_id": "sb-vdw-8-3",
+   "status": "stopped",
+   "round": 9,
+   "config": {
+    "arm": "solo",
+    "seed": "1",
+    "blind": true,
+    "curve": [
+     {
+      "best": 530,
+      "round": 1,
+      "tokens": 131278
+     },
+     {
+      "best": 530,
+      "round": 2,
+      "tokens": 158357
+     },
+     {
+      "best": 530,
+      "round": 3,
+      "tokens": 184720
+     },
+     {
+      "best": 530,
+      "round": 4,
+      "tokens": 216056
+     },
+     {
+      "best": 530,
+      "round": 5,
+      "tokens": 238188
+     },
+     {
+      "best": 530,
+      "round": 6,
+      "tokens": 254229
+     },
+     {
+      "best": 530,
+      "round": 7,
+      "tokens": 276174
+     },
+     {
+      "best": 530,
+      "round": 8,
+      "tokens": 296788
+     },
+     {
+      "best": 530,
+      "round": 9,
+      "tokens": 340020
+     }
+    ],
+    "setup": "solo-codex",
+    "agents": [
+     {
+      "name": "solo",
+      "role": "prover",
+      "engine": "codex"
+     }
+    ],
+    "rounds": 100,
+    "minutes": 90,
+    "maxTokens": 300000,
+    "early_stop": false,
+    "experiment": "screen-puzzles-3",
+    "estimated_tokens": 0,
+    "rate_limit_waits": [],
+    "tokens_by_engine": {
+     "codex": 340020,
+     "claude": 0
+    }
+   },
+   "tokens": 340020,
+   "stop_reason": "token cap (300000)",
+   "started_at": "2026-12-04T21:10:48.556Z",
+   "ended_at": "2026-12-04T21:54:50.453Z",
+   "goal": "max",
+   "record": 522,
+   "best": 530,
+   "best_agent": "solo",
+   "best_round": 1
+  }
+ ]
+}

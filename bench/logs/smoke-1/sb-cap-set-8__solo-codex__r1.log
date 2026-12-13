@@ -1,0 +1,22 @@
+run run_7d6096e61562: http://127.0.0.1:3001/runs/run_7d6096e61562 [solo, blind]
+round 1
+  solo [codex]: FAILED timed out (40002 tokens) 
+  best 472 (record 512; 6/6 valid submissions)
+round 2
+  solo [codex]: ok (16596 tokens) Posted a verified 512-point construction matching the known record, a proof that small exchanges cannot improve it, and results from two unsuccessful computatio
+  best 512 (record 512; 9/10 valid submissions)
+round 3
+  solo [codex]: ok (26044 tokens) Posted two verified lemmas ruling out improvements involving up to 20 deletions and one unsuccessful randomized search; the best valid submission remains 512 po
+  best 512 (record 512; 10/11 valid submissions)
+round 4
+  solo [codex]: ok (21822 tokens) Posted three board entries documenting the limits of the exchange bound, a verified 96/208/208 hyperplane decomposition, and two computational searches that ret
+  best 512 (record 512; 13/14 valid submissions)
+round 5
+  solo [codex]: ok (19537 tokens) I posted the verified 256-point projective reduction, the limitations of the refined exchange bound, and two additional search results, retaining a valid score 
+  best 512 (record 512; 16/17 valid submissions)
+round 6
+  solo [codex]: ok (26846 tokens) Posted a verified five-fiber local optimality result and a symmetry-breaking search that retained the submitted record score of 512.
+  best 512 (record 512; 17/18 valid submissions)
+stopped: token cap (150000). Turns that failed or timed out (timed-out turns are charged an estimate): solo round 1 (150847 tokens; claude 0, codex 150847)
+
+

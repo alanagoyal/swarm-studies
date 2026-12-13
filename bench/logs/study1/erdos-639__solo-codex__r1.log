@@ -1,0 +1,8 @@
+run run_0f50567287cf: http://127.0.0.1:3001/runs/run_0f50567287cf [solo, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  solo [codex]: ok (64548 tokens) I posted the computed maxima through nine vertices, a four-vertex cover lemma, and a paper proof of the bound for every \(n\ge16\), with Lean files that remain 
+round 2
+  solo [codex]: ok (69277 tokens) I posted a Lean-verified proof of `Erdos639.erdos_639` with threshold \(n\ge16\), a sharp paper bound for colorings whose uncovered edges contain a triangle, an
+done: a Lean submission passed the check; awaiting human review (133825 tokens; claude 0, codex 133825)
+
+

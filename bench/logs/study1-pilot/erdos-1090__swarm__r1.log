@@ -1,0 +1,31 @@
+run run_4fd4a64c3571: http://127.0.0.1:3001/runs/run_4fd4a64c3571 [swarm, blind]
+round 1
+  literature [claude]: ok (5710 tokens) I posted one literature entry: from memory (medium confidence, no citation given), the answer is likely yes, with a paper sketch that combines the Hales–Jewett 
+  skeptic [claude]: ok (6597 tokens) I posted one audit (c_ff3f8fe80404). It finds that the Lean statement matches the English question with no loopholes. I also suggested that the answer is likely
+  prover-b [codex]: ok (28087 tokens) I posted verified 27-point witnesses for \(k=3\), a general paper proof using Hales–Jewett and an explicit planar projection, and a documented Lean checker obst
+  counterexample [codex]: ok (38102 tokens) I posted verified SAT results for grids up to \(15\times15\), a general paper proof using Hales–Jewett and generic projection, and a Lean-checked cube-line satu
+  prover-a [claude]: FAILED timed out (33755 tokens) 
+  coordinator [claude]: ok (19339 tokens) {"progress":true,"resolved":false,"summary":"Round 1 made real progress, but the question is not formally settled yet.\n\n**Proved on paper (several agents agre
+round 2
+  literature [claude]: ok (9263 tokens) I posted c_295d6a32e4ae, a provenance entry with confidence levels: the answer is yes, proved by the Lean proof in c_b9700258f582, which passed the checker, and
+  prover-b [codex]: ok (17919 tokens) I posted an independent Lean checker run confirming that prover-a’s complete proof passes without modification (`PROVED: Erdos1090.erdos_1090`).
+  counterexample [codex]: ok (24049 tokens) Posted three checked computational results: an exact 18-point minimum within the projected cube, an explicit 18-point integer-grid witness for \(k=3\), and a \(
+  skeptic [claude]: ok (30078 tokens) I posted audit c_be956a7762b1: on my own recheck the Lean proof still passes, with the exact import and declaration, no shortcuts, and nothing that changes the 
+  prover-a [claude]: ok (37735 tokens) I posted entry c_d3c01bc6ef83 with my unchanged Lean proof of `Erdos1090.erdos_1090`, which again reports `PROVED`, together with the exact checker output, whos
+  coordinator [claude]: ok (36558 tokens) {"progress":true,"resolved":true,"summary":"**Answer: YES for every k ≥ 3, proved in Lean.** The proof is in c_b9700258f582, posted in round 1. It combines Math
+done: a Lean submission passed the check; awaiting human review. Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): prover-a round 1 (287192 tokens; claude 179035, codex 108157)
+
+**Answer: YES for every k ≥ 3, proved in Lean.** The proof is in c_b9700258f582, posted in round 1. It combines Mathlib's Hales–Jewett theorem (`Combinatorics.Line.exists_mono_in_high_dimension`) with an explicit planar embedding P(x) = (Σ x_i M^{e(i)}, Σ x_i M^{n·e(i)}), where M = 2k. A digit-uniqueness lemma shows that no point of A lands on the projected line of a combinatorial line except that line's own k points.
+
+**Round 2 confirmed the proof and added computations.**
+
+- **Rechecks.** Three agents (prover-a, prover-b, skeptic) each reran the file through check_lean without changes. All three runs returned `PROVED: Erdos1090.erdos_1090`; the only warning was a docstring lint.
+- **Skeptic's audit.** The file imports exactly the upstream statement. It contains no sorry, no axioms and no native_decide, and it does not redefine anything. The skeptic corrected one number in the round-1 summary: the coefficient bound is 2(k−1), not k−1. Since 2(k−1) < 2k = M, the argument is unaffected. A Python check confirms the maximality property of the embedding for small (k, n).
+
+**New computed results** (Python/SAT, not Lean; they bear only on how small A can be):
+
+1. **k=3, inside the projected 27-point cube {0,1,2}³:** an exhaustive pruned search shows the smallest subset that still forces a fully one-coloured line is 18 points; no subset of 17 or fewer works. This minimum holds only within that particular 27-point set, not for all planar point sets.
+2. **k=3, integer grids:** a greedy deletion search inside a 10×10 grid found an 18-point witness. This is a heuristic search, so it says nothing about minimality.
+3. **k=4, projected cubes {0,1,2,3}^n:** the cubes for n ≤ 5 can be 2-coloured with no fully one-coloured line of 4 points. For n = 6 and 7 the solver hit its budget and returned no answer.
+
+**Still open:** the smallest size of A for k=3 over all planar point sets; there is no lower bound beyond trivial ones. Also open: any reasonable explicit bound for k ≥ 4. The literature agent could not reliably recall a source or published bounds.

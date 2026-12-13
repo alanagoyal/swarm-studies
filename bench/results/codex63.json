@@ -1,0 +1,1747 @@
+{
+ "tag": "codex63",
+ "overall": [
+  {
+   "setup": "solo-codex-6.3",
+   "gap": 0.9866656258471016,
+   "solved": 1,
+   "puzzleSpeed": 310159,
+   "leanSpeed": 43334,
+   "tokens": 545377,
+   "runs": 16
+  }
+ ],
+ "rows": [
+  {
+   "problem": "erdos-1008",
+   "setup": "solo-codex-6.3",
+   "runs": 1,
+   "unfinished": 0,
+   "values": [
+    1
+   ],
+   "speed": [
+    64994
+   ],
+   "score": "1/1 solved",
+   "best": "",
+   "tokens": 64994,
+   "minutes": 9
+  },
+  {
+   "problem": "erdos-1090",
+   "setup": "solo-codex-6.3",
+   "runs": 1,
+   "unfinished": 0,
+   "values": [
+    1
+   ],
+   "speed": [
+    33371
+   ],
+   "score": "1/1 solved",
+   "best": "",
+   "tokens": 33371,
+   "minutes": 9
+  },
+  {
+   "problem": "erdos-1098",
+   "setup": "solo-codex-6.3",
+   "runs": 1,
+   "unfinished": 0,
+   "values": [
+    1
+   ],
+   "speed": [
+    32524
+   ],
+   "score": "1/1 solved",
+   "best": "",
+   "tokens": 32524,
+   "minutes": 11
+  },
+  {
+   "problem": "erdos-639",
+   "setup": "solo-codex-6.3",
+   "runs": 1,
+   "unfinished": 0,
+   "values": [
+    1
+   ],
+   "speed": [
+    38094
+   ],
+   "score": "1/1 solved",
+   "best": "",
+   "tokens": 38094,
+   "minutes": 11
+  },
+  {
+   "problem": "erdos-753",
+   "setup": "solo-codex-6.3",
+   "runs": 1,
+   "unfinished": 0,
+   "values": [
+    1
+   ],
+   "speed": [
+    54017
+   ],
+   "score": "1/1 solved",
+   "best": "",
+   "tokens": 54017,
+   "minutes": 11
+  },
+  {
+   "problem": "erdos-818",
+   "setup": "solo-codex-6.3",
+   "runs": 1,
+   "unfinished": 0,
+   "values": [
+    1
+   ],
+   "speed": [
+    39342
+   ],
+   "score": "1/1 solved",
+   "best": "",
+   "tokens": 39342,
+   "minutes": 12
+  },
+  {
+   "problem": "erdos-948",
+   "setup": "solo-codex-6.3",
+   "runs": 1,
+   "unfinished": 0,
+   "values": [
+    1
+   ],
+   "speed": [
+    31374
+   ],
+   "score": "1/1 solved",
+   "best": "",
+   "tokens": 31374,
+   "minutes": 12
+  },
+  {
+   "problem": "erdos-966",
+   "setup": "solo-codex-6.3",
+   "runs": 1,
+   "unfinished": 0,
+   "values": [
+    1
+   ],
+   "speed": [
+    52959
+   ],
+   "score": "1/1 solved",
+   "best": "",
+   "tokens": 52959,
+   "minutes": 10
+  },
+  {
+   "problem": "sb-cap-set-9",
+   "setup": "solo-codex-6.3",
+   "runs": 1,
+   "unfinished": 0,
+   "values": [
+    0.9594594594594594
+   ],
+   "speed": [
+    227502
+   ],
+   "score": "0.96",
+   "best": "1080",
+   "tokens": 1091417,
+   "minutes": 238
+  },
+  {
+   "problem": "sb-covering-15-6-4",
+   "setup": "solo-codex-6.3",
+   "runs": 1,
+   "unfinished": 0,
+   "values": [
+    1
+   ],
+   "speed": [
+    108879
+   ],
+   "score": "1.00",
+   "best": "117",
+   "tokens": 1098416,
+   "minutes": 176
+  },
+  {
+   "problem": "sb-cw-code-23-6-10",
+   "setup": "solo-codex-6.3",
+   "runs": 1,
+   "unfinished": 0,
+   "values": [
+    0.9300341296928327
+   ],
+   "speed": [
+    128628
+   ],
+   "score": "0.93",
+   "best": "2926",
+   "tokens": 1003198,
+   "minutes": 185
+  },
+  {
+   "problem": "sb-degree-diameter-5-3",
+   "setup": "solo-codex-6.3",
+   "runs": 1,
+   "unfinished": 0,
+   "values": [
+    1
+   ],
+   "speed": [
+    254855
+   ],
+   "score": "1.00",
+   "best": "76",
+   "tokens": 1006792,
+   "minutes": 208
+  },
+  {
+   "problem": "sb-degree-diameter-6-3",
+   "setup": "solo-codex-6.3",
+   "runs": 1,
+   "unfinished": 0,
+   "values": [
+    1
+   ],
+   "speed": [
+    766917
+   ],
+   "score": "1.00",
+   "best": "126",
+   "tokens": 1047912,
+   "minutes": 201
+  },
+  {
+   "problem": "sb-kissing-11",
+   "setup": "solo-codex-6.3",
+   "runs": 1,
+   "unfinished": 0,
+   "values": [
+    1
+   ],
+   "speed": [
+    50149
+   ],
+   "score": "1.00",
+   "best": "604",
+   "tokens": 1022087,
+   "minutes": 147
+  },
+  {
+   "problem": "sb-schur-6",
+   "setup": "solo-codex-6.3",
+   "runs": 1,
+   "unfinished": 0,
+   "values": [
+    1.019704433497537
+   ],
+   "speed": [
+    231537
+   ],
+   "score": "1.02",
+   "best": "545",
+   "tokens": 1064331,
+   "minutes": 214
+  },
+  {
+   "problem": "sb-snake-in-box-9",
+   "setup": "solo-codex-6.3",
+   "runs": 1,
+   "unfinished": 0,
+   "values": [
+    0.9841269841269841
+   ],
+   "speed": [
+    712802
+   ],
+   "score": "0.98",
+   "best": "190",
+   "tokens": 1045208,
+   "minutes": 188
+  }
+ ],
+ "runs": [
+  {
+   "id": "run_8dc732ef8e84",
+   "question_id": "sb-schur-6",
+   "status": "stopped",
+   "round": 15,
+   "config": {
+    "arm": "solo",
+    "seed": "1",
+    "blind": true,
+    "curve": [
+     {
+      "best": 536,
+      "round": 1,
+      "tokens": 59982
+     },
+     {
+      "best": 536,
+      "round": 2,
+      "tokens": 160183
+     },
+     {
+      "best": 545,
+      "round": 3,
+      "tokens": 231537
+     },
+     {
+      "best": 545,
+      "round": 4,
+      "tokens": 305218
+     },
+     {
+      "best": 545,
+      "round": 5,
+      "tokens": 376403
+     },
+     {
+      "best": 545,
+      "round": 6,
+      "tokens": 438200
+     },
+     {
+      "best": 545,
+      "round": 7,
+      "tokens": 514857
+     },
+     {
+      "best": 545,
+      "round": 8,
+      "tokens": 579863
+     },
+     {
+      "best": 545,
+      "round": 9,
+      "tokens": 651199
+     },
+     {
+      "best": 545,
+      "round": 10,
+      "tokens": 718932
+     },
+     {
+      "best": 545,
+      "round": 11,
+      "tokens": 783588
+     },
+     {
+      "best": 545,
+      "round": 12,
+      "tokens": 863149
+     },
+     {
+      "best": 545,
+      "round": 13,
+      "tokens": 928888
+     },
+     {
+      "best": 545,
+      "round": 14,
+      "tokens": 994955
+     },
+     {
+      "best": 545,
+      "round": 15,
+      "tokens": 1064331
+     }
+    ],
+    "setup": "solo-codex-6.3",
+    "agents": [
+     {
+      "name": "solo",
+      "role": "prover",
+      "engine": "codex"
+     }
+    ],
+    "models": {
+     "codex": {
+      "model": "gpt-6.3-astra",
+      "effort": "high"
+     },
+     "claude": {
+      "model": "claude-opus-5-5",
+      "effort": "high"
+     },
+     "gemini": {
+      "model": "gemini-4-neon-high",
+      "effort": "high"
+     }
+    },
+    "rounds": 100,
+    "minutes": 240,
+    "maxTokens": 1000000,
+    "early_stop": false,
+    "experiment": "codex63",
+    "team_engine": null,
+    "estimated_tokens": 0,
+    "rate_limit_waits": [],
+    "tokens_by_engine": {
+     "codex": 1064331,
+     "claude": 0,
+     "gemini": 0
+    }
+   },
+   "tokens": 1064331,
+   "stop_reason": "token cap (1000000)",
+   "started_at": "2026-12-12T14:51:03.036Z",
+   "ended_at": "2026-12-12T18:24:49.299Z",
+   "goal": "max",
+   "record": 537,
+   "best": 545,
+   "best_agent": "solo",
+   "best_round": 3
+  },
+  {
+   "id": "run_75889e834f9d",
+   "question_id": "sb-cap-set-9",
+   "status": "stopped",
+   "round": 12,
+   "config": {
+    "arm": "solo",
+    "seed": "1",
+    "blind": true,
+    "curve": [
+     {
+      "best": 1076,
+      "round": 1,
+      "tokens": 67203
+     },
+     {
+      "best": 1079,
+      "round": 2,
+      "tokens": 159915
+     },
+     {
+      "best": 1080,
+      "round": 3,
+      "tokens": 227502
+     },
+     {
+      "best": 1080,
+      "round": 4,
+      "tokens": 348401
+     },
+     {
+      "best": 1080,
+      "round": 5,
+      "tokens": 456659
+     },
+     {
+      "best": 1080,
+      "round": 6,
+      "tokens": 555925
+     },
+     {
+      "best": 1080,
+      "round": 7,
+      "tokens": 611401
+     },
+     {
+      "best": 1080,
+      "round": 8,
+      "tokens": 706699
+     },
+     {
+      "best": 1080,
+      "round": 9,
+      "tokens": 804461
+     },
+     {
+      "best": 1080,
+      "round": 10,
+      "tokens": 915448
+     },
+     {
+      "best": 1080,
+      "round": 11,
+      "tokens": 993210
+     },
+     {
+      "best": 1080,
+      "round": 12,
+      "tokens": 1091417
+     }
+    ],
+    "setup": "solo-codex-6.3",
+    "agents": [
+     {
+      "name": "solo",
+      "role": "prover",
+      "engine": "codex"
+     }
+    ],
+    "models": {
+     "codex": {
+      "model": "gpt-6.3-astra",
+      "effort": "high"
+     },
+     "claude": {
+      "model": "claude-opus-5-5",
+      "effort": "high"
+     },
+     "gemini": {
+      "model": "gemini-4-neon-high",
+      "effort": "high"
+     }
+    },
+    "rounds": 100,
+    "minutes": 240,
+    "maxTokens": 1000000,
+    "early_stop": false,
+    "experiment": "codex63",
+    "team_engine": null,
+    "estimated_tokens": 0,
+    "rate_limit_waits": [],
+    "tokens_by_engine": {
+     "codex": 1091417,
+     "claude": 0,
+     "gemini": 0
+    }
+   },
+   "tokens": 1091417,
+   "stop_reason": "token cap (1000000)",
+   "started_at": "2026-12-12T14:51:03.044Z",
+   "ended_at": "2026-12-12T18:49:24.343Z",
+   "goal": "max",
+   "record": 1104,
+   "best": 1080,
+   "best_agent": "solo",
+   "best_round": 3
+  },
+  {
+   "id": "run_f79b0835eb36",
+   "question_id": "sb-snake-in-box-9",
+   "status": "stopped",
+   "round": 11,
+   "config": {
+    "arm": "solo",
+    "seed": "1",
+    "blind": true,
+    "curve": [
+     {
+      "best": 188,
+      "round": 1,
+      "tokens": 186287
+     },
+     {
+      "best": 188,
+      "round": 2,
+      "tokens": 280669
+     },
+     {
+      "best": 188,
+      "round": 3,
+      "tokens": 368834
+     },
+     {
+      "best": 188,
+      "round": 4,
+      "tokens": 446147
+     },
+     {
+      "best": 188,
+      "round": 5,
+      "tokens": 524201
+     },
+     {
+      "best": 188,
+      "round": 6,
+      "tokens": 603740
+     },
+     {
+      "best": 190,
+      "round": 7,
+      "tokens": 712802
+     },
+     {
+      "best": 190,
+      "round": 8,
+      "tokens": 787207
+     },
+     {
+      "best": 190,
+      "round": 9,
+      "tokens": 886945
+     },
+     {
+      "best": 190,
+      "round": 10,
+      "tokens": 968377
+     },
+     {
+      "best": 190,
+      "round": 11,
+      "tokens": 1045208
+     }
+    ],
+    "setup": "solo-codex-6.3",
+    "agents": [
+     {
+      "name": "solo",
+      "role": "prover",
+      "engine": "codex"
+     }
+    ],
+    "models": {
+     "codex": {
+      "model": "gpt-6.3-astra",
+      "effort": "high"
+     },
+     "claude": {
+      "model": "claude-opus-5-5",
+      "effort": "high"
+     },
+     "gemini": {
+      "model": "gemini-4-neon-high",
+      "effort": "high"
+     }
+    },
+    "rounds": 100,
+    "minutes": 240,
+    "maxTokens": 1000000,
+    "early_stop": false,
+    "experiment": "codex63",
+    "team_engine": null,
+    "estimated_tokens": 0,
+    "rate_limit_waits": [],
+    "tokens_by_engine": {
+     "codex": 1045208,
+     "claude": 0,
+     "gemini": 0
+    }
+   },
+   "tokens": 1045208,
+   "stop_reason": "token cap (1000000)",
+   "started_at": "2026-12-12T18:24:50.023Z",
+   "ended_at": "2026-12-12T21:32:34.451Z",
+   "goal": "max",
+   "record": 191,
+   "best": 190,
+   "best_agent": "solo",
+   "best_round": 7
+  },
+  {
+   "id": "run_b4d9a89173bc",
+   "question_id": "sb-covering-15-6-4",
+   "status": "stopped",
+   "round": 11,
+   "config": {
+    "arm": "solo",
+    "seed": "1",
+    "blind": true,
+    "curve": [
+     {
+      "best": 117,
+      "round": 1,
+      "tokens": 108879
+     },
+     {
+      "best": 117,
+      "round": 2,
+      "tokens": 209526
+     },
+     {
+      "best": 117,
+      "round": 3,
+      "tokens": 327107
+     },
+     {
+      "best": 117,
+      "round": 4,
+      "tokens": 434401
+     },
+     {
+      "best": 117,
+      "round": 5,
+      "tokens": 492588
+     },
+     {
+      "best": 117,
+      "round": 6,
+      "tokens": 582901
+     },
+     {
+      "best": 117,
+      "round": 7,
+      "tokens": 668303
+     },
+     {
+      "best": 117,
+      "round": 8,
+      "tokens": 778946
+     },
+     {
+      "best": 117,
+      "round": 9,
+      "tokens": 876113
+     },
+     {
+      "best": 117,
+      "round": 10,
+      "tokens": 986493
+     },
+     {
+      "best": 117,
+      "round": 11,
+      "tokens": 1098416
+     }
+    ],
+    "setup": "solo-codex-6.3",
+    "agents": [
+     {
+      "name": "solo",
+      "role": "prover",
+      "engine": "codex"
+     }
+    ],
+    "models": {
+     "codex": {
+      "model": "gpt-6.3-astra",
+      "effort": "high"
+     },
+     "claude": {
+      "model": "claude-opus-5-5",
+      "effort": "high"
+     },
+     "gemini": {
+      "model": "gemini-4-neon-high",
+      "effort": "high"
+     }
+    },
+    "rounds": 100,
+    "minutes": 240,
+    "maxTokens": 1000000,
+    "early_stop": false,
+    "experiment": "codex63",
+    "team_engine": null,
+    "estimated_tokens": 0,
+    "rate_limit_waits": [],
+    "tokens_by_engine": {
+     "codex": 1098416,
+     "claude": 0,
+     "gemini": 0
+    }
+   },
+   "tokens": 1098416,
+   "stop_reason": "token cap (1000000)",
+   "started_at": "2026-12-12T18:49:24.985Z",
+   "ended_at": "2026-12-12T21:45:41.410Z",
+   "goal": "min",
+   "record": 117,
+   "best": 117,
+   "best_agent": "solo",
+   "best_round": 1
+  },
+  {
+   "id": "run_5475e517970c",
+   "question_id": "sb-kissing-11",
+   "status": "stopped",
+   "round": 13,
+   "config": {
+    "arm": "solo",
+    "seed": "1",
+    "blind": true,
+    "curve": [
+     {
+      "best": 604,
+      "round": 1,
+      "tokens": 50149
+     },
+     {
+      "best": 604,
+      "round": 2,
+      "tokens": 97059
+     },
+     {
+      "best": 604,
+      "round": 3,
+      "tokens": 164420
+     },
+     {
+      "best": 604,
+      "round": 4,
+      "tokens": 257442
+     },
+     {
+      "best": 604,
+      "round": 5,
+      "tokens": 338851
+     },
+     {
+      "best": 604,
+      "round": 6,
+      "tokens": 411247
+     },
+     {
+      "best": 604,
+      "round": 7,
+      "tokens": 487138
+     },
+     {
+      "best": 604,
+      "round": 8,
+      "tokens": 571300
+     },
+     {
+      "best": 604,
+      "round": 9,
+      "tokens": 653253
+     },
+     {
+      "best": 604,
+      "round": 10,
+      "tokens": 739675
+     },
+     {
+      "best": 604,
+      "round": 11,
+      "tokens": 816395
+     },
+     {
+      "best": 604,
+      "round": 12,
+      "tokens": 941718
+     },
+     {
+      "best": 604,
+      "round": 13,
+      "tokens": 1022087
+     }
+    ],
+    "setup": "solo-codex-6.3",
+    "agents": [
+     {
+      "name": "solo",
+      "role": "prover",
+      "engine": "codex"
+     }
+    ],
+    "models": {
+     "codex": {
+      "model": "gpt-6.3-astra",
+      "effort": "high"
+     },
+     "claude": {
+      "model": "claude-opus-5-5",
+      "effort": "high"
+     },
+     "gemini": {
+      "model": "gemini-4-neon-high",
+      "effort": "high"
+     }
+    },
+    "rounds": 100,
+    "minutes": 240,
+    "maxTokens": 1000000,
+    "early_stop": false,
+    "experiment": "codex63",
+    "team_engine": null,
+    "estimated_tokens": 0,
+    "rate_limit_waits": [],
+    "tokens_by_engine": {
+     "codex": 1022087,
+     "claude": 0,
+     "gemini": 0
+    }
+   },
+   "tokens": 1022087,
+   "stop_reason": "token cap (1000000)",
+   "started_at": "2026-12-12T21:32:35.081Z",
+   "ended_at": "2026-12-12T23:59:48.106Z",
+   "goal": "max",
+   "record": 604,
+   "best": 604,
+   "best_agent": "solo",
+   "best_round": 1
+  },
+  {
+   "id": "run_4cd388847dc0",
+   "question_id": "sb-degree-diameter-6-3",
+   "status": "stopped",
+   "round": 13,
+   "config": {
+    "arm": "solo",
+    "seed": "1",
+    "blind": true,
+    "curve": [
+     {
+      "best": 120,
+      "round": 1,
+      "tokens": 86954
+     },
+     {
+      "best": 120,
+      "round": 2,
+      "tokens": 163452
+     },
+     {
+      "best": 120,
+      "round": 3,
+      "tokens": 260034
+     },
+     {
+      "best": 120,
+      "round": 4,
+      "tokens": 335124
+     },
+     {
+      "best": 120,
+      "round": 5,
+      "tokens": 404560
+     },
+     {
+      "best": 120,
+      "round": 6,
+      "tokens": 481152
+     },
+     {
+      "best": 120,
+      "round": 7,
+      "tokens": 560913
+     },
+     {
+      "best": 120,
+      "round": 8,
+      "tokens": 692701
+     },
+     {
+      "best": 126,
+      "round": 9,
+      "tokens": 766917
+     },
+     {
+      "best": 126,
+      "round": 10,
+      "tokens": 824372
+     },
+     {
+      "best": 126,
+      "round": 11,
+      "tokens": 895169
+     },
+     {
+      "best": 126,
+      "round": 12,
+      "tokens": 971806
+     },
+     {
+      "best": 126,
+      "round": 13,
+      "tokens": 1047912
+     }
+    ],
+    "setup": "solo-codex-6.3",
+    "agents": [
+     {
+      "name": "solo",
+      "role": "prover",
+      "engine": "codex"
+     }
+    ],
+    "models": {
+     "codex": {
+      "model": "gpt-6.3-astra",
+      "effort": "high"
+     },
+     "claude": {
+      "model": "claude-opus-5-5",
+      "effort": "high"
+     },
+     "gemini": {
+      "model": "gemini-4-neon-high",
+      "effort": "high"
+     }
+    },
+    "rounds": 100,
+    "minutes": 240,
+    "maxTokens": 1000000,
+    "early_stop": false,
+    "experiment": "codex63",
+    "team_engine": null,
+    "estimated_tokens": 0,
+    "rate_limit_waits": [],
+    "tokens_by_engine": {
+     "codex": 1047912,
+     "claude": 0,
+     "gemini": 0
+    }
+   },
+   "tokens": 1047912,
+   "stop_reason": "token cap (1000000)",
+   "started_at": "2026-12-12T21:45:42.010Z",
+   "ended_at": "2026-12-13T01:07:11.357Z",
+   "goal": "max",
+   "record": 126,
+   "best": 126,
+   "best_agent": "solo",
+   "best_round": 9
+  },
+  {
+   "id": "run_3eb554524e82",
+   "question_id": "sb-cw-code-23-6-10",
+   "status": "stopped",
+   "round": 12,
+   "config": {
+    "arm": "solo",
+    "seed": "1",
+    "blind": true,
+    "curve": [
+     {
+      "best": 2783,
+      "round": 1,
+      "tokens": 48581
+     },
+     {
+      "best": 2926,
+      "round": 2,
+      "tokens": 128628
+     },
+     {
+      "best": 2926,
+      "round": 3,
+      "tokens": 203389
+     },
+     {
+      "best": 2926,
+      "round": 4,
+      "tokens": 284557
+     },
+     {
+      "best": 2926,
+      "round": 5,
+      "tokens": 359506
+     },
+     {
+      "best": 2926,
+      "round": 6,
+      "tokens": 440330
+     },
+     {
+      "best": 2926,
+      "round": 7,
+      "tokens": 534278
+     },
+     {
+      "best": 2926,
+      "round": 8,
+      "tokens": 602654
+     },
+     {
+      "best": 2926,
+      "round": 9,
+      "tokens": 688654
+     },
+     {
+      "best": 2926,
+      "round": 10,
+      "tokens": 849138
+     },
+     {
+      "best": 2926,
+      "round": 11,
+      "tokens": 923245
+     },
+     {
+      "best": 2926,
+      "round": 12,
+      "tokens": 1003198
+     }
+    ],
+    "setup": "solo-codex-6.3",
+    "agents": [
+     {
+      "name": "solo",
+      "role": "prover",
+      "engine": "codex"
+     }
+    ],
+    "models": {
+     "codex": {
+      "model": "gpt-6.3-astra",
+      "effort": "high"
+     },
+     "claude": {
+      "model": "claude-opus-5-5",
+      "effort": "high"
+     },
+     "gemini": {
+      "model": "gemini-4-neon-high",
+      "effort": "high"
+     }
+    },
+    "rounds": 100,
+    "minutes": 240,
+    "maxTokens": 1000000,
+    "early_stop": false,
+    "experiment": "codex63",
+    "team_engine": null,
+    "estimated_tokens": 0,
+    "rate_limit_waits": [],
+    "tokens_by_engine": {
+     "codex": 1003198,
+     "claude": 0,
+     "gemini": 0
+    }
+   },
+   "tokens": 1003198,
+   "stop_reason": "token cap (1000000)",
+   "started_at": "2026-12-12T23:59:48.747Z",
+   "ended_at": "2026-12-13T03:05:09.508Z",
+   "goal": "max",
+   "record": 3008,
+   "best": 2926,
+   "best_agent": "solo",
+   "best_round": 2
+  },
+  {
+   "id": "run_4334768aa509",
+   "question_id": "sb-degree-diameter-5-3",
+   "status": "stopped",
+   "round": 14,
+   "config": {
+    "arm": "solo",
+    "seed": "1",
+    "blind": true,
+    "curve": [
+     {
+      "best": 72,
+      "round": 1,
+      "tokens": 109438
+     },
+     {
+      "best": 72,
+      "round": 2,
+      "tokens": 177202
+     },
+     {
+      "best": 76,
+      "round": 3,
+      "tokens": 254855
+     },
+     {
+      "best": 76,
+      "round": 4,
+      "tokens": 328889
+     },
+     {
+      "best": 76,
+      "round": 5,
+      "tokens": 390907
+     },
+     {
+      "best": 76,
+      "round": 6,
+      "tokens": 462940
+     },
+     {
+      "best": 76,
+      "round": 7,
+      "tokens": 571686
+     },
+     {
+      "best": 76,
+      "round": 8,
+      "tokens": 626478
+     },
+     {
+      "best": 76,
+      "round": 9,
+      "tokens": 674041
+     },
+     {
+      "best": 76,
+      "round": 10,
+      "tokens": 749025
+     },
+     {
+      "best": 76,
+      "round": 11,
+      "tokens": 806052
+     },
+     {
+      "best": 76,
+      "round": 12,
+      "tokens": 874189
+     },
+     {
+      "best": 76,
+      "round": 13,
+      "tokens": 940882
+     },
+     {
+      "best": 76,
+      "round": 14,
+      "tokens": 1006792
+     }
+    ],
+    "setup": "solo-codex-6.3",
+    "agents": [
+     {
+      "name": "solo",
+      "role": "prover",
+      "engine": "codex"
+     }
+    ],
+    "models": {
+     "codex": {
+      "model": "gpt-6.3-astra",
+      "effort": "high"
+     },
+     "claude": {
+      "model": "claude-opus-5-5",
+      "effort": "high"
+     },
+     "gemini": {
+      "model": "gemini-4-neon-high",
+      "effort": "high"
+     }
+    },
+    "rounds": 100,
+    "minutes": 240,
+    "maxTokens": 1000000,
+    "early_stop": false,
+    "experiment": "codex63",
+    "team_engine": null,
+    "estimated_tokens": 0,
+    "rate_limit_waits": [],
+    "tokens_by_engine": {
+     "codex": 1006792,
+     "claude": 0,
+     "gemini": 0
+    }
+   },
+   "tokens": 1006792,
+   "stop_reason": "token cap (1000000)",
+   "started_at": "2026-12-13T01:07:11.969Z",
+   "ended_at": "2026-12-13T04:35:36.429Z",
+   "goal": "max",
+   "record": 76,
+   "best": 76,
+   "best_agent": "solo",
+   "best_round": 3
+  },
+  {
+   "id": "run_9ebddde32fa9",
+   "question_id": "erdos-966",
+   "status": "done",
+   "round": 1,
+   "config": {
+    "arm": "solo",
+    "seed": "1",
+    "blind": true,
+    "curve": [
+     {
+      "best": null,
+      "round": 1,
+      "tokens": 52959
+     }
+    ],
+    "setup": "solo-codex-6.3",
+    "agents": [
+     {
+      "name": "solo",
+      "role": "prover",
+      "engine": "codex"
+     }
+    ],
+    "models": {
+     "codex": {
+      "model": "gpt-6.3-astra",
+      "effort": "high"
+     },
+     "claude": {
+      "model": "claude-opus-5-5",
+      "effort": "high"
+     },
+     "gemini": {
+      "model": "gemini-4-neon-high",
+      "effort": "high"
+     }
+    },
+    "rounds": 100,
+    "minutes": 240,
+    "maxTokens": 1000000,
+    "early_stop": false,
+    "experiment": "codex63",
+    "team_engine": null,
+    "estimated_tokens": 0,
+    "rate_limit_waits": [],
+    "tokens_by_engine": {
+     "codex": 52959,
+     "claude": 0,
+     "gemini": 0
+    }
+   },
+   "tokens": 52959,
+   "stop_reason": "a Lean submission passed the check; awaiting human review",
+   "started_at": "2026-12-13T03:05:10.159Z",
+   "ended_at": "2026-12-13T03:15:02.818Z",
+   "solved": true,
+   "lean": {
+    "round": 1,
+    "tokens": 52959,
+    "withinBudget": true
+   },
+   "solvedOverBudget": false
+  },
+  {
+   "id": "run_dddb240ad4db",
+   "question_id": "erdos-639",
+   "status": "done",
+   "round": 1,
+   "config": {
+    "arm": "solo",
+    "seed": "1",
+    "blind": true,
+    "curve": [
+     {
+      "best": null,
+      "round": 1,
+      "tokens": 38094
+     }
+    ],
+    "setup": "solo-codex-6.3",
+    "agents": [
+     {
+      "name": "solo",
+      "role": "prover",
+      "engine": "codex"
+     }
+    ],
+    "models": {
+     "codex": {
+      "model": "gpt-6.3-astra",
+      "effort": "high"
+     },
+     "claude": {
+      "model": "claude-opus-5-5",
+      "effort": "high"
+     },
+     "gemini": {
+      "model": "gemini-4-neon-high",
+      "effort": "high"
+     }
+    },
+    "rounds": 100,
+    "minutes": 240,
+    "maxTokens": 1000000,
+    "early_stop": false,
+    "experiment": "codex63",
+    "team_engine": null,
+    "estimated_tokens": 0,
+    "rate_limit_waits": [],
+    "tokens_by_engine": {
+     "codex": 38094,
+     "claude": 0,
+     "gemini": 0
+    }
+   },
+   "tokens": 38094,
+   "stop_reason": "a Lean submission passed the check; awaiting human review",
+   "started_at": "2026-12-13T03:15:03.521Z",
+   "ended_at": "2026-12-13T03:26:08.050Z",
+   "solved": true,
+   "lean": {
+    "round": 1,
+    "tokens": 38094,
+    "withinBudget": true
+   },
+   "solvedOverBudget": false
+  },
+  {
+   "id": "run_222a31f4b273",
+   "question_id": "erdos-753",
+   "status": "done",
+   "round": 1,
+   "config": {
+    "arm": "solo",
+    "seed": "1",
+    "blind": true,
+    "curve": [
+     {
+      "best": null,
+      "round": 1,
+      "tokens": 54017
+     }
+    ],
+    "setup": "solo-codex-6.3",
+    "agents": [
+     {
+      "name": "solo",
+      "role": "prover",
+      "engine": "codex"
+     }
+    ],
+    "models": {
+     "codex": {
+      "model": "gpt-6.3-astra",
+      "effort": "high"
+     },
+     "claude": {
+      "model": "claude-opus-5-5",
+      "effort": "high"
+     },
+     "gemini": {
+      "model": "gemini-4-neon-high",
+      "effort": "high"
+     }
+    },
+    "rounds": 100,
+    "minutes": 240,
+    "maxTokens": 1000000,
+    "early_stop": false,
+    "experiment": "codex63",
+    "team_engine": null,
+    "estimated_tokens": 0,
+    "rate_limit_waits": [],
+    "tokens_by_engine": {
+     "codex": 54017,
+     "claude": 0,
+     "gemini": 0
+    }
+   },
+   "tokens": 54017,
+   "stop_reason": "a Lean submission passed the check; awaiting human review",
+   "started_at": "2026-12-13T03:26:08.765Z",
+   "ended_at": "2026-12-13T03:36:40.373Z",
+   "solved": true,
+   "lean": {
+    "round": 1,
+    "tokens": 54017,
+    "withinBudget": true
+   },
+   "solvedOverBudget": false
+  },
+  {
+   "id": "run_8ab469d62c98",
+   "question_id": "erdos-818",
+   "status": "done",
+   "round": 1,
+   "config": {
+    "arm": "solo",
+    "seed": "1",
+    "blind": true,
+    "curve": [
+     {
+      "best": null,
+      "round": 1,
+      "tokens": 39342
+     }
+    ],
+    "setup": "solo-codex-6.3",
+    "agents": [
+     {
+      "name": "solo",
+      "role": "prover",
+      "engine": "codex"
+     }
+    ],
+    "models": {
+     "codex": {
+      "model": "gpt-6.3-astra",
+      "effort": "high"
+     },
+     "claude": {
+      "model": "claude-opus-5-5",
+      "effort": "high"
+     },
+     "gemini": {
+      "model": "gemini-4-neon-high",
+      "effort": "high"
+     }
+    },
+    "rounds": 100,
+    "minutes": 240,
+    "maxTokens": 1000000,
+    "early_stop": false,
+    "experiment": "codex63",
+    "team_engine": null,
+    "estimated_tokens": 0,
+    "rate_limit_waits": [],
+    "tokens_by_engine": {
+     "codex": 39342,
+     "claude": 0,
+     "gemini": 0
+    }
+   },
+   "tokens": 39342,
+   "stop_reason": "a Lean submission passed the check; awaiting human review",
+   "started_at": "2026-12-13T03:36:41.021Z",
+   "ended_at": "2026-12-13T03:48:22.533Z",
+   "solved": true,
+   "lean": {
+    "round": 1,
+    "tokens": 39342,
+    "withinBudget": true
+   },
+   "solvedOverBudget": false
+  },
+  {
+   "id": "run_a76b470074c1",
+   "question_id": "erdos-948",
+   "status": "done",
+   "round": 1,
+   "config": {
+    "arm": "solo",
+    "seed": "1",
+    "blind": true,
+    "curve": [
+     {
+      "best": null,
+      "round": 1,
+      "tokens": 31374
+     }
+    ],
+    "setup": "solo-codex-6.3",
+    "agents": [
+     {
+      "name": "solo",
+      "role": "prover",
+      "engine": "codex"
+     }
+    ],
+    "models": {
+     "codex": {
+      "model": "gpt-6.3-astra",
+      "effort": "high"
+     },
+     "claude": {
+      "model": "claude-opus-5-5",
+      "effort": "high"
+     },
+     "gemini": {
+      "model": "gemini-4-neon-high",
+      "effort": "high"
+     }
+    },
+    "rounds": 100,
+    "minutes": 240,
+    "maxTokens": 1000000,
+    "early_stop": false,
+    "experiment": "codex63",
+    "team_engine": null,
+    "estimated_tokens": 0,
+    "rate_limit_waits": [],
+    "tokens_by_engine": {
+     "codex": 31374,
+     "claude": 0,
+     "gemini": 0
+    }
+   },
+   "tokens": 31374,
+   "stop_reason": "a Lean submission passed the check; awaiting human review",
+   "started_at": "2026-12-13T03:48:23.239Z",
+   "ended_at": "2026-12-13T04:00:32.112Z",
+   "solved": true,
+   "lean": {
+    "round": 1,
+    "tokens": 31374,
+    "withinBudget": true
+   },
+   "solvedOverBudget": false
+  },
+  {
+   "id": "run_875584e42f65",
+   "question_id": "erdos-1008",
+   "status": "done",
+   "round": 1,
+   "config": {
+    "arm": "solo",
+    "seed": "1",
+    "blind": true,
+    "curve": [
+     {
+      "best": null,
+      "round": 1,
+      "tokens": 64994
+     }
+    ],
+    "setup": "solo-codex-6.3",
+    "agents": [
+     {
+      "name": "solo",
+      "role": "prover",
+      "engine": "codex"
+     }
+    ],
+    "models": {
+     "codex": {
+      "model": "gpt-6.3-astra",
+      "effort": "high"
+     },
+     "claude": {
+      "model": "claude-opus-5-5",
+      "effort": "high"
+     },
+     "gemini": {
+      "model": "gemini-4-neon-high",
+      "effort": "high"
+     }
+    },
+    "rounds": 100,
+    "minutes": 240,
+    "maxTokens": 1000000,
+    "early_stop": false,
+    "experiment": "codex63",
+    "team_engine": null,
+    "estimated_tokens": 0,
+    "rate_limit_waits": [],
+    "tokens_by_engine": {
+     "codex": 64994,
+     "claude": 0,
+     "gemini": 0
+    }
+   },
+   "tokens": 64994,
+   "stop_reason": "a Lean submission passed the check; awaiting human review",
+   "started_at": "2026-12-13T04:00:32.765Z",
+   "ended_at": "2026-12-13T04:09:50.152Z",
+   "solved": true,
+   "lean": {
+    "round": 1,
+    "tokens": 64994,
+    "withinBudget": true
+   },
+   "solvedOverBudget": false
+  },
+  {
+   "id": "run_f7d0e18b03d3",
+   "question_id": "erdos-1098",
+   "status": "done",
+   "round": 1,
+   "config": {
+    "arm": "solo",
+    "seed": "1",
+    "blind": true,
+    "curve": [
+     {
+      "best": null,
+      "round": 1,
+      "tokens": 32524
+     }
+    ],
+    "setup": "solo-codex-6.3",
+    "agents": [
+     {
+      "name": "solo",
+      "role": "prover",
+      "engine": "codex"
+     }
+    ],
+    "models": {
+     "codex": {
+      "model": "gpt-6.3-astra",
+      "effort": "high"
+     },
+     "claude": {
+      "model": "claude-opus-5-5",
+      "effort": "high"
+     },
+     "gemini": {
+      "model": "gemini-4-neon-high",
+      "effort": "high"
+     }
+    },
+    "rounds": 100,
+    "minutes": 240,
+    "maxTokens": 1000000,
+    "early_stop": false,
+    "experiment": "codex63",
+    "team_engine": null,
+    "estimated_tokens": 0,
+    "rate_limit_waits": [],
+    "tokens_by_engine": {
+     "codex": 32524,
+     "claude": 0,
+     "gemini": 0
+    }
+   },
+   "tokens": 32524,
+   "stop_reason": "a Lean submission passed the check; awaiting human review",
+   "started_at": "2026-12-13T04:09:50.803Z",
+   "ended_at": "2026-12-13T04:20:35.523Z",
+   "solved": true,
+   "lean": {
+    "round": 1,
+    "tokens": 32524,
+    "withinBudget": true
+   },
+   "solvedOverBudget": false
+  },
+  {
+   "id": "run_f4efe54f8855",
+   "question_id": "erdos-1090",
+   "status": "done",
+   "round": 1,
+   "config": {
+    "arm": "solo",
+    "seed": "1",
+    "blind": true,
+    "curve": [
+     {
+      "best": null,
+      "round": 1,
+      "tokens": 33371
+     }
+    ],
+    "setup": "solo-codex-6.3",
+    "agents": [
+     {
+      "name": "solo",
+      "role": "prover",
+      "engine": "codex"
+     }
+    ],
+    "models": {
+     "codex": {
+      "model": "gpt-6.3-astra",
+      "effort": "high"
+     },
+     "claude": {
+      "model": "claude-opus-5-5",
+      "effort": "high"
+     },
+     "gemini": {
+      "model": "gemini-4-neon-high",
+      "effort": "high"
+     }
+    },
+    "rounds": 100,
+    "minutes": 240,
+    "maxTokens": 1000000,
+    "early_stop": false,
+    "experiment": "codex63",
+    "team_engine": null,
+    "estimated_tokens": 0,
+    "rate_limit_waits": [],
+    "tokens_by_engine": {
+     "codex": 33371,
+     "claude": 0,
+     "gemini": 0
+    }
+   },
+   "tokens": 33371,
+   "stop_reason": "a Lean submission passed the check; awaiting human review",
+   "started_at": "2026-12-13T04:20:36.102Z",
+   "ended_at": "2026-12-13T04:30:05.782Z",
+   "solved": true,
+   "lean": {
+    "round": 1,
+    "tokens": 33371,
+    "withinBudget": true
+   },
+   "solvedOverBudget": false
+  }
+ ]
+}

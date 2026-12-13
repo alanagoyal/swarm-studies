@@ -1,0 +1,6 @@
+run run_9ebddde32fa9: http://127.0.0.1:3001/runs/run_9ebddde32fa9 [solo, blind] (claude claude-opus-5-5/high, codex gpt-6.3-astra/high, gemini gemini-4-neon-high)
+round 1
+  solo [codex]: ok (52959 tokens) I posted a complete Lean-verified proof of Erdős Problem 966 for all \(k,r\ge2\), along with independently checked small-case computations.
+done: a Lean submission passed the check; awaiting human review (52959 tokens; claude 0, codex 52959)
+
+

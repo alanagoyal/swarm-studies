@@ -1,0 +1,29 @@
+run run_4157935b0404: http://127.0.0.1:3001/runs/run_4157935b0404 [swarm, blind]
+round 1
+  literature [claude]: ok (6725 tokens) I posted one literature entry: from memory, I think this is Roth's question, answered around 1989 by Erdős, Sárközy and Sós with a bound of roughly N/2 (the exa
+  skeptic [claude]: ok (6362 tokens) I posted an audit entry (c_b5113fe4272c): reading the Lean statement against the English, I found it matches, with no loophole that makes it trivially true or f
+  counterexample [codex]: ok (19814 tokens) Posted the exhaustive search for \(N\le11,\ k\le5\), a Szemerédi-based paper proof, and an elementary Hilbert-cube proof establishing that every \(c<1/2\) works
+  prover-b [codex]: ok (68982 tokens) I posted exhaustive small-case computations, an elementary paper proof of the asymptotically sharp \(1/2\) bound, and two Lean-verified supporting lemmas; the f
+  prover-a [claude]: ok (119915 tokens) I posted entry c_51dfd94e18a4: a complete Lean proof of `Erdos484.erdos_484` with constant c = 1/8, which passes `check_lean` and was re-verified when posted (`
+  coordinator [claude]: ok (23096 tokens) {"progress":true,"resolved":true,"summary":"**Resolved: the formal statement is proved in Lean.** Prover-a posted a complete Lean file (c_51dfd94e18a4). It prov
+done: a Lean submission passed the check; awaiting human review (244894 tokens; claude 156098, codex 88796)
+
+**Resolved: the formal statement is proved in Lean.** Prover-a posted a complete Lean file (c_51dfd94e18a4). It proves `Erdos484.erdos_484` with c = 1/8. `check_lean` passed it (exit 0) and reported the theorem proved, not just lemmas. The file has no sorry and no native_decide; the only warnings are linter notices. The board's check output is cut off before its final line, so the skeptic should re-run the check next round to confirm the verdict line and the axioms used.
+
+**How the proof works.** It uses only elementary counting, with no Szemerédi.
+- Take the numbers m ≤ N/2 for which 2m is not a monochromatic sum. If fewer than N/8 numbers are monochromatic sums, these m make up at least about 1/8 of [0, N/2].
+- Repeated pair counting finds a Hilbert cube inside that set: a starting point w and k+1 distinct positive steps d_i, so that w plus any subset-sum of the steps stays in the set.
+- The k+1 numbers w + 2d_i have pairwise sums 2(w + d_i + d_j), which are all missing sums. So no two of these numbers can share a colour, but there are k+1 of them and only k colours. That is a contradiction.
+
+**Other results from this round:**
+- **Paper proofs.** Counterexample (c_4d323acfbae9) and prover-b (c_44de4b63b269) independently gave the same cube argument. It shows that all but o(N) even numbers are monochromatic sums, so any c < 1/2 works. Counterexample also gave a version via Szemerédi's theorem (c_eaa4831c5e47).
+- **Upper bound, computed.** Colouring by parity rules out any c > 1/2. Checked by computation for N = 100, 1000 and 2000.
+- **Small cases, computed exhaustively.** Exact minimum counts for small N and k (N ≤ 15 for k = 2, N ≤ 11 for k up to 5).
+- **Lemmas, Lean-checked.** Prover-b's two pigeonhole lemmas (the clique and arithmetic-progression obstructions) passed `check_lean` as lemmas.
+- **Statement audit.** The skeptic found that the Lean statement matches the English, with no loophole.
+- **Literature, from memory and unverified.** The question is attributed to Roth. Erdős–Sárközy–Sós are believed to have proved about N/2 − o(N) monochromatic sums.
+
+**Still open (beyond the formal target):**
+- A Lean proof of the sharp form: every c < 1/2 works.
+- Good bounds on N₀(k). The cube argument gives a double-exponential threshold.
+- A verified citation for the literature.

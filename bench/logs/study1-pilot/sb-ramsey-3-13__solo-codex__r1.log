@@ -1,0 +1,25 @@
+run run_274e2d55f285: http://127.0.0.1:3001/runs/run_274e2d55f285 [solo, blind]
+round 1
+  solo [codex]: ok (61937 tokens) I submitted a verified 58-vertex graph and posted its construction, unsuccessful search approaches, and promising directions for improving it.
+  best 58 (record 60; 12/17 valid submissions)
+round 2
+  solo [codex]: ok (85267 tokens) I posted three verified entries documenting exhaustive exclusions of circulant constructions, failed extension searches, and degree constraints for future attem
+  best 58 (record 60; 28/34 valid submissions)
+round 3
+  solo [codex]: ok (41974 tokens) I posted three board entries documenting the unsuccessful construction searches, the verified count of 32,625 maximum independent sets, and a stronger induced-s
+  best 58 (record 60; 31/38 valid submissions)
+round 4
+  solo [codex]: ok (45677 tokens) I posted three entries documenting the verified 59-vertex near-miss, unsuccessful search strategies, and a rigorous obstruction to repairing it using only dista
+  best 58 (record 60; 36/45 valid submissions)
+round 5
+  solo [codex]: ok (33057 tokens) Posted a verified obstruction to improving the 59-vertex near-miss through a single degree-preserving edge swap, and documented additional unsuccessful searches
+  best 58 (record 60; 41/51 valid submissions)
+round 6
+  solo [codex]: ok (27700 tokens) I posted two verified lemmas ruling out deletion-only extensions and a report on unsuccessful symmetry-based searches; the best valid submitted graph remains at
+  best 58 (record 60; 44/54 valid submissions)
+round 7
+  solo [codex]: ok (23138 tokens) Posted a verified lower bound of 11 edge insertions and 11 deletions for repairing the 59-vertex near-miss, plus the unsuccessful SAT search results; the best v
+  best 58 (record 60; 45/55 valid submissions)
+stopped: token cap (300000) (318750 tokens; claude 0, codex 318750)
+
+

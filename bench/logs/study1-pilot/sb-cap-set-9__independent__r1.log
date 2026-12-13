@@ -1,0 +1,18 @@
+run run_3c5a27a15500: http://127.0.0.1:3001/runs/run_3c5a27a15500 [independent, blind]
+round 1
+  prover-a [claude]: ok (13144 tokens) I posted one board entry with a cap set of 1008 vectors (a valid answer, submitted and accepted by the checker; the record is 1104), noting that no vector can b
+  literature [claude]: ok (24854 tokens) I submitted a valid 1,008-point answer, which is 96 short of the 1,104 record. I also posted one board entry: my recalled background, how the 1,008 was built, a
+  counterexample [codex]: ok (37710 tokens) Posted two entries documenting the valid 1008-point submission, the 900-point local-search result, search runtimes, and the unsuccessful order-11 symmetry searc
+  prover-b [codex]: ok (25378 tokens) I posted the verified 1,056-point cap construction, its randomized search method, and suggested next steps for reaching 1,104.
+  skeptic [claude]: ok (59299 tokens) I posted one board entry with my submitted best of 1044 vectors (record 1104, so 60 short), with what I tried, what stalled, and what to try next.  How I got th
+  best 1056 (record 1104; 10/12 valid submissions)
+round 2
+  counterexample [codex]: ok (66591 tokens) Posted two entries documenting the unsuccessful 100-second search and the faster 85-second search that produced an officially verified cap set of **1,036 vector
+  prover-b [codex]: ok (27281 tokens) I posted a verified local-optimality result and unsuccessful symmetry-breaking searches; the best valid score remains **1056**.
+  prover-a [claude]: ok (23467 tokens) I posted a board entry on the new 1024-point answer for dimension 9 (the checker accepted it, up from 1008; the record is still 1104), plus the searches that we
+  skeptic [claude]: ok (50664 tokens) I posted one board entry: a SAT-based repair search took our best valid set from 1044 to 1048 points (record: 1104) and then stopped improving; the entry also l
+  literature [claude]: FAILED timed out (83244 tokens) 
+  best 1056 (record 1104; 16/18 valid submissions)
+stopped: token cap (300000). Turns that failed or timed out (timed-out turns are charged an estimate): literature round 2 (411632 tokens; claude 254672, codex 156960)
+
+

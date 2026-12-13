@@ -1,0 +1,1313 @@
+{
+ "invariants": {
+  "published_76_deMessieres_2026": {
+   "n": 76,
+   "m": 190,
+   "degrees": {
+    "5": 76
+   },
+   "diameter": 3,
+   "girth": 4,
+   "triangles": 0,
+   "four_cycles": 30,
+   "distance_distribution": {
+    "1": 190,
+    "2": 715,
+    "3": 1945
+   },
+   "aut_group_order": 120,
+   "vertex_orbit_sizes": [
+    1,
+    5,
+    5,
+    5,
+    20,
+    40
+   ],
+   "spectrum": [
+    [
+     5.0,
+     1
+    ],
+    [
+     3.247,
+     1
+    ],
+    [
+     3.0922,
+     4
+    ],
+    [
+     2.7321,
+     5
+    ],
+    [
+     2.694,
+     6
+    ],
+    [
+     2.4054,
+     4
+    ],
+    [
+     2.0,
+     1
+    ],
+    [
+     1.919,
+     1
+    ],
+    [
+     1.0,
+     4
+    ],
+    [
+     0.252,
+     6
+    ],
+    [
+     0.2038,
+     4
+    ],
+    [
+     0.0,
+     5
+    ],
+    [
+     -0.5802,
+     4
+    ],
+    [
+     -0.7321,
+     5
+    ],
+    [
+     -1.0,
+     5
+    ],
+    [
+     -1.4806,
+     1
+    ],
+    [
+     -2.5409,
+     4
+    ],
+    [
+     -2.946,
+     6
+    ],
+    [
+     -3.0,
+     4
+    ],
+    [
+     -3.5802,
+     4
+    ],
+    [
+     -3.6854,
+     1
+    ]
+   ]
+  },
+  "published_72_Exoo_1998": {
+   "n": 72,
+   "m": 180,
+   "degrees": {
+    "5": 72
+   },
+   "diameter": 3,
+   "girth": 5,
+   "triangles": 0,
+   "four_cycles": 0,
+   "distance_distribution": {
+    "1": 180,
+    "2": 720,
+    "3": 1656
+   },
+   "aut_group_order": 72,
+   "vertex_orbit_sizes": [
+    24,
+    24,
+    24
+   ],
+   "spectrum": [
+    [
+     5.0,
+     1
+    ],
+    [
+     3.2489,
+     2
+    ],
+    [
+     3.0,
+     3
+    ],
+    [
+     2.5926,
+     4
+    ],
+    [
+     2.4142,
+     4
+    ],
+    [
+     2.3028,
+     6
+    ],
+    [
+     2.1926,
+     4
+    ],
+    [
+     1.1022,
+     2
+    ],
+    [
+     1.0,
+     3
+    ],
+    [
+     0.0,
+     10
+    ],
+    [
+     -0.4142,
+     4
+    ],
+    [
+     -0.8411,
+     4
+    ],
+    [
+     -1.0,
+     1
+    ],
+    [
+     -1.3028,
+     6
+    ],
+    [
+     -2.7515,
+     4
+    ],
+    [
+     -3.0,
+     8
+    ],
+    [
+     -3.1926,
+     4
+    ],
+    [
+     -3.3511,
+     2
+    ]
+   ]
+  },
+  "sb-degree-diameter-5-3__independent__run_3f7223b7cfb0": {
+   "n": 76,
+   "m": 190,
+   "degrees": {
+    "5": 76
+   },
+   "diameter": 3,
+   "girth": 4,
+   "triangles": 0,
+   "four_cycles": 30,
+   "distance_distribution": {
+    "1": 190,
+    "2": 715,
+    "3": 1945
+   },
+   "aut_group_order": 120,
+   "vertex_orbit_sizes": [
+    1,
+    5,
+    5,
+    5,
+    20,
+    40
+   ],
+   "spectrum": [
+    [
+     5.0,
+     1
+    ],
+    [
+     3.247,
+     1
+    ],
+    [
+     3.0922,
+     4
+    ],
+    [
+     2.7321,
+     5
+    ],
+    [
+     2.694,
+     6
+    ],
+    [
+     2.4054,
+     4
+    ],
+    [
+     2.0,
+     1
+    ],
+    [
+     1.919,
+     1
+    ],
+    [
+     1.0,
+     4
+    ],
+    [
+     0.252,
+     6
+    ],
+    [
+     0.2038,
+     4
+    ],
+    [
+     0.0,
+     5
+    ],
+    [
+     -0.5802,
+     4
+    ],
+    [
+     -0.7321,
+     5
+    ],
+    [
+     -1.0,
+     5
+    ],
+    [
+     -1.4806,
+     1
+    ],
+    [
+     -2.5409,
+     4
+    ],
+    [
+     -2.946,
+     6
+    ],
+    [
+     -3.0,
+     4
+    ],
+    [
+     -3.5802,
+     4
+    ],
+    [
+     -3.6854,
+     1
+    ]
+   ]
+  },
+  "sb-degree-diameter-5-3__solo-claude__run_49cfb4c00c13": {
+   "n": 72,
+   "m": 180,
+   "degrees": {
+    "5": 72
+   },
+   "diameter": 3,
+   "girth": 5,
+   "triangles": 0,
+   "four_cycles": 0,
+   "distance_distribution": {
+    "1": 180,
+    "2": 720,
+    "3": 1656
+   },
+   "aut_group_order": 24,
+   "vertex_orbit_sizes": [
+    24,
+    24,
+    24
+   ],
+   "spectrum": [
+    [
+     5.0,
+     1
+    ],
+    [
+     3.3723,
+     2
+    ],
+    [
+     3.0,
+     1
+    ],
+    [
+     2.8284,
+     2
+    ],
+    [
+     2.8201,
+     2
+    ],
+    [
+     2.5079,
+     4
+    ],
+    [
+     2.3723,
+     2
+    ],
+    [
+     2.2361,
+     3
+    ],
+    [
+     2.1774,
+     4
+    ],
+    [
+     2.0,
+     4
+    ],
+    [
+     1.0,
+     5
+    ],
+    [
+     0.0,
+     4
+    ],
+    [
+     -0.2444,
+     4
+    ],
+    [
+     -0.3216,
+     4
+    ],
+    [
+     -0.5406,
+     2
+    ],
+    [
+     -1.0,
+     8
+    ],
+    [
+     -2.2361,
+     3
+    ],
+    [
+     -2.3723,
+     2
+    ],
+    [
+     -2.8284,
+     2
+    ],
+    [
+     -2.8558,
+     4
+    ],
+    [
+     -3.0,
+     1
+    ],
+    [
+     -3.2635,
+     4
+    ],
+    [
+     -3.2795,
+     2
+    ],
+    [
+     -3.3723,
+     2
+    ]
+   ]
+  },
+  "sb-degree-diameter-5-3__solo-codex__run_ed2c52deb2cb": {
+   "n": 76,
+   "m": 190,
+   "degrees": {
+    "5": 76
+   },
+   "diameter": 3,
+   "girth": 4,
+   "triangles": 0,
+   "four_cycles": 30,
+   "distance_distribution": {
+    "1": 190,
+    "2": 715,
+    "3": 1945
+   },
+   "aut_group_order": 120,
+   "vertex_orbit_sizes": [
+    1,
+    5,
+    5,
+    5,
+    20,
+    40
+   ],
+   "spectrum": [
+    [
+     5.0,
+     1
+    ],
+    [
+     3.247,
+     1
+    ],
+    [
+     3.0922,
+     4
+    ],
+    [
+     2.7321,
+     5
+    ],
+    [
+     2.694,
+     6
+    ],
+    [
+     2.4054,
+     4
+    ],
+    [
+     2.0,
+     1
+    ],
+    [
+     1.919,
+     1
+    ],
+    [
+     1.0,
+     4
+    ],
+    [
+     0.252,
+     6
+    ],
+    [
+     0.2038,
+     4
+    ],
+    [
+     0.0,
+     5
+    ],
+    [
+     -0.5802,
+     4
+    ],
+    [
+     -0.7321,
+     5
+    ],
+    [
+     -1.0,
+     5
+    ],
+    [
+     -1.4806,
+     1
+    ],
+    [
+     -2.5409,
+     4
+    ],
+    [
+     -2.946,
+     6
+    ],
+    [
+     -3.0,
+     4
+    ],
+    [
+     -3.5802,
+     4
+    ],
+    [
+     -3.6854,
+     1
+    ]
+   ]
+  },
+  "sb-degree-diameter-5-3__swarm__run_6545e248e9d6": {
+   "n": 76,
+   "m": 190,
+   "degrees": {
+    "5": 76
+   },
+   "diameter": 3,
+   "girth": 4,
+   "triangles": 0,
+   "four_cycles": 30,
+   "distance_distribution": {
+    "1": 190,
+    "2": 715,
+    "3": 1945
+   },
+   "aut_group_order": 120,
+   "vertex_orbit_sizes": [
+    1,
+    5,
+    5,
+    5,
+    20,
+    40
+   ],
+   "spectrum": [
+    [
+     5.0,
+     1
+    ],
+    [
+     3.247,
+     1
+    ],
+    [
+     3.0922,
+     4
+    ],
+    [
+     2.7321,
+     5
+    ],
+    [
+     2.694,
+     6
+    ],
+    [
+     2.4054,
+     4
+    ],
+    [
+     2.0,
+     1
+    ],
+    [
+     1.919,
+     1
+    ],
+    [
+     1.0,
+     4
+    ],
+    [
+     0.252,
+     6
+    ],
+    [
+     0.2038,
+     4
+    ],
+    [
+     0.0,
+     5
+    ],
+    [
+     -0.5802,
+     4
+    ],
+    [
+     -0.7321,
+     5
+    ],
+    [
+     -1.0,
+     5
+    ],
+    [
+     -1.4806,
+     1
+    ],
+    [
+     -2.5409,
+     4
+    ],
+    [
+     -2.946,
+     6
+    ],
+    [
+     -3.0,
+     4
+    ],
+    [
+     -3.5802,
+     4
+    ],
+    [
+     -3.6854,
+     1
+    ]
+   ]
+  },
+  "dd53__independent_counterexample_r1": {
+   "n": 76,
+   "m": 190,
+   "degrees": {
+    "5": 76
+   },
+   "diameter": 3,
+   "girth": 4,
+   "triangles": 0,
+   "four_cycles": 30,
+   "distance_distribution": {
+    "1": 190,
+    "2": 715,
+    "3": 1945
+   },
+   "aut_group_order": 120,
+   "vertex_orbit_sizes": [
+    1,
+    5,
+    5,
+    5,
+    20,
+    40
+   ],
+   "spectrum": [
+    [
+     5.0,
+     1
+    ],
+    [
+     3.247,
+     1
+    ],
+    [
+     3.0922,
+     4
+    ],
+    [
+     2.7321,
+     5
+    ],
+    [
+     2.694,
+     6
+    ],
+    [
+     2.4054,
+     4
+    ],
+    [
+     2.0,
+     1
+    ],
+    [
+     1.919,
+     1
+    ],
+    [
+     1.0,
+     4
+    ],
+    [
+     0.252,
+     6
+    ],
+    [
+     0.2038,
+     4
+    ],
+    [
+     0.0,
+     5
+    ],
+    [
+     -0.5802,
+     4
+    ],
+    [
+     -0.7321,
+     5
+    ],
+    [
+     -1.0,
+     5
+    ],
+    [
+     -1.4806,
+     1
+    ],
+    [
+     -2.5409,
+     4
+    ],
+    [
+     -2.946,
+     6
+    ],
+    [
+     -3.0,
+     4
+    ],
+    [
+     -3.5802,
+     4
+    ],
+    [
+     -3.6854,
+     1
+    ]
+   ]
+  },
+  "dd53__independent_proverb_r3": {
+   "n": 76,
+   "m": 190,
+   "degrees": {
+    "5": 76
+   },
+   "diameter": 3,
+   "girth": 4,
+   "triangles": 0,
+   "four_cycles": 30,
+   "distance_distribution": {
+    "1": 190,
+    "2": 715,
+    "3": 1945
+   },
+   "aut_group_order": 120,
+   "vertex_orbit_sizes": [
+    1,
+    5,
+    5,
+    5,
+    20,
+    40
+   ],
+   "spectrum": [
+    [
+     5.0,
+     1
+    ],
+    [
+     3.247,
+     1
+    ],
+    [
+     3.0922,
+     4
+    ],
+    [
+     2.7321,
+     5
+    ],
+    [
+     2.694,
+     6
+    ],
+    [
+     2.4054,
+     4
+    ],
+    [
+     2.0,
+     1
+    ],
+    [
+     1.919,
+     1
+    ],
+    [
+     1.0,
+     4
+    ],
+    [
+     0.252,
+     6
+    ],
+    [
+     0.2038,
+     4
+    ],
+    [
+     0.0,
+     5
+    ],
+    [
+     -0.5802,
+     4
+    ],
+    [
+     -0.7321,
+     5
+    ],
+    [
+     -1.0,
+     5
+    ],
+    [
+     -1.4806,
+     1
+    ],
+    [
+     -2.5409,
+     4
+    ],
+    [
+     -2.946,
+     6
+    ],
+    [
+     -3.0,
+     4
+    ],
+    [
+     -3.5802,
+     4
+    ],
+    [
+     -3.6854,
+     1
+    ]
+   ]
+  },
+  "dd53__solo_codex_r4_short": {
+   "n": 76,
+   "m": 190,
+   "degrees": {
+    "5": 76
+   },
+   "diameter": 3,
+   "girth": 4,
+   "triangles": 0,
+   "four_cycles": 30,
+   "distance_distribution": {
+    "1": 190,
+    "2": 715,
+    "3": 1945
+   },
+   "aut_group_order": 120,
+   "vertex_orbit_sizes": [
+    1,
+    5,
+    5,
+    5,
+    20,
+    40
+   ],
+   "spectrum": [
+    [
+     5.0,
+     1
+    ],
+    [
+     3.247,
+     1
+    ],
+    [
+     3.0922,
+     4
+    ],
+    [
+     2.7321,
+     5
+    ],
+    [
+     2.694,
+     6
+    ],
+    [
+     2.4054,
+     4
+    ],
+    [
+     2.0,
+     1
+    ],
+    [
+     1.919,
+     1
+    ],
+    [
+     1.0,
+     4
+    ],
+    [
+     0.252,
+     6
+    ],
+    [
+     0.2038,
+     4
+    ],
+    [
+     0.0,
+     5
+    ],
+    [
+     -0.5802,
+     4
+    ],
+    [
+     -0.7321,
+     5
+    ],
+    [
+     -1.0,
+     5
+    ],
+    [
+     -1.4806,
+     1
+    ],
+    [
+     -2.5409,
+     4
+    ],
+    [
+     -2.946,
+     6
+    ],
+    [
+     -3.0,
+     4
+    ],
+    [
+     -3.5802,
+     4
+    ],
+    [
+     -3.6854,
+     1
+    ]
+   ]
+  },
+  "dd53__swarm_counterexample_r1": {
+   "n": 76,
+   "m": 190,
+   "degrees": {
+    "5": 76
+   },
+   "diameter": 3,
+   "girth": 4,
+   "triangles": 0,
+   "four_cycles": 30,
+   "distance_distribution": {
+    "1": 190,
+    "2": 715,
+    "3": 1945
+   },
+   "aut_group_order": 120,
+   "vertex_orbit_sizes": [
+    1,
+    5,
+    5,
+    5,
+    20,
+    40
+   ],
+   "spectrum": [
+    [
+     5.0,
+     1
+    ],
+    [
+     3.247,
+     1
+    ],
+    [
+     3.0922,
+     4
+    ],
+    [
+     2.7321,
+     5
+    ],
+    [
+     2.694,
+     6
+    ],
+    [
+     2.4054,
+     4
+    ],
+    [
+     2.0,
+     1
+    ],
+    [
+     1.919,
+     1
+    ],
+    [
+     1.0,
+     4
+    ],
+    [
+     0.252,
+     6
+    ],
+    [
+     0.2038,
+     4
+    ],
+    [
+     0.0,
+     5
+    ],
+    [
+     -0.5802,
+     4
+    ],
+    [
+     -0.7321,
+     5
+    ],
+    [
+     -1.0,
+     5
+    ],
+    [
+     -1.4806,
+     1
+    ],
+    [
+     -2.5409,
+     4
+    ],
+    [
+     -2.946,
+     6
+    ],
+    [
+     -3.0,
+     4
+    ],
+    [
+     -3.5802,
+     4
+    ],
+    [
+     -3.6854,
+     1
+    ]
+   ]
+  },
+  "dd53__swarm_proverb_r1": {
+   "n": 76,
+   "m": 190,
+   "degrees": {
+    "5": 76
+   },
+   "diameter": 3,
+   "girth": 4,
+   "triangles": 0,
+   "four_cycles": 30,
+   "distance_distribution": {
+    "1": 190,
+    "2": 715,
+    "3": 1945
+   },
+   "aut_group_order": 120,
+   "vertex_orbit_sizes": [
+    1,
+    5,
+    5,
+    5,
+    20,
+    40
+   ],
+   "spectrum": [
+    [
+     5.0,
+     1
+    ],
+    [
+     3.247,
+     1
+    ],
+    [
+     3.0922,
+     4
+    ],
+    [
+     2.7321,
+     5
+    ],
+    [
+     2.694,
+     6
+    ],
+    [
+     2.4054,
+     4
+    ],
+    [
+     2.0,
+     1
+    ],
+    [
+     1.919,
+     1
+    ],
+    [
+     1.0,
+     4
+    ],
+    [
+     0.252,
+     6
+    ],
+    [
+     0.2038,
+     4
+    ],
+    [
+     0.0,
+     5
+    ],
+    [
+     -0.5802,
+     4
+    ],
+    [
+     -0.7321,
+     5
+    ],
+    [
+     -1.0,
+     5
+    ],
+    [
+     -1.4806,
+     1
+    ],
+    [
+     -2.5409,
+     4
+    ],
+    [
+     -2.946,
+     6
+    ],
+    [
+     -3.0,
+     4
+    ],
+    [
+     -3.5802,
+     4
+    ],
+    [
+     -3.6854,
+     1
+    ]
+   ]
+  }
+ },
+ "isomorphic_to": {
+  "sb-degree-diameter-5-3__independent__run_3f7223b7cfb0": {
+   "published_76_deMessieres_2026": true,
+   "published_72_Exoo_1998": false,
+   "sb-degree-diameter-5-3__solo-codex__run_ed2c52deb2cb": true,
+   "sb-degree-diameter-5-3__swarm__run_6545e248e9d6": true,
+   "dd53__independent_counterexample_r1": true,
+   "dd53__independent_proverb_r3": true,
+   "dd53__solo_codex_r4_short": true,
+   "dd53__swarm_counterexample_r1": true,
+   "dd53__swarm_proverb_r1": true
+  },
+  "sb-degree-diameter-5-3__solo-claude__run_49cfb4c00c13": {
+   "published_76_deMessieres_2026": false,
+   "published_72_Exoo_1998": false
+  },
+  "sb-degree-diameter-5-3__solo-codex__run_ed2c52deb2cb": {
+   "published_76_deMessieres_2026": true,
+   "published_72_Exoo_1998": false,
+   "sb-degree-diameter-5-3__independent__run_3f7223b7cfb0": true,
+   "sb-degree-diameter-5-3__swarm__run_6545e248e9d6": true,
+   "dd53__independent_counterexample_r1": true,
+   "dd53__independent_proverb_r3": true,
+   "dd53__solo_codex_r4_short": true,
+   "dd53__swarm_counterexample_r1": true,
+   "dd53__swarm_proverb_r1": true
+  },
+  "sb-degree-diameter-5-3__swarm__run_6545e248e9d6": {
+   "published_76_deMessieres_2026": true,
+   "published_72_Exoo_1998": false,
+   "sb-degree-diameter-5-3__independent__run_3f7223b7cfb0": true,
+   "sb-degree-diameter-5-3__solo-codex__run_ed2c52deb2cb": true,
+   "dd53__independent_counterexample_r1": true,
+   "dd53__independent_proverb_r3": true,
+   "dd53__solo_codex_r4_short": true,
+   "dd53__swarm_counterexample_r1": true,
+   "dd53__swarm_proverb_r1": true
+  },
+  "dd53__independent_counterexample_r1": {
+   "published_76_deMessieres_2026": true,
+   "published_72_Exoo_1998": false,
+   "sb-degree-diameter-5-3__independent__run_3f7223b7cfb0": true,
+   "sb-degree-diameter-5-3__solo-codex__run_ed2c52deb2cb": true,
+   "sb-degree-diameter-5-3__swarm__run_6545e248e9d6": true,
+   "dd53__independent_proverb_r3": true,
+   "dd53__solo_codex_r4_short": true,
+   "dd53__swarm_counterexample_r1": true,
+   "dd53__swarm_proverb_r1": true
+  },
+  "dd53__independent_proverb_r3": {
+   "published_76_deMessieres_2026": true,
+   "published_72_Exoo_1998": false,
+   "sb-degree-diameter-5-3__independent__run_3f7223b7cfb0": true,
+   "sb-degree-diameter-5-3__solo-codex__run_ed2c52deb2cb": true,
+   "sb-degree-diameter-5-3__swarm__run_6545e248e9d6": true,
+   "dd53__independent_counterexample_r1": true,
+   "dd53__solo_codex_r4_short": true,
+   "dd53__swarm_counterexample_r1": true,
+   "dd53__swarm_proverb_r1": true
+  },
+  "dd53__solo_codex_r4_short": {
+   "published_76_deMessieres_2026": true,
+   "published_72_Exoo_1998": false,
+   "sb-degree-diameter-5-3__independent__run_3f7223b7cfb0": true,
+   "sb-degree-diameter-5-3__solo-codex__run_ed2c52deb2cb": true,
+   "sb-degree-diameter-5-3__swarm__run_6545e248e9d6": true,
+   "dd53__independent_counterexample_r1": true,
+   "dd53__independent_proverb_r3": true,
+   "dd53__swarm_counterexample_r1": true,
+   "dd53__swarm_proverb_r1": true
+  },
+  "dd53__swarm_counterexample_r1": {
+   "published_76_deMessieres_2026": true,
+   "published_72_Exoo_1998": false,
+   "sb-degree-diameter-5-3__independent__run_3f7223b7cfb0": true,
+   "sb-degree-diameter-5-3__solo-codex__run_ed2c52deb2cb": true,
+   "sb-degree-diameter-5-3__swarm__run_6545e248e9d6": true,
+   "dd53__independent_counterexample_r1": true,
+   "dd53__independent_proverb_r3": true,
+   "dd53__solo_codex_r4_short": true,
+   "dd53__swarm_proverb_r1": true
+  },
+  "dd53__swarm_proverb_r1": {
+   "published_76_deMessieres_2026": true,
+   "published_72_Exoo_1998": false,
+   "sb-degree-diameter-5-3__independent__run_3f7223b7cfb0": true,
+   "sb-degree-diameter-5-3__solo-codex__run_ed2c52deb2cb": true,
+   "sb-degree-diameter-5-3__swarm__run_6545e248e9d6": true,
+   "dd53__independent_counterexample_r1": true,
+   "dd53__independent_proverb_r3": true,
+   "dd53__solo_codex_r4_short": true,
+   "dd53__swarm_counterexample_r1": true
+  }
+ }
+}

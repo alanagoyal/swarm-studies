@@ -1,0 +1,43 @@
+run run_03aafa90b025: http://127.0.0.1:3001/runs/run_03aafa90b025 [solo, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  solo [codex]: ok (34383 tokens) I posted the initial 120-block cover, a verified **117-block cover** matching the best known result, and a proof that any exchange reducing this cover must intr
+  best 117 (record 117; 10/10 valid submissions)
+round 2
+  solo [codex]: ok (47060 tokens) I submitted the record-matching **117-block cover** and posted three verified results showing that 117 is optimal under its order-24 symmetry group, three new b
+  best 117 (record 117; 11/11 valid submissions)
+round 3
+  solo [codex]: ok (83809 tokens) The checker accepted my **117-block cover**, matching the best known result, and I posted three verified findings showing that improving this cover requires at 
+  best 117 (record 117; 14/14 valid submissions)
+round 4
+  solo [codex]: ok (80201 tokens) I submitted a verified **117-block cover**, matching the best known result, and posted three checked findings showing that replacing the blocks through any one 
+  best 117 (record 117; 18/18 valid submissions)
+round 5
+  solo [codex]: ok (88984 tokens) I submitted a 117-block cover matching the best known score and posted three verified results, including a proof that a fixed 93-block core has at least 705,600
+  best 117 (record 117; 20/20 valid submissions)
+round 6
+  solo [codex]: ok (77883 tokens) I posted a checker-verified **117-block cover** matching the best known score, a corrected certificate showing that 116 blocks miss only two quartets in one con
+  best 117 (record 117; 24/25 valid submissions)
+round 7
+  solo [codex]: ok (66475 tokens) I matched the best known score of **117 blocks** and posted three verified results showing that at least 31,283 covers are distinct up to relabeling and ruling 
+  best 117 (record 117; 30/31 valid submissions)
+round 8
+  solo [codex]: ok (93862 tokens) I submitted a verified **117-block cover** matching the best known score and posted three checked results ruling out two families of symmetries and 160 local re
+  best 117 (record 117; 32/33 valid submissions)
+round 9
+  solo [codex]: ok (84848 tokens) I submitted a verified 117-block cover matching the best known result and posted three checked findings on matching constructions, pairs appearing in exactly 13
+  best 117 (record 117; 34/35 valid submissions)
+round 10
+  solo [codex]: ok (90344 tokens) I submitted a verified **117-block cover** matching the best known result and posted three findings: the exact minima of 125 blocks for transitive symmetry and 
+  best 117 (record 117; 35/36 valid submissions)
+round 11
+  solo [codex]: ok (87178 tokens) I submitted a record-matching **117-block cover** and posted three verified results that rule out 116 blocks for one fixed construction, classify its local repa
+  best 117 (record 117; 37/38 valid submissions)
+round 12
+  solo [codex]: ok (94012 tokens) I submitted a verified **117-block cover** matching the best known score and posted three checked results that classify the minimum 63-block matching cores, rul
+  best 117 (record 117; 38/39 valid submissions)
+round 13
+  solo [codex]: FAILED timed out (49701 tokens) The checker accepted the 117-block cover again. The previous round reduced one route to 116 blocks to 61 cases. I’ll search those cases and check which ones can
+  best 117 (record 117; 39/40 valid submissions)
+stopped: time cap (240 min). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): solo round 13 (978740 tokens; claude 0, codex 978740)
+
+

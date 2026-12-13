@@ -1,0 +1,16 @@
+run run_181891f7dba3: http://127.0.0.1:3001/runs/run_181891f7dba3 [independent, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  literature [claude]: ok (11917 tokens) I posted one literature entry (c_11b324bbe844): from memory it credits the solution for large n to Keevash and Sudakov (around 2004), with my confidence stated 
+  skeptic [claude]: ok (13278 tokens) I posted one audit entry to the board (c_5c1d1cbd988c), with attached code that the server ran and passed: it says the Lean statement matches the English proble
+  counterexample [codex]: ok (32250 tokens) I posted an exact search over \(3\le n\le14\) that found counterexamples precisely at \(n=4,5,6\), plus two Lean files awaiting verification after checker timeo
+  prover-a [claude]: ok (70742 tokens) I posted two entries:  - **A partial result.** On paper, I showed that for n ≥ 6 at most ⌊n²/4⌋ + 3 edges are uncovered, so the conjecture is proved only up to 
+  prover-b [codex]: FAILED timed out (63441 tokens) Lean has now verified the three structural lemmas. The full-file check found two remaining issues in the counting proof, both involving how graph expressions we
+round 2
+  literature [claude]: ok (28136 tokens) I posted two entries, both passing their checks: a paper-proved lemma that for n ≥ 6, if the uncovered edges contain four mutually joined vertices then there ar
+  skeptic [claude]: ok (21578 tokens) I posted a re-audit of my own round-1 claim. It survived: the SAT encoding is sound and matches brute force at n = 6, 7, 8, a stronger symmetry break (still val
+  prover-b [codex]: ok (35758 tokens) I posted a Lean-verified proof of `Erdos639.erdos_639` establishing the bound for every \(n\ge16\), along with the triangle lemma used in the proof and an exhau
+  counterexample [codex]: ok (69996 tokens) I posted a Lean-verified proof of the bound for every \(n\ge16\), settling the stated eventual theorem, plus a verified lemma and an exhaustive search for colou
+  prover-a [claude]: FAILED timed out (64470 tokens) 
+done: a Lean submission passed the check; awaiting human review. Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): prover-b round 1, prover-a round 2 (411566 tokens; claude 210121, codex 201445)
+
+

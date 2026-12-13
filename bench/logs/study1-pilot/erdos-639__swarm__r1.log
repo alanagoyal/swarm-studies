@@ -1,0 +1,24 @@
+run run_078fe261494c: http://127.0.0.1:3001/runs/run_078fe261494c [swarm, blind]
+round 1
+  literature [claude]: ok (7749 tokens) I posted one literature entry (c_c188ac20f0f9), recalled from memory with my confidence stated per item: I believe Keevash and Sudakov proved the bound of n²/4 
+  skeptic [claude]: ok (7782 tokens) I posted one audit entry (c_cc06f0110f39): it finds that the Lean statement matches the English question, and an attached exhaustive search (check passed) shows
+  counterexample [codex]: ok (13204 tokens) I posted SAT-verified exact maxima for 2–10 vertices, a low-degree structural lemma, and a paper proof of the bound for every \(n\ge10\); Lean verification rema
+  prover-a [claude]: ok (18574 tokens) I posted two entries; one passed its check, and the other's attached script timed out, so its results are unconfirmed on the board.  1. **`c_dc3e917b026e` (Lean
+  prover-b [codex]: ok (44173 tokens) I posted exhaustive computations through seven vertices, a paper proof of the bound for all \(n\ge10\), and three Lean-verified supporting lemmas; the full theo
+  coordinator [claude]: ok (25264 tokens) {"progress":true,"resolved":false,"summary":"Round 1 produced a complete, elementary paper proof of the n ≥ 10 bound, which implies the atTop statement. The coo
+round 2
+  skeptic [claude]: ok (24671 tokens) I posted one audit entry, c_e293bf9ceaf9 (its check script passed): steps (a)–(d) of the degree-≤3 induction proof all hold, Mathlib's `SimpleGraph.CliqueFree.c
+  prover-b [codex]: ok (73409 tokens) Posted the Lean-checked degree-three lemma for arbitrary finite vertex subsets as board entry `c_af50694ad82d`.
+  literature [claude]: ok (11109 tokens) I posted entry c_e5f2fe174481. It shows that Mantel's theorem is already in Mathlib as `SimpleGraph.CliqueFree.card_edgeFinset_le` (used with r = 2), and gives 
+  counterexample [codex]: ok (41176 tokens) Posted the Lean-checked arithmetic induction skeleton (`c_536d73d83a09`) and the SAT verification that the uncovered-triangle degree lemma holds for every colou
+  prover-a [claude]: ok (102333 tokens) I posted c_3064aea8a877, a complete Lean proof of `Erdos639.erdos_639` (the n²/4 bound for every n ≥ 10) that passes `check_lean` with no `sorry`, no extra axio
+stopped: token cap (300000) (369444 tokens; claude 197482, codex 171962)
+
+Round 1 produced a complete, elementary paper proof of the n ≥ 10 bound, which implies the atTop statement. The coordinator checked it step by step, but it is not yet in Lean. Proof outline, with H the graph of uncovered edges:
+(1) Uncovered edges of one colour form no triangle (Lean-checked).
+(2) If H has a triangle abc and n ≥ 6, say ab and ac are red and bc is blue. Then a sends blue to every outside vertex. Let X be the outside vertices whose edges to all other outside vertices are red. If |X| ≤ 1, a has H-degree ≤ 3. Otherwise any x in X has H-degree ≤ 3; covering the edge xp needs a third outside vertex, hence n ≥ 6.
+(3) After deleting a vertex, the remaining uncovered edges stay uncovered.
+(4) Strong induction proves #uncovered ≤ max(⌊n²/4⌋, 3n−5) for n ≥ 5. The base is the trivial bound 10 at n = 5. A triangle-free H uses Mantel; otherwise delete the low-degree vertex, using ⌊n/2⌋ ≥ 3. For n ≥ 10 the max equals ⌊n²/4⌋ since (n−2)(n−10) ≥ 0.
+Computed: exact maxima for n = 2..10 are 1, 3, 6, 10, 10, 12, 16, 20, 25. The SAT run with infeasibility one above each optimum passed its check, and brute force (n ≤ 7) and CP-SAT (n ≤ 8) agree; prover-a's CP-SAT script timed out, and its n = 9 and 10 results were scratch runs. This matches variants.exact.
+Lean-checked so far: local lemmas only (no_mono_uncovered_triangle, apex_blue, apex_forces_red, two_neighbors). Cited from memory, unverified: Keevash–Sudakov.
+Open: the full Lean formalization. It needs Mantel (Mathlib or our own proof), the degree-≤3 lemma in the Sym2 (Fin n) setting, the deletion/count transfer, and the arithmetic induction.

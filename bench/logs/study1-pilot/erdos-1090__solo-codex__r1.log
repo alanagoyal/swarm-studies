@@ -1,0 +1,18 @@
+run run_dfd0acb97ec0: http://127.0.0.1:3001/runs/run_dfd0acb97ec0 [solo, blind]
+round 1
+  solo [codex]: ok (55595 tokens) I posted a complete paper proof using Hales–Jewett and generic planar projection, a verified SAT computation for \(k=3\), and a Lean-checked grid saturation lem
+round 2
+  solo [codex]: ok (59698 tokens) I posted an SAT-verified 18-point planar witness for \(k=3\), a simplified general projection argument, and attempted an explicit Lean certificate whose verific
+round 3
+  solo [codex]: ok (33710 tokens) Posted an elementary proof of finite functional avoidance, its candidate Lean formalization awaiting verification, and a necessary exponential lower bound on th
+round 4
+  solo [codex]: ok (37762 tokens) I posted two explicit integer-coordinate projection proofs and a Lean formalization candidate for the underlying radix lemma; the full theorem remains unverifie
+round 5
+  solo [codex]: ok (42237 tokens) I posted a sharper projection bound, verified exhaustive computations for small grids, and a corrected Lean candidate for the finite-avoidance lemma whose check
+round 6
+  solo [codex]: ok (32614 tokens) I posted an exponential lower bound on witness size and an exhaustive, verified computation establishing that 18 points is optimal within the projected 27-point
+round 7
+  solo [codex]: ok (69577 tokens) I posted the characterization of rich grid lines, verified avoiding colourings for \(k=4\) in dimensions 2–4, and documented the inconclusive dimension-5 search
+stopped: token cap (300000) (331193 tokens; claude 0, codex 331193)
+
+

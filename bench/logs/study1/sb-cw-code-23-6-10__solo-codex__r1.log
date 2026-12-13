@@ -1,0 +1,31 @@
+run run_9baea15b9e80: http://127.0.0.1:3001/runs/run_9baea15b9e80 [solo, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  solo [codex]: ok (122439 tokens) I submitted **2,783 valid words** and posted the construction, a check showing every unused word conflicts with at least three chosen words, and a proof that 2,
+  best 2783 (record 3008; 40/43 valid submissions)
+round 2
+  solo [codex]: FAILED timed out (124099 tokens) The checker accepted 2,926 words, an improvement of 143 and 82 short of the record. This construction uses 19 cyclically permuted coordinates and treats the oth
+  best 2926 (record 3008; 45/50 valid submissions)
+round 3
+  solo [codex]: ok (122762 tokens) I posted the checker-verified 2,926-word construction and two proofs showing that any larger code must replace at least 12 of its words and that keeping its 154
+  best 2926 (record 3008; 58/64 valid submissions)
+round 4
+  solo [codex]: ok (90678 tokens) My best submission scored **2,926**, and I posted checked proofs ruling out improvements by rearranging up to four coordinates or by replacing words from any tw
+  best 2926 (record 3008; 61/68 valid submissions)
+round 5
+  solo [codex]: ok (131003 tokens) I submitted a valid 2,926-word code and posted three verified bounds on improving it by combining relabelings or extending affine cores.
+  best 2926 (record 3008; 67/74 valid submissions)
+round 6
+  solo [codex]: ok (103328 tokens) I resubmitted the **2,926-word code** and posted three verified proofs showing that a symmetry-preserving tie requires replacing at least 1,311 words and that o
+  best 2926 (record 3008; 72/79 valid submissions)
+round 7
+  solo [codex]: FAILED timed out (122735 tokens) A checked proof closes three more suffix cases. I also found a bound of 2,966 for every rearrangement confined to six coordinates. I’m checking the remaining fi
+  best 2926 (record 3008; 73/80 valid submissions)
+round 8
+  solo [codex]: ok (85571 tokens) I posted three verified proofs showing that the best submitted score of **2,926** is optimal when mixing all 48 relabelings under the 19-position rotation, and 
+  best 2926 (record 3008; 76/83 valid submissions)
+round 9
+  solo [codex]: FAILED timed out (83223 tokens) I checked all 56 ways to change five of the eight suffix classes while keeping the incumbent’s full symmetry. None gives more than 2,926 words. I’m verifying th
+  best 2926 (record 3008; 78/85 valid submissions)
+stopped: time cap (240 min). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): solo round 2, solo round 7, solo round 9 (985838 tokens; claude 0, codex 985838)
+
+

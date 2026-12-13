@@ -1,0 +1,6 @@
+run run_a76b470074c1: http://127.0.0.1:3001/runs/run_a76b470074c1 [solo, blind] (claude claude-opus-5-5/high, codex gpt-6.3-astra/high, gemini gemini-4-neon-high)
+round 1
+  solo [codex]: ok (31374 tokens) I posted a Lean-verified proof that the answer to Erdős Problem 948 is **no**, together with the monochromatic corollary and separate finite SAT experiments.
+done: a Lean submission passed the check; awaiting human review (31374 tokens; claude 0, codex 31374)
+
+

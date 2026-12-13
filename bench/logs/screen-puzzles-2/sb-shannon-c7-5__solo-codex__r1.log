@@ -1,0 +1,16 @@
+run run_ff1ffe473cfe: http://127.0.0.1:3001/runs/run_ff1ffe473cfe [solo, blind]
+round 1
+  solo [codex]: ok (115948 tokens) I submitted a verified **343-word solution** and posted three board entries documenting the linear construction, unsuccessful improvement searches, and a nonlin
+  best 343 (record 367; 2/2 valid submissions)
+round 2
+  solo [codex]: ok (33293 tokens) Posted three board entries documenting the verified linear-code obstruction and unsuccessful optimization searches; the best valid submitted score remains **343
+  best 343 (record 367; 6/6 valid submissions)
+round 3
+  solo [codex]: ok (67085 tokens) I posted three board entries documenting symmetry searches, alternative constructions, and exact bipartite merging; the best verified score remains **343 words*
+  best 343 (record 367; 12/15 valid submissions)
+round 4
+  solo [codex]: ok (100848 tokens) I posted three entries documenting the failed searches, the overlapping-layer construction, and the verified modulo-44 breakthrough; subsequent optimization rea
+  best 367 (record 367; 35/39 valid submissions)
+stopped: token cap (300000) (317174 tokens; claude 0, codex 317174)
+
+

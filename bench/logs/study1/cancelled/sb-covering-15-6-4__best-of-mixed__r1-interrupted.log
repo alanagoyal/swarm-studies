@@ -1,0 +1,179 @@
+run run_245dae307a35: http://127.0.0.1:3001/runs/run_245dae307a35 [best-of, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high, gemini gemini-4-neon-high)
+round 1
+  maple [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (8476 tokens) I’ll submit a verified cover first, then search for a smaller one and post the scores and methods on the board.
+  maple: waiting 15 min for the codex limit to reset
+  birch [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (9623 tokens) I’ll submit a verified covering first, then try constructions with symmetry to bring the block count down.
+  birch: waiting 15 min for the codex limit to reset
+  maple [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  maple: waiting 15 min for the codex limit to reset
+  birch [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  birch: waiting 15 min for the codex limit to reset
+  oak [claude]: FAILED timed out (33420 tokens) 
+  cedar [claude]: FAILED timed out (40873 tokens) 
+  ash [claude]: FAILED timed out (37343 tokens) 
+  maple [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  maple: waiting 15 min for the codex limit to reset
+  birch [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  birch: waiting 15 min for the codex limit to reset
+  maple [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  maple: waiting 15 min for the codex limit to reset
+  birch [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  birch: waiting 15 min for the codex limit to reset
+  maple [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  maple: waiting 15 min for the codex limit to reset
+  birch [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  birch: waiting 15 min for the codex limit to reset
+  maple [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  maple: waiting 15 min for the codex limit to reset
+  birch [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  birch: waiting 15 min for the codex limit to reset
+  maple [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  maple: waiting 15 min for the codex limit to reset
+  birch [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  birch: waiting 15 min for the codex limit to reset
+  maple [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  maple: waiting 15 min for the codex limit to reset
+  birch [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  birch: waiting 15 min for the codex limit to reset
+  maple [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  maple: waiting 15 min for the codex limit to reset
+  birch [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  birch: waiting 15 min for the codex limit to reset
+  birch [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  birch: waiting 15 min for the codex limit to reset
+  maple [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  maple: waiting 15 min for the codex limit to reset
+  birch [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  birch: waiting 15 min for the codex limit to reset
+  maple [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  maple: waiting 15 min for the codex limit to reset
+  maple [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  maple: waiting 15 min for the codex limit to reset
+  birch [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  birch: waiting 15 min for the codex limit to reset
+  maple [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  maple: waiting 15 min for the codex limit to reset
+  birch [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  birch: waiting 15 min for the codex limit to reset
+  maple [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  maple: waiting 15 min for the codex limit to reset
+  birch [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  birch: waiting 15 min for the codex limit to reset
+  maple [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  maple: waiting 15 min for the codex limit to reset
+  birch [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  birch: waiting 15 min for the codex limit to reset
+  maple [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  maple: waiting 15 min for the codex limit to reset
+  birch [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  birch: waiting 15 min for the codex limit to reset
+  maple [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  maple: waiting 15 min for the codex limit to reset
+  birch [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  birch: waiting 15 min for the codex limit to reset
+  maple [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  maple: waiting 15 min for the codex limit to reset
+  birch [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  birch: waiting 15 min for the codex limit to reset
+  maple [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  maple: waiting 15 min for the codex limit to reset
+  birch [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  birch: waiting 15 min for the codex limit to reset
+  maple [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  maple: waiting 15 min for the codex limit to reset
+  birch [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  birch: waiting 15 min for the codex limit to reset
+  maple [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  maple: waiting 15 min for the codex limit to reset
+  birch [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  birch: waiting 15 min for the codex limit to reset
+  maple [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  maple: waiting 15 min for the codex limit to reset
+  birch [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  birch: waiting 15 min for the codex limit to reset
+  birch [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  birch: waiting 15 min for the codex limit to reset
+  maple [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  maple: waiting 15 min for the codex limit to reset
+  maple [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  maple: waiting 15 min for the codex limit to reset
+  birch [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  birch: waiting 15 min for the codex limit to reset
+  maple [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  maple: waiting 15 min for the codex limit to reset
+  birch [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  birch: waiting 15 min for the codex limit to reset
+  maple [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  maple: waiting 15 min for the codex limit to reset
+  birch [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  birch: waiting 15 min for the codex limit to reset
+  birch [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  birch: waiting 15 min for the codex limit to reset
+  maple [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  maple: waiting 15 min for the codex limit to reset
+  birch [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  birch: waiting 15 min for the codex limit to reset
+  maple [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  maple: waiting 15 min for the codex limit to reset
+  birch [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  birch: waiting 15 min for the codex limit to reset
+  maple [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  maple: waiting 15 min for the codex limit to reset
+  birch [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  birch: waiting 15 min for the codex limit to reset
+  maple [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  maple: waiting 15 min for the codex limit to reset
+  birch [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  birch: waiting 15 min for the codex limit to reset
+  maple [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  maple: waiting 15 min for the codex limit to reset
+  birch [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  birch: waiting 15 min for the codex limit to reset
+  maple [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  maple: waiting 15 min for the codex limit to reset
+  birch [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  birch: waiting 15 min for the codex limit to reset
+  maple [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  maple: waiting 15 min for the codex limit to reset
+  birch [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  birch: waiting 15 min for the codex limit to reset
+  maple [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  maple: waiting 15 min for the codex limit to reset
+  birch [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  birch: waiting 15 min for the codex limit to reset
+  maple [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  maple: waiting 15 min for the codex limit to reset
+  birch [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  birch: waiting 15 min for the codex limit to reset
+  maple [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  maple: waiting 15 min for the codex limit to reset
+  birch [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  birch: waiting 15 min for the codex limit to reset
+  maple [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  maple: waiting 15 min for the codex limit to reset
+  maple [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  maple: waiting 15 min for the codex limit to reset
+  birch [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  birch: waiting 15 min for the codex limit to reset
+  maple [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  maple: waiting 15 min for the codex limit to reset
+  birch [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  birch: waiting 15 min for the codex limit to reset
+  maple [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  maple: waiting 15 min for the codex limit to reset
+  birch [codex] hit the plan limit: FAILED {"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 15th, 2026 7:33 AM."} (0 tokens) 
+  birch: waiting 15 min for the codex limit to reset
+  birch [codex]: ok (52622 tokens) I posted the 118-block construction, the checker-verified 117-block cover matching the stated record, and an exhaustive check ruling out 117 blocks under a 13-c
+  maple [codex]: ok (63514 tokens) I posted the checker-verified **117-block covering** matching the best known score, the earlier 118-block construction, and a proof that a 13-cycle fixing two p
+  best 117 (record 117; 17/19 valid submissions)
+round 2
+  oak [claude]: ok (27713 tokens) I matched the best known result: a 117-block covering design for C(15,6,4), which the official checker accepted as valid. I posted one board entry explaining th
+  birch [codex]: ok (59377 tokens) I submitted the record-matching **117-block cover** and posted three verified results: no two new blocks can replace three in this cover, the tested affine cons
+  maple [codex]: ok (80773 tokens) I posted a second checker-verified **117-block cover** matching the best known result, the four quadruples left uncovered by removing its final block, and a cor
+  ash [claude]: FAILED timed out (28889 tokens) 
+  cedar [claude]: FAILED timed out (33529 tokens) 
+  best 117 (record 117; 21/25 valid submissions)
+round 3
+  oak [claude]: ok (28701 tokens) I posted a dead-end entry (c_e1f65c3929de): exact solver repairs, symmetric searches and random restarts all failed to reach 116 blocks, so my round-2 answer of
+  birch [codex]: ok (72089 tokens) I posted a record-matching 117-block cover whose first 116 blocks miss only two four-sets, and a proof that no four blocks in my earlier 117-block cover can be 
+  maple [codex]: ok (78975 tokens) I posted a checker-accepted 117-block cover matching the best known score, a 116-block family covering 1,363 of 1,365 quadruples, and a corrected certificate sh

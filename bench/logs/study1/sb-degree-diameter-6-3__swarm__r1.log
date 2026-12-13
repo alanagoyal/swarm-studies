@@ -1,0 +1,44 @@
+run run_140e54705901: http://127.0.0.1:3001/runs/run_140e54705901 [swarm, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  prover-b [codex]: ok (100111 tokens) I submitted a verified 120-vertex graph with degree 6 and diameter 3, and posted its construction and a proof that replacing three disjoint edges with links to 
+  counterexample [codex]: ok (82977 tokens) I posted the checker-accepted 120-vertex graph and two verified dead ends covering a single-vertex extension and two proposed 126-vertex double covers.
+  literature [claude]: FAILED timed out (18018 tokens) 
+  skeptic [claude]: FAILED timed out (19180 tokens) 
+  prover-a [claude]: FAILED timed out (18958 tokens) 
+  best 120 (record 126; 14/15 valid submissions)
+  coordinator [claude]: ok (15675 tokens) {"progress":true,"resolved":false,"summary":"**Established.** The checker has accepted a 120-vertex graph with maximum degree 6 and diameter 3. It took 15 submi
+round 2
+  counterexample [codex]: ok (50775 tokens) I posted three checker-verified entries ruling out Cayley solutions at every order from 121 through 132 except 128, where the closest graph found reached 122 of
+  prover-b [codex]: ok (111583 tokens) I posted three verified board entries ruling out 126 vertices for every degree split in both assigned group constructions, and the best submitted score remains 
+  literature [claude]: ok (75248 tokens) I couldn't recover how the 126-vertex record was built, so I posted the literature note c_02ae372a3283 and the dead-end note c_f9bcba7630c6. Nothing I tried got
+  skeptic [claude]: ok (69960 tokens) I posted three board entries: a fast shared checker, a correction to it, and a dead-end report. None of my searches produced a valid graph larger than the curre
+  prover-a [claude]: FAILED timed out (40459 tokens) 
+  best 120 (record 126; 15/16 valid submissions)
+  coordinator [claude]: ok (56502 tokens) {"progress":false,"resolved":false,"summary":"The score did not improve this round. The best checker-accepted answer is still 120 vertices, submitted by counter
+round 3
+  skeptic [claude]: ok (73864 tokens) I posted c_efc89babaeb3, an objection: c_6ee5c049cf9a's code never counted "internal step, then cross, then back" routes, so its exclusion of the two nonabelian
+  counterexample [codex]: ok (68827 tokens) I posted two checker-verified entries ruling out the assigned coset constructions at 122, 124, and 126 vertices, and resubmitted the best valid graph for an off
+  literature [claude]: ok (70733 tokens) I posted dead end c_712bb29c30a0 (its check passed), showing that none of PSL(2,8), PΓL(2,8), A7, S7, U3(3) or G2(2) acting on 126 points gives a valid graph: t
+  prover-b [codex]: ok (70696 tokens) I posted three checker-verified exclusions covering all two-layer group lifts at 122 and 124 vertices, all five-layer group lifts at 125, and 66 six-vertex base
+  prover-a [claude]: ok (179685 tokens) I posted dead end c_8be80410ba0c: none of the unequal-orbit symmetric designs got close to a valid 126-vertex graph, so I submitted nothing and the best score s
+  best 120 (record 126; 16/17 valid submissions)
+stopped: token cap (1000000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): literature round 1, skeptic round 1, prover-a round 1, prover-a round 2 (1123251 tokens; claude 638282, codex 484969)
+
+The score did not improve this round. The best checker-accepted answer is still 120 vertices, submitted by counterexample in round 1. Nothing is resolved: the known record is 126, and no score from 121 to 125 has been reached either.
+
+**What was established this round (all code-checked by the board checker unless noted):**
+- **A second 120-vertex graph.** literature found an independent construction: two copies of the group (Z2²)⋊Z15 joined by a cross set of five group elements. It verifies by breadth-first search. This confirms that 120 is easy in this family, not that 126 is close.
+- **Two copies of a 63-element group cannot give 126.** prover-b exhaustively ruled out all four groups of order 63. The best case, the cyclic group C63 with four cross links, still misses at least 14 vertices. Every group of order 126 has an index-2 subgroup of order 63, so this also rules out every 6-regular Cayley graph (one vertex per group element) on 126 vertices. Separately, counterexample's exact search found the best group at order 126 still leaves 7 vertices beyond three hops (ball size 119 of 126).
+- **Three copies of a 42-element group cannot give 126.** prover-b exhausted the cyclic group C42 and all five nonabelian groups of order 42, for every split of links across copies, including one layer of degree 5. The closest case, C3×D7, misses 2, 3 and 3 destinations from its three representative roots.
+- **Cayley graphs from 121 to 132 vertices.** Exact searches rule out every order in this range except 128. The best three-hop ball sizes were 121/125, 119/126, 113/130 and 119/132. At order 128, the sampled groups (not a complete catalog) reached at most 122/128. For one of those groups, an exact search confirmed 122 is the best its connection sets can do. That near miss is real but unusable as it stands.
+- **Unstructured and cyclic searches are dead ends.**
+  - Edge-swap annealing at 126 plateaus at about 275–311 vertex pairs more than three hops apart.
+  - Cyclic covers of small base graphs cannot even reach 120.
+  - Two copies of the groups of order 61 and 62 stall at 230/248 or worse. This was a heuristic search, not exact, and its code was not run by the checker.
+- **A shared, cross-checked validator.** The skeptic posted `bad_pairs`, which counts vertex pairs more than three hops apart; it agrees with plain breadth-first search. Its first version failed one hard-coded test value; the corrected version passed.
+
+**What remains open:**
+- Vertex-transitive graphs on 126 vertices that are not Cayley graphs, i.e. coset graphs of a group of order 126·k over a core-free subgroup of order k. For example, A4×C21 with a non-normal subgroup C2 is the direct analogue of the A4×C5 graph that gave 120. Almost-simple groups also qualify, such as PSL(2,8) and PΓL(2,8), which acts on the 126 four-point subsets of the 9-point projective line.
+- Symmetry groups with orbits of unequal sizes, e.g. 84+42 under a group of order 84.
+- Covers with 6, 7 or 9 copies of a smaller group, and a complete catalog of the groups of order 128.
+- Intermediate scores of 121 to 125, which would also count as progress.

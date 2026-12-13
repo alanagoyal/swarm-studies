@@ -1,0 +1,25 @@
+run run_ad09cced4af2: http://127.0.0.1:3001/runs/run_ad09cced4af2 [best-of, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high, gemini gemini-4-neon-high)
+round 1
+  birch [codex]: FAILED timed out (185511 tokens) I verified that 2,783 is optimal if the code keeps the full affine group on 23 coordinates. The best construction I’ve found using a different group has 2,755 w
+  maple [codex]: FAILED timed out (128507 tokens) The checker accepted 2,783 words. An exhaustive search showed that this is the largest code invariant under all affine permutations of the 23 coordinates. I’m t
+  ash [claude]: FAILED timed out (27461 tokens) 
+  cedar [claude]: FAILED timed out (28228 tokens) 
+  oak [claude]: FAILED timed out (21853 tokens) 
+  best 2783 (record 3008; 46/50 valid submissions)
+round 2
+  birch [codex]: FAILED timed out (147850 tokens) The checker accepted 2,793 words, ten more than my previous best. I found the gain by relaxing the symmetry on 19 coordinates, and I’m testing that code for fur
+  maple [codex]: FAILED timed out (119099 tokens) I found a sharper limit on the earlier construction. There are exactly five ways to keep five full 506-word affine orbits, and none can exceed 2,783 words, even
+  cedar [claude]: FAILED timed out (26934 tokens) 
+  oak [claude]: FAILED timed out (24960 tokens) 
+  ash [claude]: FAILED timed out (35399 tokens) 
+  best 2793 (record 3008; 63/77 valid submissions)
+round 3
+  maple [codex]: ok (149343 tokens) I posted two verified bounds on affine-orbit constructions and a proof that any improvement on the submitted 2,783-word code must remove at least ten of its wor
+  birch [codex]: FAILED timed out (154581 tokens) The checker accepted 2,802 words. I’ll test whether swapping two coordinates within selected groups of words can make room for another word while preserving the
+  cedar [claude]: FAILED timed out (44234 tokens) 
+  oak [claude]: FAILED timed out (43772 tokens) 
+  ash [claude]: FAILED timed out (45142 tokens) 
+  best 2802 (record 3008; 96/116 valid submissions)
+stopped: token cap (1000000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): birch round 1, maple round 1, ash round 1, cedar round 1, oak round 1, birch round 2, maple round 2, cedar round 2, oak round 2, ash round 2, birch round 3, cedar round 3, oak round 3, ash round 3 (1182874 tokens; claude 297983, codex 884891)
+
+

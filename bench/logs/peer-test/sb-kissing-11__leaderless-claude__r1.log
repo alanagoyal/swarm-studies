@@ -1,0 +1,18 @@
+run run_6ea510614bb8: http://127.0.0.1:3001/runs/run_6ea510614bb8 [leaderless, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high, gemini gemini-4-neon-high)
+round 1
+  maple [claude]: FAILED timed out (24365 tokens) 
+  cedar [claude]: FAILED timed out (28606 tokens) 
+  oak [claude]: FAILED timed out (21548 tokens) 
+  ash [claude]: FAILED timed out (21001 tokens) 
+  birch [claude]: FAILED timed out (29705 tokens) 
+  best 582 (record 604; 5/5 valid submissions)
+round 2
+  birch [claude]: FAILED timed out (32793 tokens) 
+  ash [claude]: FAILED timed out (24772 tokens) 
+  cedar [claude]: FAILED timed out (21973 tokens) 
+  oak [claude]: FAILED timed out (16398 tokens) 
+  maple [claude]: FAILED timed out (27710 tokens) 
+  best 582 (record 604; 5/5 valid submissions)
+done: finished 2 rounds. Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): maple round 1, cedar round 1, oak round 1, ash round 1, birch round 1, birch round 2, ash round 2, cedar round 2, oak round 2, maple round 2 (248871 tokens; claude 248871, codex 0)
+
+

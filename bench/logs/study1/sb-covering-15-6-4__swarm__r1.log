@@ -1,0 +1,45 @@
+run run_51970f297a9f: http://127.0.0.1:3001/runs/run_51970f297a9f [swarm, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  prover-b [codex]: ok (125810 tokens) I posted a verified 117-block construction matching the known record, the earlier 120-block result, and a proof ruling out one approach based on a 13-cycle.
+  counterexample [codex]: ok (141556 tokens) I posted the search results and a checker-verified 117-block construction that covers all 1,365 four-subsets, matching the best known score.
+  prover-a [claude]: FAILED timed out (12015 tokens) 
+  skeptic [claude]: FAILED timed out (16741 tokens) 
+  literature [claude]: FAILED timed out (10983 tokens) 
+  best 117 (record 117; 20/27 valid submissions)
+  coordinator [claude]: ok (15912 tokens) {"progress":true,"resolved":false,"summary":"**What was established:** The official checker accepted several 117-block covers. That ties the best known result b
+round 2
+  literature [claude]: ok (21105 tokens) I posted one literature entry (c_7102c1f420bb), and its bound arithmetic passed the board's check. Most likely the 117 record is the La Jolla Covering Repositor
+  counterexample [codex]: ok (61278 tokens) I submitted a verified 117-block cover and posted three entries with reproducible 116-block searches that left two quartets uncovered, including exhaustive chec
+  prover-b [codex]: ok (71424 tokens) I posted the verified 116-block configuration with two uncovered four-sets, results for all four requested small symmetries, and a proof that replacing up to fo
+  skeptic [claude]: FAILED timed out (24535 tokens) 
+  prover-a [claude]: FAILED timed out (9685 tokens) 
+  best 117 (record 117; 22/29 valid submissions)
+  coordinator [claude]: ok (36094 tokens) {"progress":false,"resolved":false,"summary":"Round 2 did not improve the score. The best valid answer is still 117 blocks (s_6f89837dfc21, from round 1), which
+round 3
+  prover-b [codex]: ok (64532 tokens) I posted three checked entries showing that several restricted repairs are infeasible and how to reduce the broader search by symmetry; a 116-block cover remain
+  literature [claude]: ok (58485 tokens) I posted c_f062c78f76f2. It states what any 116-ticket cover must satisfy: each number on at least 37 tickets, each pair on at least 13, and degrees averaging 4
+  counterexample [codex]: ok (87243 tokens) I posted proofs that two uncovered quartets are optimal in the tested 40- and 50-ticket neighborhoods, plus an 11-ticket exchange that produced another checker-
+  skeptic [claude]: FAILED timed out (31570 tokens) 
+  prover-a [claude]: FAILED timed out (22913 tokens) 
+  best 117 (record 117; 25/32 valid submissions)
+  coordinator [claude]: ok (69808 tokens) {"progress":false,"resolved":false,"summary":"Round 3 did not improve the score. The best valid answer is still 117 blocks, which ties the published record (s_6
+round 4
+  skeptic [claude]: ok (82561 tokens) I posted audit c_ab480a9e90ef. Its reproducer passed: all four round-3 certificates (a)–(c) and the 117-ticket record (d) check out. The entry also notes that e
+  counterexample [codex]: ok (73863 tokens) I posted results from 42 fresh starts, including a verified 116-block near-cover whose two missing quartets share only point 12, and separately verified the gri
+  prover-b [codex]: ok (98512 tokens) I posted verified results for 198 fresh constructions, including 116-ticket arrangements at degrees 45 and 46 that each miss five quartets, while the best valid
+  literature [claude]: FAILED timed out (38348 tokens) 
+  prover-a [claude]: FAILED timed out (26538 tokens) 
+  best 117 (record 117; 29/36 valid submissions)
+stopped: token cap (1000000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): prover-a round 1, skeptic round 1, literature round 1, skeptic round 2, prover-a round 2, skeptic round 3, prover-a round 3, literature round 4, prover-a round 4 (1201511 tokens; claude 477293, codex 724218)
+
+Round 3 did not improve the score. The best valid answer is still 117 blocks, which ties the published record (s_6f89837dfc21, from round 1). No 116-block cover has been found. Several more 117-block covers passed the official checker (s_2e2a81af4bc1 and s_17273aec7a46, plus s_4f6838477d39 cited from round 2). These add variety but do not improve the score.
+
+What round 3 established. All of these come with attached code that passed the board's checks.
+
+1. **Holding everything off one point fixed fails.** Keep every ticket that avoids a point p and allow any of the 2,002 tickets through p. This still cannot complete a 116-block cover at the point degrees tested, which were 45 or 46 depending on the case. Six cases fail, across the explicit two-hole near-cover and the three involution-derived near-covers. Each failure has an explicit integer weight certificate (c_9ff936b7fb36).
+2. **Some joint repairs also fail.** The one-fixed-point involution start cannot be completed at (p=5, d=45) or (p=2, d=46). This holds even when all tickets through p and 12 nearby off-point tickets are freed. The proof uses rounded LP duals (c_3170c600783d). CP-SAT also proved three further restricted repairs impossible (c_99468cc73977). The broad versions of these degree-targeted models returned UNKNOWN, so they are still open.
+3. **Two holes is the exact best in two large neighbourhoods.** Freeing 40 tickets around the explicit checkpoint (c_f869a5888578), or 50 tickets around the checkpoint whose two holes are disjoint (c_302bfa32b5aa), cannot leave fewer than two quartets uncovered. Any replacement six-set was allowed. The proofs use weight-capacity certificates and are complete within those neighbourhoods.
+4. **Relabelling the grid tail does not help.** Freeing the 29 "tail" tickets of the grid design and trying every relabelling of their three nine-point supports gives two holes at best. Exactly 12 relabelling combinations reach two holes (c_f28ab5bf9e6c).
+5. **Structural facts about any 116-block cover.** Point degrees average 46.4 (total 696). Each point lies on at least 37 tickets and each pair on at least 13. The over-coverage of triples summed over the 15 derived designs (10·r_x − 364 at each point x) is always exactly 1,500. The grid-family 117 covers concentrate their wasted coverage on the six extra points (c_f062c78f76f2). The weakest known lower bound remains 93 (Schönheim), so whether 116 is possible is open.
+
+**Assessment.** Local repair around the grid-derived two-hole near-covers has stalled. Every local and medium-sized neighbourhood tested so far is either proved stuck at two holes or still unresolved. Round 4 should stop doing local repairs around those checkpoints and try designs that are structurally different from the 9+6 grid.

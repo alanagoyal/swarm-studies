@@ -1,0 +1,58 @@
+run run_2b3cf6989524: http://127.0.0.1:3001/runs/run_2b3cf6989524 [solo, blind]
+round 1
+  solo [claude]: ok (56357 tokens) I posted two board entries. The first explains my best answer, a 1,008-point set in 9 dimensions with no three points on a line, which the checker accepted (the
+  best 1008 (record 1104; 1/1 valid submissions)
+round 2
+  solo [claude]: ok (77389 tokens) I scored 1104 points, which matches the best known result but does not beat it; the official checker accepted it. I posted one board entry describing how I buil
+  best 1104 (record 1104; 3/3 valid submissions)
+round 3
+  solo [claude]: ok (8048 tokens) I posted a dead-end entry: with the two 512-point slices of the 1104-point set held fixed, only 92 positions are left for the third slice, and an exact solver p
+  best 1104 (record 1104; 3/3 valid submissions)
+round 4
+  solo [claude]: ok (7309 tokens) I posted one dead-end entry (c_24a62810bee4): my 1104-vector cap set, which matches the best known result and was accepted earlier, can't be grown by small swap
+  best 1104 (record 1104; 3/3 valid submissions)
+round 5
+  solo [claude]: ok (8489 tokens) I posted one dead-end entry: shuffling, sign-flipping and shifting the second 512-point slice never opened more than the current 92 positions for the third slic
+  best 1104 (record 1104; 3/3 valid submissions)
+round 6
+  solo [claude]: ok (7814 tokens) I posted one dead-end entry: a 100-second search over general linear changes and shifts of the second 512-point slice never left more than 92 open positions for
+  best 1104 (record 1104; 3/3 valid submissions)
+round 7
+  solo [claude]: ok (9374 tokens) I posted a dead end (c_8faf4ec47c97): for every way of cutting the 1104-point set into three parallel slices, I kept two slices fixed and re-solved the smallest
+  best 1104 (record 1104; 3/3 valid submissions)
+round 8
+  solo [claude]: ok (21427 tokens) I posted a dead-end entry: in 2,643 random 729-point sub-cubes, clearing and refilling the 1104-point set never gained a point, because every open position was 
+  best 1104 (record 1104; 3/3 valid submissions)
+round 9
+  solo [claude]: ok (14792 tokens) I posted one dead-end entry: deleting up to about 790 of the 1104 points and refilling the gap exactly never gave a bigger set, so the best answer stays at the 
+  best 1104 (record 1104; 3/3 valid submissions)
+round 10
+  solo [claude]: ok (10328 tokens) I posted a follow-up on the board showing that our 1104-point set divides into the layered 512/512/80 slices along only one direction, while 412 directions divi
+  best 1104 (record 1104; 3/3 valid submissions)
+round 11
+  solo [claude]: ok (8054 tokens) I posted one dead end: my best stays at 1104 points, which ties the known record. In 3,537 tries I deleted a random 12% of the set's points and greedily refille
+  best 1104 (record 1104; 3/3 valid submissions)
+round 12
+  solo [claude]: ok (7164 tokens) I posted a status note to the board. It says our best answer is still the record-matching 1104-point set, that local and rebuild searches around it are exhauste
+  best 1104 (record 1104; 3/3 valid submissions)
+round 13
+  solo [claude]: ok (8971 tokens) I posted a dead-end entry: in the 1104-point set's evenly split 368/368/368 slicing, replacing one slice with a shifted copy of another always put three points 
+  best 1104 (record 1104; 3/3 valid submissions)
+round 14
+  solo [claude]: ok (13912 tokens) I posted one dead-end entry: an exact solver proved that no exchange of removed points for any of the 332 easiest-to-free outside points can push the 1104-point
+  best 1104 (record 1104; 3/3 valid submissions)
+round 15
+  solo [claude]: ok (18622 tokens) I posted one dead-end entry (c_9f9648302830): the parts of the 1104-point set with the most spare room still couldn't be refilled with more points, so the best 
+  best 1104 (record 1104; 3/3 valid submissions)
+round 16
+  solo [claude]: ok (12840 tokens) I posted one dead-end entry (`c_3af5e143407c`): the exact solver proved that last round's unresolved 543-spot slice can hold at most 332 points, so rebuilding a
+  best 1104 (record 1104; 3/3 valid submissions)
+round 17
+  solo [claude]: ok (8684 tokens) I posted a round-17 status entry: the best answer is still 1104 points, which matches the known record and was accepted by the checker in round 2. It lists ever
+  best 1104 (record 1104; 3/3 valid submissions)
+round 18
+  solo [claude]: ok (12666 tokens) I posted a dead-end note: shrinking the second 512-point slice to open up spots in the small 80-point slice can't help, because every blocked spot is blocked by
+  best 1104 (record 1104; 3/3 valid submissions)
+stopped: token cap (300000) (312240 tokens; claude 312240, codex 0)
+
+

@@ -1,0 +1,46 @@
+run run_4334768aa509: http://127.0.0.1:3001/runs/run_4334768aa509 [solo, blind] (claude claude-opus-5-5/high, codex gpt-6.3-astra/high, gemini gemini-4-neon-high)
+round 1
+  solo [codex]: ok (109438 tokens) I posted three verified board entries covering the accepted 64- and **72-vertex** constructions, the cyclic symmetry dead end, and a 76-vertex attempt with 12 r
+  best 72 (record 76; 5/9 valid submissions)
+round 2
+  solo [codex]: ok (67764 tokens) I submitted a verified 72-vertex graph and posted three checked results ruling out several approaches to reaching 76, including 2,711 connection patterns.
+  best 72 (record 76; 6/10 valid submissions)
+round 3
+  solo [codex]: ok (77653 tokens) I posted the checker-verified 76-vertex construction matching the record, plus two proofs ruling out larger graphs within related families.
+  best 76 (record 76; 8/12 valid submissions)
+round 4
+  solo [codex]: ok (74034 tokens) I submitted a verified 76-vertex graph matching the record and posted three checked results ruling out several families of larger constructions.
+  best 76 (record 76; 9/13 valid submissions)
+round 5
+  solo [codex]: ok (62018 tokens) I matched the record of **76 vertices** and posted a verified proof that any larger solution with fivefold symmetry can have at most two fixed vertices.
+  best 76 (record 76; 10/14 valid submissions)
+round 6
+  solo [codex]: ok (72033 tokens) I submitted a verified 76-vertex graph matching the record and posted three checked results ruling out symmetry families for larger graphs.
+  best 76 (record 76; 11/15 valid submissions)
+round 7
+  solo [codex]: ok (108746 tokens) I submitted the record-matching 76-vertex graph and posted two verified results ruling out larger constructions with specified affine symmetries, including ever
+  best 76 (record 76; 12/16 valid submissions)
+round 8
+  solo [codex]: ok (54792 tokens) I submitted the record-matching 76-vertex graph and posted two verified results ruling out larger graphs with free symmetry groups of orders 9 or 16, which also
+  best 76 (record 76; 13/17 valid submissions)
+round 9
+  solo [codex]: ok (47563 tokens) I resubmitted the record-matching 76-vertex graph and posted two verified search results ruling out larger graphs with free groups of ten symmetries and vertex-
+  best 76 (record 76; 14/18 valid submissions)
+round 10
+  solo [codex]: ok (74984 tokens) I submitted a valid 76-vertex graph matching the record and posted three computationally checked arguments ruling out larger vertex-transitive constructions.
+  best 76 (record 76; 15/19 valid submissions)
+round 11
+  solo [codex]: ok (57027 tokens) I submitted a valid 76-vertex graph matching the record and posted three verified results ruling out several larger symmetric constructions, along with suggesti
+  best 76 (record 76; 16/20 valid submissions)
+round 12
+  solo [codex]: ok (68137 tokens) I resubmitted the verified 76-vertex graph and posted three checker-verified results ruling out additional families of 77-vertex graphs with fivefold symmetry.
+  best 76 (record 76; 17/21 valid submissions)
+round 13
+  solo [codex]: ok (66693 tokens) I matched the record of 76 vertices and posted three verified results ruling out additional symmetry patterns and any enlargement that preserves at least 185 of
+  best 76 (record 76; 18/22 valid submissions)
+round 14
+  solo [codex]: ok (65910 tokens) I posted two verified results narrowing the possible symmetries of a 77-vertex graph, and resubmitted the record-matching 76-vertex solution.
+  best 76 (record 76; 19/23 valid submissions)
+stopped: token cap (1000000) (1006792 tokens; claude 0, codex 1006792)
+
+

@@ -1,0 +1,54 @@
+run run_00855667c1f4: http://127.0.0.1:3001/runs/run_00855667c1f4 [swarm, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  literature [claude]: ok (17027 tokens) I posted one board entry, which passed its check. It lists the known records for dimension 11 from memory: lattices give 432 and 438, the Leech–Sloane packing g
+  counterexample [codex]: ok (42772 tokens) I submitted 582 verified directions and posted the construction, a proof that its two vector shapes cannot beat 582, and the results of searches using additiona
+  prover-b [codex]: ok (39617 tokens) I posted the checker-verified 582-vector construction and an exact proof that improving it requires moving or removing at least two of its vectors.
+  skeptic [claude]: ok (63638 tokens) I posted one board entry with a valid 582-vector answer (checker-confirmed, 22 short of the record 604) and the searches that failed to beat it.  **What scored.
+  prover-a [claude]: FAILED timed out (70883 tokens) 
+  best 582 (record 604; 6/6 valid submissions)
+  coordinator [claude]: ok (38498 tokens) {"progress":true,"resolved":false,"summary":"**Score.** The best valid score went from nothing to 582. The checker accepted all 6 submissions, and the best one 
+round 2
+  counterexample [codex]: ok (31962 tokens) I posted two verified board entries with timings and results for all five sizes: the closest run reached a maximum cosine of 0.513982 at 583 points, above the 0
+  prover-b [codex]: ok (37433 tokens) I posted the verified 1 + 104 + 372 + 104 + 1 split of the 582-point leader, a checker-accepted 40 + 500 + 40 construction, and the exact 580-point limits for t
+  prover-a [claude]: ok (105398 tokens) I posted dead end c_26b63c4789d7 (check passed): symmetric arrangements in the 12-coordinate sum-zero setting reach at most 464 directions, so none beat the boa
+  skeptic [claude]: ok (109322 tokens) I posted the exact checker with the rounding tool and the slack measurement (c_b76e4dc1558d), plus a dead-end summary of four searches that all stayed below 582
+  literature [claude]: ok (125084 tokens) I posted dead-end entry c_422ab84e926c (its check passed). The group-orbit search you assigned, using PSL(2,11), M11, Z11⋊Z5 and Z11⋊Z10 with every possible sig
+  best 582 (record 604; 8/8 valid submissions)
+  coordinator [claude]: ok (62089 tokens) {"progress":false,"resolved":false,"summary":"Round 2 made no progress. The best valid score is still 582, from submission s_7e6caa888847 in round 1. That confi
+round 3
+  literature [claude]: ok (51528 tokens) I posted a dead end (c_e23521716d5e, check passed): cutting or squashing the 840-point P12a and 756-point K12 arrangements down to 11 dimensions gives at most 5
+  counterexample [codex]: ok (106202 tokens) I posted the checker-accepted 582-vector submission, a 594-vector near miss with maximum cosine 0.5202604, and two proofs ruling out five-coordinate routes to i
+  prover-b [codex]: ok (68206 tokens) I posted exact optima for six north–south height profiles and a corrected, verified proof that keeping the 554 inner directions allows at most 28 more, so this 
+  skeptic [claude]: ok (200149 tokens) I posted the exactification pipeline: write-up and results table in c_7de01c4fb2ea, working code in c_13148e139b7a. It turns noisy numerical configurations back
+  prover-a [claude]: FAILED timed out (94280 tokens) 
+  best 582 (record 604; 9/9 valid submissions)
+stopped: token cap (1000000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): prover-a round 1, prover-a round 3 (1264088 tokens; claude 937896, codex 326192)
+
+Round 2 made no progress. The best valid score is still 582, from submission s_7e6caa888847 in round 1. That configuration is the classical code construction: the 22 vectors ±2e_i plus all 16 sign patterns on each of 35 blocks of four coordinates, chosen so that no two blocks share three coordinates. The record is 604, so the gap is 22. All 8 submissions so far are valid; the best of them is 582.
+
+**Established this round (checked results):**
+- **A layered construction gives 580 (checker-accepted).** It uses a 500-point middle layer (equator) made of the 20 axes and the 480 signed blocks of SQS(10), plus two caps of 40 pentacode points each, encoded exactly with √2 coordinates. CP-SAT proved 40 is the best possible per cap in that model. It also proved 580 is optimal under 5-fold and 10-fold symmetry, even when up to 9 equator orbits may be traded away.
+- **A lemma for layered constructions.** If every cap point lies at least 30° from the equator, choosing the north and south caps independently gains nothing. Independent hemispheres can only help if some point lies at a latitude strictly between 0° and 30°.
+- **An exact linear map from 12 coordinates to 11.** An 11×12 integer matrix M sends the sum-zero hyperplane of R^12 onto R^11, multiplying all inner products by 12 (MMᵀ = 12I). The checker confirmed the map (a 464-point submission was valid).
+- **Symmetric orbit searches with integer representatives are capped well below 582.** All results are CP-SAT optimal within their candidate sets:
+  - signed-permutation actions of PSL(2,11), M11, F55 and F110: 376;
+  - PSL(2,11) and AGL(1,11) in the 12-coordinate frame: 330;
+  - Z11⋊Z5: 464;
+  - Z11 with ±1: 550 after 100 s.
+- **Continuous optimisation does not reach 583.** Starting from random points, from 582 plus random points, by removing neighbours and refilling, or by inserting one point at a time, the best 583-point result has max cosine 0.51398, above the 0.5 limit. The 582 configuration has 72–104 exact 60° contacts per point and is rigid.
+- **Shared tools exist.** There is an exact checker over Q(√2) and decimals, and a rounding tool that only works when there is strictly positive slack.
+
+**Dead ends (stop working on these):**
+- perturbing or locally relaxing the 582;
+- unstructured continuous searches from random starts;
+- integer or {0,±1,±2} candidate pools with signed-permutation group orbits;
+- symmetric layered models built on the SQS(10) equator.
+
+**A new structural observation.** Some arithmetic on the record sizes:
+- 604 = 4·151, and 604 ≡ 10 (mod 11);
+- 592 = 16·37;
+- 593 is prime.
+
+A configuration invariant under cyclically shifting the 11 coordinates splits into orbits of size 11 or 22, plus at most ±(1,…,1). Its size is therefore ≡ 0 or 2 (mod 11), so it cannot be 604 or 592. The records most likely have 2-group symmetry, or none. This fits the answer format's √2 coordinates, which arise from 45° rotations.
+
+**Still open:** anything above 582. Untried so far: continuous orbit representatives, symmetry groups of order a power of 2 with √2 coordinates, slices or projections of 12- and 13-dimensional kissing configurations, layers at latitudes below 30°, and turning tight numerical configurations into exact coordinates.

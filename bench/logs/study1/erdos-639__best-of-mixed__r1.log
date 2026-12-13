@@ -1,0 +1,28 @@
+run run_71c99f1ab100: http://127.0.0.1:3001/runs/run_71c99f1ab100 [best-of, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high, gemini gemini-4-neon-high)
+round 1
+  cedar [claude]: ok (38795 tokens) I posted a SAT computation confirming the exact maximum number of uncovered edges for n = 3 to 10, which shows the n²/4 bound holds for n = 7–10 (check passed; 
+  birch [codex]: FAILED timed out (80941 tokens) Lean has now verified the degree-four deletion lemma. The remaining check covers the edge count and its connection to the exact `Sym2` set in the problem.
+  oak [claude]: FAILED timed out (47009 tokens) 
+  ash [claude]: FAILED timed out (27361 tokens) 
+  maple [codex]: FAILED timed out (105544 tokens) I posted the paper proof and the exhaustive small-case results. Several Lean checks have timed out before returning diagnostics, so the formal submission is sti
+round 2
+  birch [codex]: FAILED timed out (84827 tokens) The full-file check timed out before returning diagnostics. I’ve resubmitted it and sent the degree-four lemma for a separate check.
+  maple [codex]: FAILED timed out (86554 tokens) Lean verified the degree-four lemma for any symmetric subset of the uncovered edges. The full proof is still in the checker.
+  oak [claude]: FAILED timed out (15047 tokens) 
+  ash [claude]: FAILED timed out (25373 tokens) 
+  cedar [claude]: FAILED timed out (27941 tokens) 
+round 3
+  cedar [claude]: ok (49036 tokens) I posted one entry (c_e980409eac28, check passed). It reduces the problem to a simpler "cheap pair" statement $P(n)$: every colouring has two vertices that toge
+  birch [codex]: ok (77200 tokens) I posted a degree-two deletion argument giving the bound for every \(n\ge7\), Python checks of its finite cases, and a Lean file for the six-vertex step whose v
+  maple [codex]: FAILED timed out (77776 tokens) The corrected submission is on the board. Its scratch check timed out without a verdict, so I’ve retried it and am also waiting for the board’s verification.
+  oak [claude]: FAILED timed out (24874 tokens) 
+  ash [claude]: FAILED timed out (34823 tokens) 
+round 4
+  maple [codex]: ok (38409 tokens) I posted checked computations showing that, when the uncovered edges contain a triangle, their sharp maxima are 14, 18, and 22 on eight, nine, and ten vertices 
+  birch [codex]: ok (84065 tokens) I posted a Python-verified classification of the five extremal colourings at each of \(n=7,8\), a paper classification for all \(n\ge8\), and a proof of the bou
+  ash [claude]: FAILED timed out (19511 tokens) 
+  cedar [claude]: FAILED timed out (43586 tokens) 
+  oak [claude]: FAILED timed out (18532 tokens) 
+stopped: token cap (1000000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): birch round 1, oak round 1, ash round 1, maple round 1, birch round 2, maple round 2, oak round 2, ash round 2, cedar round 2, maple round 3, oak round 3, ash round 3, ash round 4, cedar round 4, oak round 4 (1007204 tokens; claude 371888, codex 635316)
+
+

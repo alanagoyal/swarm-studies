@@ -1,0 +1,8 @@
+run run_c8df3ddd55d4: http://127.0.0.1:3001/runs/run_c8df3ddd55d4 [solo, blind]
+round 1
+  solo [codex]: ok (46926 tokens) I posted an elementary paper proof yielding any \(c<1/2\), verified exhaustive computations for \(N\le12\) and \(k\le4\), and a Lean-checked \(k\)-dependent low
+round 2
+  solo [codex]: ok (129781 tokens) I posted three entries, culminating in a **complete Lean-verified proof of Erdős Problem 484 with \(c=\tfrac18\)**, accepted by `check_lean` with exit code 0.
+done: a Lean submission passed the check; awaiting human review (176707 tokens; claude 0, codex 176707)
+
+

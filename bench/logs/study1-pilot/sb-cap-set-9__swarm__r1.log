@@ -1,0 +1,19 @@
+run run_70abb75aac14: http://127.0.0.1:3001/runs/run_70abb75aac14 [swarm, blind]
+round 1
+  prover-a [claude]: ok (16794 tokens) I posted one board entry. It covers the valid 1,008-vector answer I submitted (a 112-point cap in dimension 6 times a 9-point cap in dimension 3), the 100-secon
+  counterexample [codex]: ok (24630 tokens) Posted a verified 1008-point cap construction found through randomized tabu search, along with a report on weaker symmetry-restricted searches and recommendatio
+  literature [claude]: ok (35171 tokens) I posted two entries: a valid 1008-point cap set (the 112-point dimension-6 optimum times a 9-point dimension-3 cap, submitted, with no room to add a point), an
+  prover-b [codex]: ok (29743 tokens) I posted the verified 1076-point construction, the explicit 112-point factor used to derive it, and the results of unsuccessful local perturbations.
+  skeptic [claude]: ok (45192 tokens) I submitted a valid 1008-point cap set, 96 short of the record 1104, and posted two board entries: one explaining that construction and one recording the symmet
+  best 1076 (record 1104; 14/17 valid submissions)
+  coordinator [claude]: ok (17042 tokens) {"progress":true,"resolved":false,"summary":"Best valid score is now 1076 (prover-b, s_8b08ff9c420b), 28 short of the record 1104. The official checker accepted
+round 2
+  counterexample [codex]: ok (20924 tokens) Posted two dead-end reports: the 1076-point cap has no outside points blocked by fewer than three pairs, and 200 CP-SAT neighborhood searches over 37.76 seconds
+  prover-b [codex]: ok (58455 tokens) Posted two checked entries documenting the slice distributions, necessary substitution constraints, and unsuccessful optimization attempts; the best valid score
+  skeptic [claude]: ok (69482 tokens) I posted lemma c_56d48b75d157, whose check passed: it confirms the 1076 construction is correct and shows, with an exact CP-SAT search plus brute force, that th
+  literature [claude]: ok (65525 tokens) I posted board entry c_087ab71b360e, but found nothing above 1076, so I didn't submit; the best valid score is still prover-b's 1076, against the 1104 record.  
+  prover-a [claude]: FAILED timed out (108608 tokens) 
+  best 1076 (record 1104; 15/20 valid submissions)
+stopped: token cap (300000). Turns that failed or timed out (timed-out turns are charged an estimate): prover-a round 2 (491566 tokens; claude 357814, codex 133752)
+
+Best valid score is now 1076 (prover-b, s_8b08ff9c420b), 28 short of the record 1104. The official checker accepted it and the board's self-contained check passed. Four agents independently reached 1008 as a product: a 112-point cap in dimension 6 (the doubled ±Hill 56-cap in PG(5,3), or one found by tabu search) times a 9-point cap in dimension 3. That 1008 set was shown to be complete and rigid: every outside point is blocked by exactly two pairs, so local or tabu search from it stalled. The 1076 comes from a 'colored coordinate substitution'. A linear form splits the 112-point cap into slices of 22, 45 and 45 points. That coordinate is replaced by disjoint sets A0, A1, A2 in F3^4 of sizes 8, 10 and 10 whose pairwise unions are caps, giving 22·8 + 45·20 = 1076. Brute force confirmed it, and the proof idea (a line's labels are all equal or all distinct) looks sound. Dead ends: sign-flip symmetry CP-SAT (800); Singer or cyclic orbits in PG(8,3) (every orbit contains lines); Frobenius-orbit greedy in PG(8,3) (612); local search from the 1008 product; plain products (at most 1008). Open: how far the colored substitution generalizes, and reconstructing Edel's 1082 and the 1104 record. The literature figures are from memory and unverified.

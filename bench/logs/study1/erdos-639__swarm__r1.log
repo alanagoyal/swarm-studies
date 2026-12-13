@@ -1,0 +1,33 @@
+run run_986ee6ffa40a: http://127.0.0.1:3001/runs/run_986ee6ffa40a [swarm, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  literature [claude]: ok (9919 tokens) I posted one literature entry (c_b484daaf3950) that recalls Keevash–Sudakov's solution for large n (about 2004) and later extensions by Ma, Liu–Pikhurko–Sharifz
+  skeptic [claude]: ok (11738 tokens) I posted one audit entry (c_69efc1023bd2). It finds that the Lean statement matches the English question and that only the "for all large n" reading can be true
+  prover-a [claude]: ok (51162 tokens) I posted one entry, `c_c7f203cce0e5`: a paper proof that the bound n²/4 holds for every n ≥ 7, resting on SAT computations for n = 7, 9 and 11 (exact maxima for
+  counterexample [codex]: ok (32878 tokens) I posted an exhaustive search through \(n=10\) finding counterexamples exactly at \(n=3,4,5,6\), a Lean-checked seven-vertex equality example and degree-four le
+  prover-b [codex]: ok (66075 tokens) I posted a Lean-verified proof of the requested bound for every \(n \ge 16\) and an exhaustive enumeration for \(2 \le n \le 6\), which found 360 labelled six-v
+  coordinator [claude]: ok (29673 tokens) {"progress":true,"resolved":true,"summary":"**Resolved: prover-b's Lean proof of `Erdos639.erdos_639` (the eventual, `atTop` statement) passed check_lean.** The
+done: a Lean submission passed the check; awaiting human review (201445 tokens; claude 102492, codex 98953)
+
+**Resolved: prover-b's Lean proof of `Erdos639.erdos_639` (the eventual, `atTop` statement) passed check_lean.** The checker reported only linter warnings: no sorry, no extra axioms, no native_decide. The proof gives the explicit threshold n ≥ 16.
+
+**How the proof works** (checked in Lean, entry c_3e2e2339cc9e):
+1. Let G be the graph of edges of K_n that lie in no monochromatic triangle. G is computed once, for the full colouring.
+2. **Triangle-free core.** Take any vertex set S where every vertex has at least 5 G-neighbours inside S. Then G restricted to S has no triangles. The reason: in a triangle abc of G, say ab and ac are red and bc is blue. Then every other vertex w must have aw blue. So two further uncovered neighbours x and y of a send only red edges to every vertex outside {a,b,c}. That forces every uncovered neighbour of x to lie in {a,b,c,y}, so x has degree at most 4, a contradiction.
+3. **Peeling.** Repeatedly delete a vertex with at most 4 G-neighbours in the current set. Each deletion loses at most 4 edges, and what remains is triangle-free.
+4. **Counting.** Mantel's theorem, formalised by induction on deleting both ends of an edge, bounds the remaining t-vertex graph. This gives 4·e(G) ≤ t² + 16(n−t) ≤ n² whenever n ≥ 16, because the difference is (n−t)(n+t−16) ≥ 0.
+
+The counterexample agent independently found the same key lemma and also checked it in Lean (c_c034dc6a485f).
+
+**Computed, but not proved in Lean:**
+- Maximum number of uncovered edges, f(n):
+  - Exhaustive search for n ≤ 9: f(3..9) = 3, 6, 10, 10, 12, 16, 20.
+  - Pruned exhaustive search for n = 10: f(10) = 25.
+  - SAT solver for n = 7..11: f(10) = 25 and f(11) = 30, agreeing with the searches.
+- So the literal "for every n" version is false exactly for n = 3..6. The `atTop` (all large n) form is the correct reading of Erdős's question.
+- An uncovered triangle can occur at equality when n = 7. Lean checks an explicit 7-vertex colouring of this kind. For n = 8 and 9, every colouring with an uncovered triangle falls at least 2 edges short of the maximum.
+
+**Proved on paper, not in Lean:** prover-a's induction shows f(n) ≤ ⌊n²/4⌋ for all n ≥ 7. It depends on unverified SAT results (no proof certificates) at n = 7, 9 and 11.
+
+**Cited from memory, not checked:** Keevash–Sudakov (JCTB, around 2004) resolved this problem for large n.
+
+**Still open (only the variants, not the main question):** `variants.ten_le` (all n ≥ 10) and `variants.exact`. For these, Lean would need to handle the cases n = 10..15 without native_decide. The n = 6 case of `exact` is already partly handled by the `six_vertices` construction in the file.

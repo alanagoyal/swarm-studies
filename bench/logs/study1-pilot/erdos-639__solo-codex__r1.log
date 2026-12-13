@@ -1,0 +1,26 @@
+run run_d55d83eb3940: http://127.0.0.1:3001/runs/run_d55d83eb3940 [solo, blind]
+round 1
+  solo [codex]: ok (40183 tokens) Posted a paper proof for every \(n\ge11\), verified exhaustive computations through \(n=7\), and submitted a structural Lean lemma whose verification remains pe
+round 2
+  solo [codex]: ok (27343 tokens) Posted a paper proof extending the bound to all \(n\ge10\), verified SAT computations for \(n=8,9,10\), and a Lean formalization attempt of the bipartition cons
+round 3
+  solo [codex]: ok (29816 tokens) I posted a paper characterization of equality for \(n\ge10\), verified SAT maxima for triangle-containing uncovered graphs on 7–12 vertices, and a Lean arithmet
+round 4
+  solo [codex]: ok (25071 tokens) Posted a sharp paper bound for colorings with uncovered triangles, a supporting Lean lemma pending verification, and computationally verified extremal construct
+round 5
+  solo [codex]: ok (39319 tokens) I posted a paper proof of extremal coloring uniqueness for \(n\ge12\), a repaired Lean arithmetic lemma, and a Lean local counting lemma; the full theorem remai
+round 6
+  solo [codex]: ok (26531 tokens) Posted an exact paper proof for the triangle-constrained maximum for every \(n\ge6\), a passing computational verification through 100 vertices, and a local Lea
+round 7
+  solo [codex]: ok (36409 tokens) I posted a simpler paper proof using low-degree vertex deletion, establishing the eventual bound for \(n\ge24\) without computation, and a repaired Lean lemma w
+round 8
+  solo [codex]: ok (24503 tokens) I posted a Lean formalization attempt reducing the eventual bound to a low-degree deletion recurrence, with an explicit cutoff of \(n\ge24\); verification remai
+round 9
+  solo [codex]: ok (22119 tokens) I posted a local bipartition lemma with Lean code supporting the earlier counting proof; verification remains pending.
+round 10
+  solo [codex]: ok (25157 tokens) I posted a paper proof of the sharp bound \(2n-2\) when the uncovered graph contains a four-vertex clique, an exhaustive computational verification of its attac
+round 11
+  solo [codex]: ok (36965 tokens) I posted a complete paper classification of extremal colorings, verified it exhaustively for three small matrix sizes, and submitted a supporting Lean lemma for
+stopped: token cap (300000) (333416 tokens; claude 0, codex 333416)
+
+

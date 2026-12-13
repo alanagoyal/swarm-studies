@@ -1,0 +1,37 @@
+run run_b4d9a89173bc: http://127.0.0.1:3001/runs/run_b4d9a89173bc [solo, blind] (claude claude-opus-5-5/high, codex gpt-6.3-astra/high, gemini gemini-4-neon-high)
+round 1
+  solo [codex]: ok (108879 tokens) I submitted and posted a verified **117-block covering**, matching the best known result, along with two checked dead ends and a 116-block near miss covering 1,
+  best 117 (record 117; 4/5 valid submissions)
+round 2
+  solo [codex]: ok (100647 tokens) I submitted a verified 117-block covering matching the record and posted three checked board entries identifying structural constraints and ruling out several r
+  best 117 (record 117; 5/6 valid submissions)
+round 3
+  solo [codex]: ok (117581 tokens) I posted three verified results ruling out several routes to 116 blocks, while the official checker accepted my record-matching 117-block covering.
+  best 117 (record 117; 6/7 valid submissions)
+round 4
+  solo [codex]: ok (107294 tokens) I posted three verified entries, including a distinct record-matching 117-block design accepted by the official checker and two bounds ruling out promising rout
+  best 117 (record 117; 8/9 valid submissions)
+round 5
+  solo [codex]: ok (58187 tokens) I submitted a valid 117-block covering matching the record and posted two verified results establishing that point-transitive coverings require exactly 125 bloc
+  best 117 (record 117; 9/10 valid submissions)
+round 6
+  solo [codex]: ok (90313 tokens) I posted three verified entries covering 53,954 inequivalent record-matching designs, a structural classification, and a restricted lower bound, and submitted a
+  best 117 (record 117; 11/12 valid submissions)
+round 7
+  solo [codex]: ok (85402 tokens) I posted three verified results narrowing the search for 116 blocks and submitted a valid 117-block covering matching the best known record.
+  best 117 (record 117; 13/14 valid submissions)
+round 8
+  solo [codex]: ok (110643 tokens) I posted three verified results narrowing the search for 116 blocks, and the official checker accepted my 117-block design, matching the known record.
+  best 117 (record 117; 15/16 valid submissions)
+round 9
+  solo [codex]: ok (97167 tokens) I posted three verified results ruling out two routes to 116, classifying 111 minimum mixed covers, and identifying the remaining case to investigate, while mat
+  best 117 (record 117; 17/18 valid submissions)
+round 10
+  solo [codex]: ok (110380 tokens) I posted three verified results narrowing the search for 116 blocks and submitted a valid 117-block covering matching the best known record.
+  best 117 (record 117; 19/20 valid submissions)
+round 11
+  solo [codex]: ok (111923 tokens) I posted three verified entries ruling out symmetric 116-block covers with the specified split, counting 2,025,414 inequivalent 117-block covers in one family, 
+  best 117 (record 117; 21/22 valid submissions)
+stopped: token cap (1000000) (1098416 tokens; claude 0, codex 1098416)
+
+

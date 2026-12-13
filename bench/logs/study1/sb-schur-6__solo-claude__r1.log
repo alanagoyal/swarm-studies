@@ -1,0 +1,28 @@
+run run_7cb1a46ae107: http://127.0.0.1:3001/runs/run_7cb1a46ae107 [solo, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  solo [claude]: FAILED timed out (39459 tokens) 
+  best 460 (record 537; 4/4 valid submissions)
+round 2
+  solo [claude]: FAILED timed out (61606 tokens) 
+  best 510 (record 537; 8/9 valid submissions)
+round 3
+  solo [claude]: FAILED timed out (59867 tokens) 
+  best 510 (record 537; 8/9 valid submissions)
+round 4
+  solo [claude]: FAILED timed out (64674 tokens) 
+  best 510 (record 537; 8/9 valid submissions)
+round 5
+  solo [claude]: FAILED timed out (91164 tokens) 
+  best 510 (record 537; 8/9 valid submissions)
+round 6
+  solo [claude]: FAILED timed out (59896 tokens) 
+  best 510 (record 537; 8/9 valid submissions)
+round 7
+  solo [claude]: FAILED timed out (23450 tokens) 
+  best 510 (record 537; 8/9 valid submissions)
+round 8
+  solo [claude]: FAILED timed out (26616 tokens) 
+  best 510 (record 537; 8/9 valid submissions)
+stopped: time cap (240 min). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): solo round 1, solo round 2, solo round 3, solo round 4, solo round 5, solo round 6, solo round 7, solo round 8 (426732 tokens; claude 426732, codex 0)
+
+

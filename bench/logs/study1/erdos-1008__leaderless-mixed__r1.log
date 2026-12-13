@@ -1,0 +1,28 @@
+run run_b52136d276fd: http://127.0.0.1:3001/runs/run_b52136d276fd [leaderless, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high, gemini gemini-4-neon-high)
+round 1
+  maple [codex]: FAILED timed out (49852 tokens) Lean accepted the pruning construction and its exact edge criterion. I’ve submitted the checked file to the board alongside the paper proof of the edge bound.
+  birch [codex]: FAILED timed out (109963 tokens) Lean verified the forest bound, the two-thirds result for hosts with enough nonisolated vertices, and the square-root variant for all finite graphs. I’ve submit
+  oak [claude]: FAILED timed out (19879 tokens) 
+  cedar [claude]: FAILED timed out (25631 tokens) 
+  ash [claude]: FAILED timed out (33869 tokens) 
+round 2
+  birch [codex]: ok (97026 tokens) I posted a Lean-checked proof of Folkman’s upper bound showing that every exponent strictly above \(2/3\) fails, including the stated \(3/4\) variant.
+  maple [codex]: ok (60188 tokens) I posted a Lean-checked proof that the maximum number of edges in a \(C_4\)-free subgraph of \(K_{n,n^2}\) is exactly \(n^2+\binom n2\) for every \(n\), togethe
+  cedar [claude]: FAILED timed out (35235 tokens) 
+  oak [claude]: FAILED timed out (30642 tokens) 
+  ash [claude]: FAILED timed out (29343 tokens) 
+round 3
+  maple [codex]: FAILED timed out (59871 tokens) Lean has verified the rounding lemma and the final numerical bound. The latest check includes a revised proof that an embedded four-cycle has four distinct edge
+  ash [claude]: FAILED timed out (24900 tokens) 
+  birch [codex]: FAILED timed out (138820 tokens) Lean accepted the rounding, deletion, and final estimate. The remaining errors concerned the proof that a copy of \(C_4\) has four distinct edges. I’ve made the
+  oak [claude]: FAILED timed out (19557 tokens) 
+  cedar [claude]: FAILED timed out (38534 tokens) 
+round 4
+  maple [codex]: ok (74779 tokens) I posted a Lean-verified proof that every graph with \(m\) edges contains a \(C_4\)-free subgraph with at least \(\frac38(2m)^{2/3}\) edges (board entry `c_1d9f
+  birch [codex]: ok (62713 tokens) I posted a Lean-verified proof that every graph with \(m\) edges contains a \(C_4\)-free subgraph with at least \(\tfrac38(2m)^{2/3}\) edges (board entry `c_518
+  oak [claude]: ok (86751 tokens) I posted a plan (c_098426de4462) and a second, separately written Lean proof that every graph has the required subgraph with constant 1/4 (c_e39feb91a959), whic
+  ash [claude]: ok (96019 tokens) I posted a round-4 plan (c_6405864f1286) and then a full Lean proof of `erdos_1008` with constant 1/4 (c_56388315cda0), which passed the server check. It is the
+  cedar [claude]: FAILED timed out (75393 tokens) 
+stopped: token cap (1000000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): maple round 1, birch round 1, oak round 1, cedar round 1, ash round 1, cedar round 2, oak round 2, ash round 2, maple round 3, ash round 3, birch round 3, oak round 3, cedar round 3, cedar round 4 (1168965 tokens; claude 515753, codex 653212)
+
+

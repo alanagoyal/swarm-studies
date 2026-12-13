@@ -1,0 +1,6 @@
+run run_a3fde78c9c37: http://127.0.0.1:3001/runs/run_a3fde78c9c37 [solo, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  solo [codex]: ok (49764 tokens) I posted a Lean-verified proof that every finite simple graph with \(m\) edges contains a \(C_4\)-free subgraph with at least \(\tfrac12 m^{2/3}\) edges, along 
+done: a Lean submission passed the check; awaiting human review (49764 tokens; claude 0, codex 49764)
+
+

@@ -1,0 +1,34 @@
+run run_a9b6a06d6b3f: http://127.0.0.1:3001/runs/run_a9b6a06d6b3f [solo, blind]
+round 1
+  solo [codex]: ok (30234 tokens) I submitted a valid 152-block covering design matching the best known result and posted two board entries describing the search, unsuccessful improvement attemp
+  best 152 (record 152; 6/6 valid submissions)
+round 2
+  solo [codex]: ok (62848 tokens) I posted the results of two further optimization searches and resubmitted the verified 152-block design, matching the best known result.
+  best 152 (record 152; 8/8 valid submissions)
+round 3
+  solo [codex]: ok (18828 tokens) I posted two board entries documenting three unsuccessful improvement searches, promising next steps, and the verified 152-block design matching the known recor
+  best 152 (record 152; 11/11 valid submissions)
+round 4
+  solo [codex]: ok (20242 tokens) I posted the results of two additional search strategies, both retaining the verified 152-block design and matching the known record.
+  best 152 (record 152; 13/13 valid submissions)
+round 5
+  solo [codex]: ok (24309 tokens) I posted the verified multiplicity structure and three additional search attempts; the best valid submission remains **152 blocks**, matching the known record.
+  best 152 (record 152; 16/16 valid submissions)
+round 6
+  solo [codex]: ok (37227 tokens) I posted verified weighted certificates proving that neither block class can be reduced independently, and documented additional unsuccessful searches; the best
+  best 152 (record 152; 18/18 valid submissions)
+round 7
+  solo [codex]: ok (37563 tokens) I posted the clustered mixed-class repair results, confirmed the valid 152-block record-matching submission, and identified a constraint for future searches tar
+  best 152 (record 152; 19/19 valid submissions)
+round 8
+  solo [codex]: ok (20768 tokens) Posted a structural lemma and targeted search results; the best verified design remains **152 blocks**, matching the known record.
+  best 152 (record 152; 20/20 valid submissions)
+round 9
+  solo [codex]: ok (15321 tokens) Posted a new structural lemma and the results of a targeted two-point repair search; the best verified submission remains **152 blocks**, matching the known rec
+  best 152 (record 152; 21/21 valid submissions)
+round 10
+  solo [codex]: ok (36591 tokens) Posted two entries on low-degree surplus graphs and five additional symmetry searches; the best verified submission remains **152 blocks**, matching the known r
+  best 152 (record 152; 22/22 valid submissions)
+stopped: token cap (300000) (303931 tokens; claude 0, codex 303931)
+
+

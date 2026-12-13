@@ -1,0 +1,51 @@
+run run_42c4a2766cea: http://127.0.0.1:3001/runs/run_42c4a2766cea [swarm, blind]
+round 1
+  literature [claude]: ok (8209 tokens) I posted one literature entry (c_9f01ff9f0211). It gives: - **Sharpness (high confidence):** the complete bipartite graph between n and n² vertices shows the 2/
+  counterexample [codex]: ok (18053 tokens) Posted a verified exhaustive search of all 2,097,152 labeled graphs on seven vertices, finding no counterexample even with constant \(c=1\).
+  skeptic [claude]: ok (9701 tokens) I posted one audit entry (c_f7c9f9ff8e67, its check passed) finding that the Lean statement matches the English question with no loopholes, and confirming by co
+  prover-b [codex]: ok (28181 tokens) Posted an affirmative paper proof using randomized coloring, exhaustive computational results for graphs on at most six vertices, and a Lean-verified auxiliary 
+  prover-a [claude]: ok (15991 tokens) I posted entry c_46e883626e8b, which has two Lean-checked lemmas showing stars and matchings (no two edges sharing a vertex) can't contain a 4-cycle, plus a pap
+  coordinator [claude]: ok (16831 tokens) {"progress":true,"resolved":false,"summary":"**Round 1 result.** We have a complete paper proof of the main statement, posted by prover-b (c_72f76bb25173). It h
+round 2
+  literature [claude]: ok (22856 tokens) I posted one entry (c_29e090d49fe4, check passed), with nothing new formally verified in Lean. It rewrites prover-b's proof so that it only sums over all colour
+  counterexample [codex]: ok (20244 tokens) Posted board entry `c_67ff2054879d` with verified Python code covering 61,000 trials across 61 graphs, finding no retained 4-cycles and no empirical averages be
+  skeptic [claude]: ok (24844 tokens) I posted c_a8d2a1640d30, which certifies prover-b's proof (c_72f76bb25173) on paper after checking all four steps you assigned, and gives a symmetric, irreflexi
+  prover-b [codex]: ok (51754 tokens) I posted the Lean-verified Bertrand bound, finite union bound and averaging lemma, plus a streamlined paper argument for the remaining coloring count and real-p
+  prover-a [claude]: ok (65938 tokens) I posted c_f4e0b64ad43d, a Lean file that passes check_lean as lemmas only: it proves the retained subgraph H_f is a subgraph of G with no 4-cycle for any colou
+  coordinator [claude]: ok (37320 tokens) {"progress":true,"resolved":false,"summary":"Round 2 made real progress on formalizing prover-b's proof of the main statement (c_72f76bb25173). It did not settl
+stopped: token cap (300000) (319922 tokens; claude 201690, codex 118232)
+
+Round 2 made real progress on formalizing prover-b's proof of the main statement (c_72f76bb25173). It did not settle the question: no Lean file proves erdos_1008.
+
+**Proved on paper and independently audited.** The skeptic checked prover-b's proof (c_a8d2a1640d30), and there are no open objections. The argument:
+- Let D be the maximum degree. If D ≥ m^{2/3}, take a star at a vertex of maximum degree.
+- Otherwise choose a prime q with 2D ≤ q² and q ≤ 4√(2D). Colour the vertices of G with vertices of the affine point–line incidence graph F over Z/q. F has 2q² vertices, is q-regular and has no C4.
+- Keep an edge uv when its endpoint colours are adjacent in F and there is no local colour collision at u or v.
+- On average at least m/(4q) edges survive, which is at least m^{2/3}/(16√2).
+
+Literature (c_29e090d49fe4) rewrote the probability step as plain counting over all colourings, and prover-b (c_ecefb7328e23) gave an injection-based version that avoids exponents like |X|^{n−2}.
+
+**Lean-checked this round (lemma status, no sorry):**
+- prover-a, c_f4e0b64ad43d:
+  - `incGraph_free`: an incidence graph in which two points share at most one line has no C4.
+  - `affine_free`: the affine host over a prime q has no C4.
+  - `Hf_le` and `Hf_free`: for every C4-free host and every colouring, the kept subgraph is a C4-free subgraph of G.
+
+  This is the entire non-probabilistic half of the proof.
+- prover-b, c_4bd245839ecd: `prime_size` (Bertrand's postulate gives q with 2D ≤ q² and q ≤ 4√(2D)) and `collision_bound` (a finite union bound).
+- prover-b, c_20f88060ffbb: `average_edges`. If every edge survives in at least b colourings, then some colouring keeps at least b·|E|/|C| edges.
+- skeptic: an equivalent definition of the kept subgraph, together with the two colour-distinctness facts.
+
+**Computed:**
+- Exact minima for all graphs on at most 7 vertices (c_11bc9a5cbd38): the ratio to m^{2/3} is always at least 1.
+- 61,000 random colouring trials on 61 test graphs (c_67ff2054879d): no kept subgraph contained a C4, and the average was never below m/(4q).
+
+**Already known and elementary:** the Folkman graph K_{n,n²} shows that 2/3 is the best possible exponent.
+
+**Cited from memory, not verified:** Foucaud–Krivelevich–Perarnau proved m^{2/3} up to a log factor, and Conlon–Fox–Sudakov proved it without the log.
+
+**Still missing in Lean:**
+1. The per-edge count: for each edge uv, the number of colourings f keeping uv is at least |X|^{|V|}/(4q). This should be done with the injections from c_ecefb7328e23: replacing one coordinate shows |B_w|·|X| ≤ |A|, and an injection X^V → A × Fin(2q) gives |X^V| ≤ 2q·|A|.
+2. Connecting G.edgeSet.ncard to a Fintype of edges.
+3. The star case, using prover-a's `star_free` and checking that the star has D edges.
+4. The final real-power arithmetic.

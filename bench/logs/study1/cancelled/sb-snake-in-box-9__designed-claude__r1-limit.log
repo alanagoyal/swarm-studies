@@ -1,0 +1,11 @@
+run run_fc0541f26217: http://127.0.0.1:3001/runs/run_fc0541f26217 [swarm, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high, gemini gemini-4-neon-high)
+round 1
+  skeptic [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  counterexample [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  prover-a [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  literature [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  prover-b [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  best none (record 191; 0/0 valid submissions)
+failed: every agent failed. Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): skeptic round 1, counterexample round 1, prover-a round 1, literature round 1, prover-b round 1 (0 tokens; claude 0, codex 0)
+
+

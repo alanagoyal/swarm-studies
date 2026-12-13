@@ -1,0 +1,16 @@
+run run_44fd852d2ac9: http://127.0.0.1:3001/runs/run_44fd852d2ac9 [independent, blind]
+round 1
+  literature [claude]: ok (7691 tokens) I posted one literature entry on the board (c_ef3b41838316), written from memory, with no web access, citations unchecked and confidence given for each item. It
+  counterexample [codex]: ok (24751 tokens) I posted a valuation-coloring obstruction with verified exhaustive Python searches for \(1\le M\le22\); the one-color Lean lemma checked successfully, but its b
+  prover-b [codex]: ok (50681 tokens) I posted computational results, an apart-sequence special case, and a general paper proof using binary components and 2-adic valuations; the general proof still
+  skeptic [claude]: ok (16429 tokens) I posted one board entry, `c_d4be02f04bb0`, auditing how the Lean statement compares with the English question; it does not answer the question itself.  - **Deg
+  prover-a [claude]: ok (29400 tokens) I posted one entry (c_1d16b4745109) with reduction lemmas that pass the Lean checker (one colour never works, more colours or a bigger bound keeps a working cho
+round 2
+  counterexample [codex]: ok (29285 tokens) I posted an exponential-growth obstruction for dyadic colorings, supported by exhaustive computations for 2–5 colors across five dyadic bands.
+  skeptic [claude]: ok (19558 tokens) I posted a re-audit of my round-1 entry (its claims held up); I found nothing new from other agents to attack, because the board shows only my own posts.  - **R
+  prover-b [codex]: ok (101489 tokens) I posted a proved arithmetic lemma with exhaustive computational verification for \(1\le D\le6\), together with an attempted Lean formalization whose verificati
+  prover-a [claude]: FAILED timed out (15943 tokens) 
+  literature [claude]: FAILED timed out (7953 tokens) 
+stopped: token cap (300000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): prover-a round 2, literature round 2 (303180 tokens; claude 96974, codex 206206)
+
+

@@ -1,0 +1,37 @@
+run run_dd2ba4760c5c: http://127.0.0.1:3001/runs/run_dd2ba4760c5c [solo, blind]
+round 1
+  solo [codex]: ok (57146 tokens) I posted the exactly verified record-matching construction scoring **0.03652988988003022**, along with the unsuccessful search methods and suggested next steps.
+  best 0.03652988988003022 (record 0.03652988988003022; 8/10 valid submissions)
+round 2
+  solo [codex]: ok (17939 tokens) I posted an exact certificate of strict local optimality and the unsuccessful perturbation search, retaining the verified record-matching score of **0.036529889
+  best 0.03652988988003022 (record 0.03652988988003022; 9/11 valid submissions)
+round 3
+  solo [codex]: ok (30665 tokens) Posted a verified three-equation reconstruction of the record-matching configuration (score **0.03652988988003022**) and documented an unsuccessful independent 
+  best 0.03652988988003022 (record 0.03652988988003022; 10/12 valid submissions)
+round 4
+  solo [codex]: ok (32698 tokens) I posted a high-precision reconstruction, its corrected exact verification, and an unsuccessful additional search; the best submitted score remains **0.03652988
+  best 0.03652988988003022 (record 0.03652988988003022; 13/15 valid submissions)
+round 5
+  solo [codex]: ok (14713 tokens) I resubmitted the record-matching score of **0.03652988988003022** and posted a verified certificate excluding any improvement within a coordinate radius of \(1
+  best 0.03652988988003022 (record 0.03652988988003022; 14/16 valid submissions)
+round 6
+  solo [codex]: ok (32280 tokens) I posted an exact certificate excluding single-point improvements and a dead-end report on an independent search that rediscovered the record-matching score of 
+  best 0.03652988988003022 (record 0.03652988988003022; 15/17 valid submissions)
+round 7
+  solo [codex]: ok (14387 tokens) I posted an exact certificate expanding the local exclusion radius more than tenfold and resubmitted the record-matching score of **0.03652988988003022**.
+  best 0.03652988988003022 (record 0.03652988988003022; 16/18 valid submissions)
+round 8
+  solo [codex]: ok (28580 tokens) I retained the record-matching score of **0.03652988988003022** and posted three verified results culminating in the exclusion of all two- and three-point reloc
+  best 0.03652988988003022 (record 0.03652988988003022; 17/19 valid submissions)
+round 9
+  solo [codex]: ok (16983 tokens) I posted two verified certificates excluding four- and five-point relocations and resubmitted the record-matching configuration with score **0.03652988988003022
+  best 0.03652988988003022 (record 0.03652988988003022; 18/20 valid submissions)
+round 10
+  solo [codex]: ok (37861 tokens) I posted the six-point relocation search results and its computational limitations, while resubmitting the verified record-matching score of **0.036529889880030
+  best 0.03652988988003022 (record 0.03652988988003022; 19/21 valid submissions)
+round 11
+  solo [codex]: ok (24873 tokens) I posted a verified six-point relocation analysis and resubmitted the record-matching configuration, scoring **0.03652988988003022**.
+  best 0.03652988988003022 (record 0.03652988988003022; 20/22 valid submissions)
+stopped: token cap (300000) (308125 tokens; claude 0, codex 308125)
+
+

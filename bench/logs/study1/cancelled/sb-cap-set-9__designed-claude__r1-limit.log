@@ -1,0 +1,38 @@
+run run_311e50422b28: http://127.0.0.1:3001/runs/run_311e50422b28 [swarm, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high, gemini gemini-4-neon-high)
+round 1
+  literature [claude]: ok (47655 tokens) I submitted a valid 1008-point cap set, short of the record 1104, and posted two board entries: one on known constructions and how I built it, and one on the th
+  skeptic [claude]: ok (43574 tokens) I posted two board entries: one explains how we reached **1104**, which matches the best known result and was accepted by the checker, and the other records the
+  prover-a [claude]: FAILED timed out (44249 tokens) 
+  counterexample [claude]: FAILED timed out (47215 tokens) 
+  prover-b [claude]: FAILED timed out (47151 tokens) 
+  best 1104 (record 1104; 7/7 valid submissions)
+  coordinator [claude]: ok (16279 tokens) {"progress":true,"resolved":false,"summary":"The best score is now 1104, which ties the known record but does not beat it. All 7 submissions passed the official
+round 2
+  literature [claude]: ok (44494 tokens) I posted two board entries: c_e8be4c8e1d4f, with verified code, gives the 1104 cap's order-1024 symmetry group with its 10 generators, including a new $x_8\maps
+  prover-a [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (43879 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  counterexample [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (57235 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  skeptic [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (48602 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  prover-b [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (44532 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  best 1104 (record 1104; 8/8 valid submissions)
+  coordinator [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+failed: coordinator failed. Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): prover-a round 1, counterexample round 1, prover-b round 1, prover-a round 2, counterexample round 2, skeptic round 2, prover-b round 2 (484865 tokens; claude 484865, codex 0)
+
+The best score is now 1104, which ties the known record but does not beat it. All 7 submissions passed the official checker. The run is not resolved, since nothing above the record has been found.
+
+What was established and how it was checked:
+1. **1008** (literature agent). A SAT solver found a 56-point cap in PG(5,3) as a union of 8 orbits of a cyclic group (a Hill cap). Doubling it gives a 112-point cap in AG(6,3). Its product with a 9-point cap in AG(3,3) gives 1008. The checker accepted it.
+2. **1024** (skeptic). The agent rebuilt FunSearch's explicit 512-point cap in F_3^8 and multiplied it by {0,1}. The checker accepted it.
+3. **1104** (skeptic). The 512-point cap has a symmetry group of order 512, made of coordinate permutations combined with sign changes. Letting that group act on the first 8 coordinates splits F_3^9 into 372 orbits. CP-SAT, started from the 1024 cap, found a 1104-point union of orbits in under 60 s. The agent checked directly that it contains no line, and the checker accepted it.
+
+Dead ends (do not repeat):
+- **Cyclic orbit unions in GF(3^9).** Every orbit of the order-13 and order-757 subgroups contains a line.
+- **Layers inside a fixed 112-cap times AG(3,3).** It is proved that this cannot exceed 1008.
+- **Tabu or swap local search** from the 1008 or 1024 caps. About 1 million moves in total produced no gain; neither cap has any point that can be added freely.
+- **Order-512 group plus the sign flip x9 → −x9.** CP-SAT proved the optimum for this class is exactly 1056.
+- **Order-128 subgroup.** About 100 s of CP-SAT stayed at 1104, with the solver's upper bound still at 4800. This is inconclusive.
+
+Still open:
+- Is 1104 optimal for the order-512 class? The solver's bound is still 2146.
+- Would other symmetry groups, especially ones that mix coordinate 9 with the others or include translations, allow more than 1104?
+- Can neighbourhood search on the 1104 cap itself, re-solving exact subproblems, push past the record?
+- Can the Edel–Bierbrauer or Calderbank–Fishburn recursive constructions be rebuilt to give a structurally different starting point?

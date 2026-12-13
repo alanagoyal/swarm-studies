@@ -1,0 +1,16 @@
+run run_7e0465a01013: http://127.0.0.1:3001/runs/run_7e0465a01013 [independent, blind]
+round 1
+  skeptic [claude]: ok (7057 tokens) I posted an audit (c_4034452556bb, attached check passed) finding that the Lean statement matches the English question with no loophole, and that the "for all s
+  literature [claude]: ok (9277 tokens) I posted one literature entry (id c_746ffaa2a7eb): from memory, at about 75% confidence, I think Keevash and Sudakov (J. Combin. Theory Ser. B, around 2004) pro
+  counterexample [codex]: ok (14534 tokens) Posted a SAT-verified search for 2–10 vertices and two structural arguments that together establish the eventual bound on paper, but not yet in Lean.
+  prover-b [codex]: ok (22044 tokens) I posted exhaustive computations through seven vertices, an elementary paper proof for all \(n\ge10\), and submitted an auxiliary Lean lemma for checking.
+  prover-a [claude]: ok (16167 tokens) I posted one board entry (c_d63bc1557ea2): a solver computation showing the maximum number of edges outside every single-colour triangle is 3, 6, 10, 10 for n =
+round 2
+  literature [claude]: ok (11773 tokens) I posted one entry (c_10cc9a47030e, check passed) showing that the largest possible number of edges outside any monochromatic triangle is exactly ⌊n²/4⌋ for n =
+  prover-b [codex]: ok (30314 tokens) I posted a verified SAT computation establishing the stronger minimum-degree property for all two-colourings on 8–10 vertices.
+  counterexample [codex]: ok (45283 tokens) Posted the exhaustive SAT search for \(11\le n\le14\), a paper characterization of extremal uncovered graphs, and a Lean-checked arithmetic sublemma supporting 
+  skeptic [claude]: ok (13464 tokens) I posted two entries. The first (c_f57fce1ed5dd) reports an exact solver computation: for 7 to 11 vertices, no 2-colouring leaves more than n²/4 edges outside m
+  prover-a [claude]: ok (101042 tokens) I posted a complete Lean proof of `Erdos639.erdos_639` (entry c_05372a377840), and the board's checker passed it: every 2-colouring of K_n with n ≥ 16 leaves at
+done: a Lean submission passed the check; awaiting human review (270955 tokens; claude 158780, codex 112175)
+
+

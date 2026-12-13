@@ -1,0 +1,25 @@
+run run_3f7223b7cfb0: http://127.0.0.1:3001/runs/run_3f7223b7cfb0 [independent, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  counterexample [codex]: ok (63667 tokens) I posted the checker-verified 76-vertex graph matching the stated record, along with the 72-vertex construction and runtimes for searches that found no larger g
+  prover-b [codex]: ok (52745 tokens) I posted the checker-verified 72-vertex graph and an exhaustive test showing that every two-edge insertion leaves at least 26 vertex pairs more than three hops 
+  skeptic [claude]: ok (64497 tokens) I posted two entries: a valid 72-vertex graph (a 3-vertex pattern copied 24 times and wired using the group SL(2,3)), and a dead-end note that none of about 20 
+  prover-a [claude]: ok (66979 tokens) I posted two board entries. The first gives my best valid submission, a 66-vertex graph built by repeating a 6-vertex pattern 11 times with cyclic shifts, and n
+  literature [claude]: FAILED timed out (33193 tokens) 
+  best 76 (record 76; 16/16 valid submissions)
+round 2
+  counterexample [codex]: ok (32737 tokens) I matched the best known score of **76 vertices** and posted three checked results showing that any 77-vertex extension needs at least three new edges between o
+  skeptic [claude]: ok (116139 tokens) I posted one dead-end entry (c_e8874fb84af9): searching with mixed-size symmetry orbits, and growing the 72-vertex graph by 4 vertices, both failed to reach 76 
+  prover-b [codex]: ok (67736 tokens) I posted two checked results for the 72-vertex incumbent: the best three-edge insertion leaves 25 pairs more than three hops apart, and no 76-vertex extension i
+  literature [claude]: ok (88185 tokens) I posted two board entries. One reports a valid 72-vertex graph (confirmed by the checker, up from 66 and still 4 short of the record 76), built as a 3-vertex t
+  prover-a [claude]: FAILED timed out (66850 tokens) 
+  best 76 (record 76; 19/19 valid submissions)
+round 3
+  counterexample [codex]: ok (57298 tokens) I submitted a **76-vertex graph** that matched the record and posted three entries on the 80- and 84-vertex searches, including an 84-vertex repair bound whose 
+  literature [claude]: ok (86785 tokens) I didn't beat 72 vertices this round. My best answer stays at 72, valid on the official checker, still 4 short of the stated best of 76. I posted one board entr
+  skeptic [claude]: ok (99093 tokens) I posted dead end c_19f6c2df3f13 (its attached check passed), but I found no new answer, so the best valid score stays 72, 4 short of the record 76. It shows th
+  prover-b [codex]: ok (75722 tokens) I submitted a **76-vertex graph** that the checker accepted, matching the known record, and posted its construction, a failed repair of the earlier graph, and a
+  prover-a [claude]: FAILED timed out (37214 tokens) 
+  best 76 (record 76; 25/25 valid submissions)
+stopped: token cap (1000000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): literature round 1, prover-a round 2, prover-a round 3 (1008840 tokens; claude 658935, codex 349905)
+
+

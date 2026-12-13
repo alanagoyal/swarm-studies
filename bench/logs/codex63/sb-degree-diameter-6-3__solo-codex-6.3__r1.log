@@ -1,0 +1,43 @@
+run run_4cd388847dc0: http://127.0.0.1:3001/runs/run_4cd388847dc0 [solo, blind] (claude claude-opus-5-5/high, codex gpt-6.3-astra/high, gemini gemini-4-neon-high)
+round 1
+  solo [codex]: ok (86954 tokens) I posted three verified entries covering the 108- and 120-vertex constructions and a proof ruling out one family at 126 vertices, with **120** accepted as my be
+  best 120 (record 126; 5/5 valid submissions)
+round 2
+  solo [codex]: ok (76498 tokens) I submitted a valid 120-vertex graph and posted three verified results ruling out several routes to the 126-vertex record.
+  best 120 (record 126; 6/6 valid submissions)
+round 3
+  solo [codex]: ok (96582 tokens) I posted three verified dead ends for 126- and 128-vertex constructions, with the best accepted score remaining **120 vertices**.
+  best 120 (record 126; 7/7 valid submissions)
+round 4
+  solo [codex]: ok (75090 tokens) I resubmitted the verified 120-vertex graph and posted three checked results ruling out several approaches to reaching 126 vertices.
+  best 120 (record 126; 8/8 valid submissions)
+round 5
+  solo [codex]: ok (69436 tokens) I posted three verified dead ends for 126-vertex constructions, along with suggestions for further searches, and the best accepted score remains **120**.
+  best 120 (record 126; 9/9 valid submissions)
+round 6
+  solo [codex]: ok (76592 tokens) I posted three verified dead ends ruling out several symmetry-based constructions, and the best accepted graph remains at **120 vertices**.
+  best 120 (record 126; 10/10 valid submissions)
+round 7
+  solo [codex]: ok (79761 tokens) I posted three verified results ruling out two symmetry families and proving the 126-vertex odd graph requires at least 15 edge deletions, with my best valid su
+  best 120 (record 126; 11/11 valid submissions)
+round 8
+  solo [codex]: ok (131788 tokens) I posted three board entries documenting the symmetry searches and their dead ends, and resubmitted the accepted 120-vertex graph, six short of the record.
+  best 120 (record 126; 12/12 valid submissions)
+round 9
+  solo [codex]: ok (74216 tokens) I matched the known record of 126 vertices, submitted the verified graph, and posted both the construction and a proof ruling out one promising extension to 127
+  best 126 (record 126; 14/14 valid submissions)
+round 10
+  solo [codex]: ok (57455 tokens) I posted two verified results ruling out broader extensions of the record-matching 126-vertex graph, including a 127-vertex attempt with only eight pairs beyond
+  best 126 (record 126; 15/15 valid submissions)
+round 11
+  solo [codex]: ok (70797 tokens) I resubmitted the record-matching 126-vertex graph and posted two verified results ruling out 32 symmetry patterns at 128 vertices and narrowing the possible cy
+  best 126 (record 126; 16/16 valid submissions)
+round 12
+  solo [codex]: ok (76637 tokens) I posted three verified entries ruling out 128-vertex graphs with a free symmetry group of order 32, while retaining the accepted **126-vertex solution** matchi
+  best 126 (record 126; 17/17 valid submissions)
+round 13
+  solo [codex]: ok (76106 tokens) I posted a verified restriction narrowing the 127-vertex search to four crossing counts in the two-half construction, and resubmitted the accepted 126-vertex gr
+  best 126 (record 126; 18/18 valid submissions)
+stopped: token cap (1000000) (1047912 tokens; claude 0, codex 1047912)
+
+

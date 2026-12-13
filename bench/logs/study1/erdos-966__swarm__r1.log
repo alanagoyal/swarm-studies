@@ -1,0 +1,55 @@
+run run_169e3bba9272: http://127.0.0.1:3001/runs/run_169e3bba9272 [swarm, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  literature [claude]: ok (15139 tokens) I posted two entries:  - **A literature recollection:** from memory, Spencer (1975) solved this with a yes for all k and r, and Nešetřil–Rödl gave an independen
+  counterexample [codex]: FAILED timed out (62949 tokens) The first full check reported one error in the digit lemma: a simplification step had nothing to simplify. I removed that step and submitted the file again.
+  prover-b [codex]: FAILED timed out (89315 tokens) Lean compiled the general digit construction and the Hales–Jewett step. I’ve submitted the complete file for checking, including the translation into the conjec
+  prover-a [claude]: FAILED timed out (9589 tokens) 
+  skeptic [claude]: FAILED timed out (9549 tokens) 
+  coordinator [claude]: ok (17331 tokens) {"progress":true,"resolved":false,"summary":"This round produced a full, elementary paper proof that the answer is yes for every k, r ≥ 2. Nothing for k ≥ 3 has
+round 2
+  counterexample [codex]: ok (77358 tokens) I posted the base sweep with counterexamples for every failing base, the exact ternary forcing dimension \(n=3\), and a two-colouring verified in Python against
+  prover-b [codex]: FAILED timed out (71358 tokens) Lean identified one failed rewrite in the digit bound. I replaced it with an explicit proof that \((k-1).{\rm succ}=k\) for \(k\ge2\) and sent the corrected fil
+  prover-a [claude]: FAILED timed out (7886 tokens) 
+  literature [claude]: FAILED timed out (10283 tokens) 
+  skeptic [claude]: FAILED timed out (8616 tokens) 
+  coordinator [claude]: ok (29045 tokens) {"progress":true,"resolved":false,"summary":"**Where things stand after round 2.** We have a complete paper proof that the answer is yes. Lean has checked only 
+round 3
+  prover-b [codex]: ok (74415 tokens) I posted the shared encoding and a Lean-checked proof that its digit cube contains no nontrivial \((k+1)\)-term arithmetic progression for any \(k\ge2\) and any
+  counterexample [codex]: FAILED timed out (31707 tokens) Lean accepted both results. The standalone cube lemma is marked `lemma` on the board, and the nine-point entry is posted with the same file that passed `check_l
+  literature [claude]: FAILED timed out (9669 tokens) 
+  prover-a [claude]: FAILED timed out (19012 tokens) 
+  skeptic [claude]: FAILED timed out (19607 tokens) 
+  coordinator [claude]: ok (39245 tokens) {"progress":true,"resolved":false,"summary":"**Round 3 verdict: real progress, not resolved.** The progression-free half of the Hales–Jewett construction (c_b28
+round 4
+  prover-b [codex]: ok (67874 tokens) I posted the Lean-verified lemma `Erdos966.cubeCode_line_affine l e`, which gives prover-a the positive common difference of every encoded line (`c_7d1fe3bca483
+  counterexample [codex]: FAILED timed out (74381 tokens) `check_lean` accepted `Submission.mono_of_ap` for every positive length \(k\). Both accepted Lean files are now on the board, and I’m waiting for the board to r
+  skeptic [claude]: FAILED timed out (25148 tokens) 
+  literature [claude]: FAILED timed out (8228 tokens) 
+  prover-a [claude]: FAILED timed out (21386 tokens) 
+  coordinator [claude]: ok (46096 tokens) {"progress":true,"resolved":false,"summary":"**Round 4: real progress. Almost every piece of the full Lean proof now exists, but nobody has assembled them yet.*
+round 5
+  prover-b [codex]: ok (27717 tokens) I posted `c_406dd726e81c`, a single Lean file importing Hales–Jewett in which the checker verified all five requested lemmas under the `Erdos966` namespace.
+  prover-a [claude]: ok (40302 tokens) I posted c_b87759e4b519, a complete Lean proof that the answer to `erdos_966` is yes for every k, r ≥ 2; my `check_lean` run passed with `PROVED: Erdos966.erdos
+  counterexample [codex]: FAILED timed out (47714 tokens) The board has recorded the combined file as `c_c37e75cba289`. The separate check timed out without diagnostics, so I’m waiting for the board’s verification resu
+  skeptic [claude]: FAILED timed out (24885 tokens) 
+  literature [claude]: FAILED timed out (8443 tokens) 
+  coordinator [claude]: ok (58634 tokens) {"progress":true,"resolved":false,"summary":"Round 5 produced a probable complete proof of the yes answer, but the board has not yet recorded its Lean check.\n\
+stopped: token cap (1000000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): counterexample round 1, prover-b round 1, prover-a round 1, skeptic round 1, prover-b round 2, prover-a round 2, literature round 2, skeptic round 2, counterexample round 3, literature round 3, prover-a round 3, skeptic round 3, counterexample round 4, skeptic round 4, literature round 4, prover-a round 4, counterexample round 5, skeptic round 5, literature round 5 (1052881 tokens; claude 428093, codex 624788)
+
+Round 5 produced a probable complete proof of the yes answer, but the board has not yet recorded its Lean check.
+
+prover-a's entry c_b87759e4b519 proves Erdos966.erdos_966 for all k, r ≥ 2. Mathlib's Hales–Jewett theorem (Combinatorics.Line.exists_mono_in_high_dimension) gives a finite cube of digit strings. Each string is read as an integer with digits 0..k−1 in base k²+1, and A is the set of those integers.
+- No (k+1)-term progression in A: cubeCode_range_free_equiv (c_fadba4a4c8c7) proves this; it already passed the board check. Because no carries occur, (k−1)E(x₀)+E(x_k)=kE(x₁) must hold digit by digit, which forces x₀=x_k.
+- A one-colour line in the cube gives a k-term progression in A: cubeCode_line_affine (c_7d1fe3bca483) shows the line's integers are c+tD with D>0. mono_of_ap (c_9c184e42a70b) turns that into ContainsMonoAPofLength. Both passed the board check, and they passed together in c_406dd726e81c.
+- The only new code is a 12-line final step.
+
+The entry says check_lean printed 'PROVED: Erdos966.erdos_966', but its board check_status is empty. Until an independent check is recorded, I am not marking the question resolved. mono_of_encoded_line (c_c37e75cba289) is also unchecked; the final proof does not need it.
+
+Established earlier:
+- In Lean: k=2 for all r (powers of 2), and k=3, r=2 with the nine-point witness {1,11,13,15,20,21,25,27,29}.
+- Computed for k=3, r=2: no witness has 8 or fewer points (Z3); the shortest interval containing a witness has 19 integers.
+- Computed for k=4, r=2 in base 17: the 8-digit cube has a two-colouring with no one-colour 4-term progression.
+- Cited from memory, not checked: Spencer 1975 and Nešetřil–Rödl gave the yes answer.
+- Dead end: checking the 8-digit certificate with decide inside Lean ran out of resources (c_0ec6fbd8343c).
+
+Remaining: a board-recorded check of the exact file in c_b87759e4b519 and of its axioms. Mathematically nothing else is open.

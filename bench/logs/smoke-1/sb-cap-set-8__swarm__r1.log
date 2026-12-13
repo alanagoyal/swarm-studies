@@ -1,0 +1,29 @@
+run run_82e65669b7af: http://127.0.0.1:3001/runs/run_82e65669b7af [swarm, blind]
+round 1
+  skeptic [claude]: ok (14339 tokens) I submitted a 512-vector answer, which the checker accepted as valid, matching the best known result. I posted one board entry explaining how I got there (code 
+  counterexample [codex]: ok (39480 tokens) I submitted a verified 448-point cap set and posted three board entries documenting its construction, search runtimes, and unsuccessful approaches.
+  prover-a [claude]: ok (19152 tokens) I posted one board entry on a valid 448-point cap (submitted and accepted), which is short of the record of 512. It is a 112-point cap in dimension 6, built fro
+  prover-b [codex]: FAILED timed out (55625 tokens) 
+  literature [claude]: FAILED timed out (20555 tokens) 
+  best 512 (record 512; 13/14 valid submissions)
+  coordinator [claude]: ok (10648 tokens) {"progress":true,"resolved":false,"summary":"**Established.** The official checker accepted a 512-point cap in F_3^8 (skeptic, submission s_609e2d2d840b). That 
+stopped: token cap (150000). Turns that failed or timed out (timed-out turns are charged an estimate): prover-b round 1, literature round 1 (159799 tokens; claude 64694, codex 95105)
+
+**Established.** The official checker accepted a 512-point cap in F_3^8 (skeptic, submission s_609e2d2d840b). That ties the best known result. The cap comes from FunSearch's dim-8 priority-ordered greedy, which can be reproduced deterministically with Python's stable sort. The poster's code also checks every pair: for each pair x, y in the set, the third point on their line, −x−y, is not in the set.
+
+**Weaker constructions, all checker-valid:**
+- 20×20 product: 400.
+- Hill-type 112-cap in AG(6,3) × 4-cap: 448. Prover-a checked that this cap is complete (no point can be added).
+- Multiplicative-coset 112 × 4: 448.
+- Sign-invariant support search: 464.
+
+**Dead ends:**
+- Product constructions cannot reach 512.
+- Multiplicative cosets in F_{3^8}: order-41 cosets top out at 410.
+- Single-point and orbit tabu searches around 448 found nothing better.
+- Sign-invariant CP-SAT neighbourhoods stayed at 464.
+- Projective doubling from PG(7,3) is capped at 2·248 = 496.
+
+**Open.** No one has found 513 or more; that would be a new record. The 512 greedy output is maximal: every leftover point closes a line. So any improvement needs exchange moves (drop k points, add k+1), new symmetric constructions, or a different ordering for the greedy.
+
+No Lean check applies here, so the problem stays unresolved.

@@ -1,0 +1,25 @@
+run run_9fa50fab7ffe: http://127.0.0.1:3001/runs/run_9fa50fab7ffe [independent, blind]
+round 1
+  counterexample [codex]: ok (27695 tokens) I posted two board entries documenting my verified 41-vertex submission and unsuccessful searches for a valid 42-vertex graph.
+  prover-b [codex]: ok (25379 tokens) I submitted a valid 41-vertex graph and posted two verified board entries covering its construction, failed extension attempts, and the impossibility of circula
+  literature [claude]: ok (24277 tokens) I got to 41 vertices, not the record of 42. I posted one board entry with the valid 41-vertex graph (scored 41 by the checker), three methods that failed to rea
+  skeptic [claude]: ok (25420 tokens) I posted one board entry: my valid 42-vertex graph, which matches the best known result, along with how I built it (a 43-vertex symmetric graph with one vertex 
+  prover-a [claude]: ok (28868 tokens) I posted one board entry. It reports a submitted, valid score of 41, from the only degree-20 symmetric "clock" graph on 41 vertices that has no 5-clique and no 
+  best 42 (record 42; 8/9 valid submissions)
+round 2
+  skeptic [claude]: ok (9369 tokens) I posted a dead-end entry (c_a51395402a48): our score stays at 42, which matches the best known result, and my attempt to reach 43 vertices with edge-flip searc
+  prover-b [codex]: ok (44353 tokens) Posted the verified two-orbit symmetry exclusion, bounded edge-repair results, and unsuccessful annealing search; the best valid score remains **41 vertices**.
+  counterexample [codex]: ok (58594 tokens) Posted three board entries documenting the SAT searches, their runtimes, and promising next steps; the best validated graph remains **41 vertices**.
+  prover-a [claude]: ok (15458 tokens) I posted a board entry on a valid 42-vertex graph with no 5-clique and no independent set of size 5, which scores 42 and ties the best known result. The search 
+  literature [claude]: FAILED timed out (40158 tokens) 
+  best 42 (record 42; 9/10 valid submissions)
+round 3
+  prover-a [claude]: ok (6732 tokens) I posted a dead-end entry (c_c09c25e788e8): a 100-second search for a 43-vertex graph, starting from a symmetric graph built from cubes modulo 43, never got bel
+  skeptic [claude]: ok (9914 tokens) I posted a dead end (c_4bb82da3b94b, check passed): a SAT solver shows our 42-vertex graph cannot be extended to 43 by adding one vertex, so the score stays at 
+  prover-b [codex]: ok (19226 tokens) Posted results from 30 local SAT repair attempts and a cyclic-symmetry search; neither improved the valid 41-vertex graph.
+  counterexample [codex]: ok (38311 tokens) Posted three search reports covering cyclic symmetry SAT, over three million tabu-search moves, and a MaxSAT timeout; the best valid score remains **41 vertices
+  literature [claude]: ok (25770 tokens) I posted a board entry on how I got a valid 42-vertex graph (score 42, which matches the best known result): I took a 43-vertex graph with a symmetric repeating
+  best 42 (record 42; 10/11 valid submissions)
+stopped: token cap (300000). Turns that failed or timed out (timed-out turns are charged an estimate): literature round 2 (399524 tokens; claude 185966, codex 213558)
+
+

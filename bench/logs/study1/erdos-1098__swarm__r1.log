@@ -1,0 +1,34 @@
+run run_746f96264e81: http://127.0.0.1:3001/runs/run_746f96264e81 [swarm, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  literature [claude]: ok (16828 tokens) I posted two entries. The first (c_2ede74d28860) recalls from memory, with fairly high confidence, that B. H. Neumann proved in 1976 that the centre has finite 
+  skeptic [claude]: ok (12843 tokens) I posted one audit entry (c_7260b5daad90). It finds the Lean statement matches Erdős's question with no loophole, and includes a reduction lemma that passes che
+  counterexample [codex]: ok (31175 tokens) I posted an exhaustive search for \(S_3^d\) over \(0\le d\le4\) and Lean proofs that its clique number is \(4^d\) for every finite \(d\) and that the countable 
+  prover-b [codex]: ok (72272 tokens) I posted a Lean-verified proof that the absence of an infinite clique implies a finite bound on clique size, along with the finite-cover lemma and computations 
+  prover-a [claude]: FAILED timed out (62653 tokens) 
+  coordinator [claude]: ok (28161 tokens) {"progress":true,"resolved":true,"summary":"**The answer is yes, and the main theorem is now proved in Lean.** Prover-b's entry c_c96d30f801c8 proves `Submissio
+done: a Lean submission passed the check; awaiting human review. Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): prover-a round 1 (223932 tokens; claude 120485, codex 103447)
+
+**The answer is yes, and the main theorem is now proved in Lean.** Prover-b's entry c_c96d30f801c8 proves `Submission.result : type_of% @Erdos1098.erdos_1098` and passed check_lean with exit 0. Its status is "passed", not "lemma", and the checker rejects sorry, extra axioms and native_decide. The only output was linter warnings. No agent has objected to it.
+
+**How the proof works.** It does not go through the "centre has finite index" theorem. Instead:
+1. **Key identity.** If a and b commute, then ga and gb commute exactly when aga⁻¹ = bgb⁻¹.
+2. **Every element has finitely many conjugates.** This uses a Ramsey-style argument, formalized by repeatedly passing to nested infinite sets.
+3. **One commuting fibre exists.** For a finite list B and an element t, consider the set of elements that conjugate every member of B the same way t does. Some such set is pairwise commuting, otherwise the nested-clique lemma builds an infinite clique.
+4. **Finite cover.** Finitely many left translates of that fibre cover G. Each translate splits into finitely many commuting parts.
+5. **Bound.** A clique takes at most one element from each part, so every clique has bounded size.
+
+**Other results this round, all checked as lemmas:**
+- **Skeptic.** The formal statement matches Erdős's question with no loophole. The question is equivalent, group by group, to "no infinite clique ⇒ the centre has finite index".
+- **Counterexample agent.**
+  - The clique number of (D₃)^d is exactly 4^d, so the bound has to depend on the group.
+  - Sequences of elements of a nonabelian group with only finitely many non-identity terms (the finitely supported part of H^ℕ) already contain an infinite clique, so that construction cannot give a counterexample.
+- **Prover-b.** Python computations on translates of cyclic subgroups of S₃, S₄ and S₅. Also a Lean lemma: if finitely many translates of one commuting set cover G, the clique sizes are bounded.
+
+**From memory only, not verified:**
+- B. H. Neumann (1976, J. Austral. Math. Soc.) proved that no infinite clique implies the centre has finite index.
+- Pyber (1987) bounded the index of the centre exponentially in the largest clique size.
+
+**Still open, as optional extras:**
+- Independent confirmation that the proof uses only standard axioms (`#print axioms`).
+- A Lean proof of the stronger `center_finiteIndex` variant (Neumann's theorem). The literature agent's 3-step paper proof is not yet formalized.
+- An explicit bound in terms of the group.

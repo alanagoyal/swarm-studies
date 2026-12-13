@@ -1,0 +1,10 @@
+run run_3b9e6a155728: http://127.0.0.1:3001/runs/run_3b9e6a155728 [solo, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  solo [codex]: FAILED timed out (96003 tokens) Lean verified the adjacent-rays counting lemma, and I posted it with the paper proof. I’m checking the complete file now, including the conversion from that cou
+round 2
+  solo [codex]: FAILED timed out (96001 tokens) Lean accepted the full theorem with \(C=1\). I’ll post the verified file with the explicit constant \(c=\log(2)/(4096K^2)\).
+round 3
+  solo [codex]: ok (35721 tokens) I posted a Lean-verified proof that \(C=1\) works for integers and, more generally, for every linearly ordered field, along with an exhaustive check of all 524,
+done: a Lean submission passed the check; awaiting human review. Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): solo round 1, solo round 2 (227725 tokens; claude 0, codex 227725)
+
+

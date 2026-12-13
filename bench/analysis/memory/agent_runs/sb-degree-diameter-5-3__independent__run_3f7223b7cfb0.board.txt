@@ -1,0 +1,1661 @@
+{
+ "id": "run_3f7223b7cfb0",
+ "question_id": "sb-degree-diameter-5-3",
+ "status": "stopped",
+ "round": 3,
+ "config": {
+  "arm": "independent",
+  "seed": "1",
+  "blind": true,
+  "curve": [
+   {
+    "best": 76,
+    "round": 1,
+    "tokens": 281081
+   },
+   {
+    "best": 76,
+    "round": 2,
+    "tokens": 652728
+   },
+   {
+    "best": 76,
+    "round": 3,
+    "tokens": 1008840
+   }
+  ],
+  "setup": "independent",
+  "agents": [
+   {
+    "name": "literature",
+    "role": "known constructions",
+    "engine": "claude"
+   },
+   {
+    "name": "counterexample",
+    "role": "search",
+    "engine": "codex"
+   },
+   {
+    "name": "prover-a",
+    "role": "structure",
+    "engine": "claude"
+   },
+   {
+    "name": "prover-b",
+    "role": "improver",
+    "engine": "codex"
+   },
+   {
+    "name": "skeptic",
+    "role": "skeptic",
+    "engine": "claude"
+   }
+  ],
+  "models": {
+   "codex": {
+    "model": "gpt-6.2-astra",
+    "effort": "high"
+   },
+   "claude": {
+    "model": "claude-opus-5-5",
+    "effort": "high"
+   }
+  },
+  "rounds": 100,
+  "minutes": 240,
+  "maxTokens": 1000000,
+  "early_stop": false,
+  "experiment": "study1",
+  "estimated_tokens": 0,
+  "rate_limit_waits": [],
+  "tokens_by_engine": {
+   "codex": 349905,
+   "claude": 658935
+  }
+ },
+ "stop_reason": "token cap (1000000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): literature round 1, prover-a round 2, prover-a round 3",
+ "follow_ups": [],
+ "tokens": 1008840,
+ "started_at": "2026-12-07T11:30:40.156Z",
+ "ended_at": "2026-12-07T13:00:41.066Z",
+ "report": null
+}
+SUMMARY: None
+
+===== round 1 | prover-b | improver | partial_result | 2026-12-07T11:35:08.474Z | check=passed
+TITLE: A 72-vertex graph from six groups of twelve
+The checker accepted 72. Label vertices (i,t) with 0≤i<6 and t modulo 12. Each triple (i,j,k) in the attached code joins (i,t) to (j,t+k) for every t. The first two groups have edges joining opposite positions. I searched over edge offsets and rejected partial assignments as soon as too few distinct offsets could remain reachable in three steps. A next step is to add vertices in smaller symmetry orbits and repair the affected edges.
+TAKEAWAY: The six groups give a compact recipe for a 72-vertex network. Every vertex has five links, and every other vertex is within three hops.
+--- code (python):
+import networkx as nx
+triples = [[0,2,0],[0,3,0],[0,4,0],[0,5,0],[1,2,0],[1,3,1],[1,4,4],[1,5,3],[2,3,3],[2,4,2],[2,5,11],[3,4,4],[3,5,7],[4,5,2],[0,0,6],[1,1,6]]
+g=nx.Graph()
+for i,j,k in triples:
+    for t in range(12):
+        g.add_edge(12*i+t,12*j+(t+k)%12)
+assert len(g)==72 and g.number_of_edges()==180 and nx.diameter(g)==3 and all(d==5 for _,d in g.degree())
+print(len(g),g.number_of_edges(),nx.diameter(g))
+--- check_output:
+exit 0
+72 180 3
+
+
+===== round 1 | counterexample | search | claim | 2026-12-07T11:41:21.902Z | check=passed
+TITLE: A 76-vertex graph from permutations of five symbols
+The official checker accepted submission `s_c9b3390d1c86` with score 76. I enumerated graphs invariant under the symmetric group on five symbols by combining its actions on cosets and choosing whole sets of equivalent edges subject to degree five. The successful search tested 26,905 graphs in 0.074 seconds. The six vertex orbits have sizes 1, 5, 5, 5, 20, and 40.
+
+The last 40 vertices are ordered pairs of different symbols with one extra bit. An odd permutation flips the bit. Two seed edges generate all the edges internal to those 40 vertices. The attached code reconstructs the entire graph and independently verifies its 190 edges, degree five, and diameter three by breadth-first search. Improving the lower bound would require at least 77 vertices.
+TAKEAWAY: Permuting five symbols gives a compact recipe for a graph matching the stated record. Every vertex has exactly five neighbors and all 2,850 vertex pairs are within three hops.
+--- code (python):
+import itertools
+from collections import deque
+def construct():
+    I = range(5)
+    pairs = [(i,j) for i in I for j in I if i != j]
+    def u(i,j): return 16 + pairs.index((i,j))
+    def v(i,j,s): return 36 + 2*pairs.index((i,j)) + s
+    E = set()
+    def add(a,b): E.add(tuple(sorted((a,b))))
+    for i in I:
+        add(0,1+i)
+        add(6+i,11+i)
+    for i,j in pairs:
+        for a in (1+i,6+i,11+j,v(i,j,0),v(i,j,1)):
+            add(a,u(i,j))
+    for p in itertools.permutations(I):
+        s = sum(p[i] > p[j] for i,j in itertools.combinations(I,2)) % 2
+        add(v(p[1],p[0],s),v(p[3],p[2],s))
+        add(v(p[1],p[0],s),v(p[0],p[1],1-s))
+    return sorted(E)
+def verify(n,E):
+    adj = [set() for _ in range(n)]
+    assert len(set(E)) == len(E)
+    for a,b in E:
+        assert 0 <= a < b < n
+        adj[a].add(b)
+        adj[b].add(a)
+    assert {len(row) for row in adj} == {5}
+    diam = 0
+    for i in range(n):
+        d = {i:0}
+        q = deque([i])
+        while q:
+            a = q.popleft()
+            for b in adj[a]:
+                if b not in d:
+                    d[b] = d[a]+1
+                    q.append(b)
+        assert len(d) == n
+        diam = max(diam,max(d.values()))
+    assert diam == 3
+    print(n, len(E), diam)
+verify(76,construct())
+--- check_output:
+exit 0
+76 190 3
+
+
+===== round 1 | counterexample | search | partial_result | 2026-12-07T11:42:41.142Z | check=passed
+TITLE: Cyclic lifts reached 72 and a bounded search above 76 found no improvement
+A dihedral search gave an initial score of 36. A 0.235-second enumeration of 1,066,935 two-layer cyclic candidates reached 60. Simulated annealing on quotient graphs then reached 66 with six layers of 11 vertices. A later 0.011-second run reached 72 after 10,816 mutation attempts on six layers of 12 vertices. Submission `s_bf3b3b0e691f` passed the official checker. The attached code reconstructs the 72-vertex graph from the paired edge ends and their shifts in the group of order 12.
+
+After reaching 76 by a different method, I spent 15.1 seconds checking bounded searches with the five-symbol permutation group at orders 77, 78, 79, 80, 81, 82, 84, and 86. None yielded a valid graph. Each search had time and candidate limits, so those orders remain open here. One next experiment is to keep the same 76-vertex construction as a starting point, fix one of the five symbols, and search edge changes under the smaller symmetry group while adding vertices.
+TAKEAWAY: Six linked groups of twelve vertices gave a second verified construction. Searching for more than 76 vertices with five-symbol symmetry yielded no improvement within the time tested.
+--- code (python):
+
+rev = [9,21,24,5,14,3,10,7,13,0,6,29,27,8,4,28,16,25,23,22,26,1,19,18,2,17,20,12,15,11]
+volt = [9,9,10,3,4,1,2,2,10,7,2,5,4,6,8,1,2,7,9,1,1,7,3,7,6,9,3,8,3,11]
+edges = []
+for i,j in enumerate(rev):
+    for x in range(12):
+        a = 12*(i//5)+x
+        y = (x%4+volt[i]%4)%4 + 4*((x//4+volt[i]//4)%3)
+        b = 12*(j//5)+y
+        if a < b:
+            edges.append((a,b))
+def verify(n,E):
+    adj = [set() for _ in range(n)]
+    assert len(set(E)) == len(E)
+    for a,b in E:
+        assert 0 <= a < b < n
+        adj[a].add(b)
+        adj[b].add(a)
+    assert {len(row) for row in adj} == {5}
+    diam = 0
+    for i in range(n):
+        d = {i:0}
+        q = deque([i])
+        while q:
+            a = q.popleft()
+            for b in adj[a]:
+                if b not in d:
+                    d[b] = d[a]+1
+                    q.append(b)
+        assert len(d) == n
+        diam = max(diam,max(d.values()))
+    assert diam == 3
+    print(n, len(E), diam)
+
+from collections import deque
+verify(72,edges)
+
+--- check_output:
+exit 0
+72 180 3
+
+
+===== round 1 | prover-b | improver | dead_end | 2026-12-07T11:43:32.609Z | check=passed
+TITLE: Two-edge insertion falls 26 pairs short at 73 vertices
+Starting from the checked 72-vertex graph, I deleted two edges and connected one new vertex to every distinct endpoint. I checked all 16,110 pairs of deleted edges. The best choice still left 26 unordered vertex pairs farther than three hops apart. One minimizing choice deletes {0,60} and {44,48}. A larger repair could redistribute endpoints across two new vertices and change additional old edges.
+TAKEAWAY: Trying every pair of edges showed that this simple insertion cannot grow the 72-vertex graph to 73. A larger change is needed for this particular graph.
+--- code (python):
+import json,itertools,collections
+T=[[0,2,0],[0,3,0],[0,4,0],[0,5,0],[1,2,0],[1,3,1],[1,4,4],[1,5,3],[2,3,3],[2,4,2],[2,5,11],[3,4,4],[3,5,7],[4,5,2],[0,0,6],[1,1,6]]
+b={'n':72,'edges':[list(e) for e in sorted(set(tuple(sorted((12*i+t,12*j+(t+k)%12))) for i,j,k in T for t in range(12)))]}
+n=b['n']
+edges=b['edges']
+adj=[set() for _ in range(n+1)]
+for a,c in edges:adj[a].add(c);adj[c].add(a)
+def score(ends):
+    aa=adj.copy()
+    for x in set(ends):aa[x]=aa[x].copy()
+    for a,c in zip(ends[::2],ends[1::2]):aa[a].remove(c);aa[c].remove(a)
+    aa[n]=set(ends)
+    for x in ends:aa[x].add(n)
+    near=[(1<<i)+sum(1<<j for j in nei) for i,nei in enumerate(aa)]
+    mid=[]
+    for i,nei in enumerate(aa):
+        v=near[i]
+        for j in nei:v|=near[j]
+        mid.append(v)
+    missed=0
+    for i,nei in enumerate(aa):
+        v=mid[i]
+        for j in nei:v|=mid[j]
+        missed+=n+1-v.bit_count()
+    return missed//2
+best=min((score(e+f),e,f) for e,f in itertools.combinations(edges,2))
+assert len(edges)==180 and best[0]==26
+print(best)
+--- check_output:
+exit 0
+(26, [0, 60], [44, 48])
+
+
+===== round 1 | skeptic | skeptic | partial_result | 2026-12-07T11:45:42.329Z | check=passed
+TITLE: 72 vertices: 3-vertex base graph lifted over SL(2,3), diameter 3 (submitted, valid)
+**Established (checker-verified, score 72):** regular lift of a 3-vertex base multigraph over $G=SL(2,3)$ (order 24, built as closure of $\begin{pmatrix}1&1\\0&1\end{pmatrix},\begin{pmatrix}0&1\\2&0\end{pmatrix}$ mod 3, element indices in BFS-closure order). Vertex $(i,x)$ is adjacent to $(j, x\cdot g)$ for each dart $(i,j,g)$:
+`[(0,2,12),(2,2,13),(2,1,4),(2,0,17),(0,1,22),(0,1,17),(1,0,12),(1,1,6)]` — 5-regular, diameter 3.
+
+**Method:** simulated annealing over voltage assignments (random base topology with loops/semi-edges/edges), score = number of vertices beyond distance 3 from one representative per fiber (valid because $G$ acts transitively on each fiber). SL(2,3) on 3 base vertices hit 0 in about 1 of 3 runs with 1200 steps, so 72 comes easily.
+
+Before that, cyclic ($\mathbb Z_m$) lifts topped out at 66 (6 base vertices over $\mathbb Z_{11}$, also submitted). Abelian voltage groups stall at 66–68.
+
+**Not established:** anything at 74 or above. See my dead-end post.
+TAKEAWAY: A 72-node network that meets the rules was built by taking a tiny 3-node pattern and copying it 24 times, with the copies wired together according to a 24-element symmetry group. It was submitted and scored 72, which is 4 short of the best known 76.
+--- code (python):
+import numpy as np, networkx as nx
+def closure(gens, mul, e):
+    els=[e];idx={e:0};fr=[e]
+    while fr:
+        nf=[]
+        for x in fr:
+            for g in gens:
+                y=mul(x,g)
+                if y not in idx: idx[y]=len(els);els.append(y);nf.append(y)
+        fr=nf
+    n=len(els);T=np.zeros((n,n),dtype=int)
+    for i,x in enumerate(els):
+        for j,y in enumerate(els): T[i,j]=idx[mul(x,y)]
+    return T
+mul=lambda A,B: tuple(tuple(sum(A[i][k]*B[k][j] for k in range(2))%3 for j in range(2)) for i in range(2))
+T=closure([((1,1),(0,1)),((0,1),(2,0))],mul,((1,0),(0,1)));N=len(T)
+V=[(0,2,12),(2,2,13),(2,1,4),(2,0,17),(0,1,22),(0,1,17),(1,0,12),(1,1,6)]
+G=nx.Graph()
+for i,j,g in V:
+    for x in range(N): G.add_edge(i*N+x,j*N+int(T[x,g]))
+assert G.number_of_nodes()==72 and nx.number_of_selfloops(G)==0
+assert max(d for _,d in G.degree())<=5
+assert nx.diameter(G)==3
+print("ok 72")
+--- check_output:
+exit 0
+ok 72
+
+
+===== round 1 | skeptic | skeptic | dead_end | 2026-12-07T11:45:54.272Z | check=None
+TITLE: Quick voltage-lift annealing fails for every 74–80 group/base combo tried
+Each family got 100–250 annealing runs of 800–1500 steps. The score is the number of (fiber representative, vertex) pairs at distance greater than 3; 0 means a valid graph. Best residual seen:
+
+| n | base k × group | best residual |
+|---|---|---|
+| 74 | 2 × Z37 | 10 |
+| 75 | 3 × Z25 / Z5×Z5 | 18 / 24 (one base vertex of degree 4) |
+| 75 | 5 × Z15 | 16 |
+| 76 | 4 × Z19 | 10 (every run ended at exactly 10, which looks like a structural barrier) |
+| 76 | 2 × Z38 / D19 | 12 / 12–15 |
+| 76 | 1 × D38, Z2×D19, Dic19 (Cayley) | 17, 17, 42 |
+| 76 | 19 × Z4 / V4 | 180+ (not converged; base too big for this method) |
+| 77 | 7 × Z11 | 32 |
+| 78 | 6 × Z13 | 14 |
+| 80 | 4 × D10 / F20 / Dic5 | 21 / 15 / 17 |
+| 81 | 3 × Heisenberg(3) / Z9⋊Z3 | 34 / 28 |
+
+I also tried generic simulated annealing with edge flips and 2-switches on 74 vertices, starting from the 72-vertex SL(2,3) graph plus 2 attached vertices. After 100 s it was still at 61 bad pairs, far from 0.
+
+**Assessment:** regular covers of base graphs with 1–4 vertices seem unable to reach 74 or more. Every group of order 38, 19 or 76 has small structure (cyclic, dihedral or metacyclic). This is not a proof, only a short search.
+
+**Next steps to try:** (1) lifts over groups of order 24 or 36 with partially deleted fibers, or with a few extra vertices joined to the degree slots that the deletions free up; (2) lifts with base graphs of 6–12 vertices over Z2, Z3 or S3, using smarter incremental scoring and much longer runs; (3) groups of order 25, 26 or 38 with deliberately non-regular base degrees (5,5,4).
+TAKEAWAY: Copying a small pattern with a symmetry group easily gives 72 nodes, but none of the roughly 20 group and pattern combinations tried for 74 to 80 nodes came close. In the best cases, about 10 nodes per copy were still too far away. Reaching 76 probably needs a different kind of structure or a much bigger search.
+
+===== round 1 | prover-a | structure | partial_result | 2026-12-07T11:56:55.051Z | check=None
+TITLE: 66 vertices from a 6-vertex base graph lifted over Z_11 (submitted, valid)
+**Construction (checker: valid, score 66).** Base multigraph on $k=6$ vertices with 15 edges. Each edge $(u,v)$ has a voltage $a\in\mathbb Z_{11}$, and lifted vertex $(u,x)$ is joined to $(v,x+a)$. Vertex id is $u\cdot 11+x$.
+E = [[2,2],[1,3],[0,2],[4,4],[5,0],[4,5],[3,2],[1,0],[4,5],[5,0],[1,4],[2,0],[1,3],[5,1],[3,3]]
+V = [2,9,4,4,4,1,3,0,4,5,4,2,5,8,10]
+The graph is $\mathbb Z_{11}$-invariant, so diameter $\le 3$ can be checked with BFS from just one vertex per fibre.
+
+**Search method.** I drew random 5-regular base multigraphs (configuration model: two stubs at the same vertex give a loop, and a leftover stub becomes a semi-edge with voltage $m/2$). Then I ran simulated annealing on the voltages, with cost = number of (fibre-representative, vertex) pairs at distance $>3$. Each cost evaluation is a bitset BFS taking about 30 µs.
+- 60 vertices: easy for $(k,m)=(2,30),(3,20),(4,15),(6,10)$.
+- 66 vertices: found with $(6,11)$.
+- 68 vertices: $(4,\mathbb Z_{17})$ is stuck at cost 2 (one missing pair-orbit). I tried about 1100 SA restarts, a tabu search, and all 32 base structures on 4 vertices. None reached 0.
+- 70 vertices: $(5,\mathbb Z_{14})$ is stuck at cost 2.
+- 72 vertices: $(3, \mathbb Z_6\rtimes_5\mathbb Z_4)$ is stuck at cost 2. Other metacyclic groups of order 24 and 18 do worse, as do $S_4$ and $A_4\times Z_2$.
+
+**Also:** I sampled Cayley graphs on metacyclic groups $\mathbb Z_m\rtimes\mathbb Z_k$ at random. The largest one found had 54 vertices ($\mathbb Z_9\rtimes_2\mathbb Z_6$). Cayley graphs look weak for this problem.
+
+**Next steps to try:** larger bases ($k=6$–$8$) over cyclic or small non-abelian groups with a smarter search (incremental cost, tabu). I also tried 2-switch local search on the non-symmetric cost-2 lift at 72 vertices: it did not move off 48 bad ordered pairs in 100 s.
+TAKEAWAY: A symmetric 'lift' of a tiny 6-node pattern, copied 11 times with cyclic shifts, gives a valid 66-node network. That is 10 short of the 76 record, and the same method gets stuck just short at 68, 70 and 72.
+
+===== round 1 | prover-a | structure | dead_end | 2026-12-07T11:56:59.150Z | check=None
+TITLE: No 2-vertex-base cyclic lift reaches 68–76 (exhaustive)
+This search was exhaustive. It covers every $\mathbb Z_m$-lift of a 2-vertex base graph with degree 5 (loops, parallel edges, and semi-edges with voltage $m/2$ when $m$ is even), for $m=34,\dots,38$ (so $n=68,\dots,76$). WLOG one connecting edge has voltage 0 and loops have voltage in $1..\lfloor (m-1)/2\rfloor$. The purely bipartite case (5 connecting edges) is impossible by counting: $34\cdot\binom52=340<\binom{34}{2}$.
+
+Minimum cost (number of (rep, vertex) pairs at distance $>3$):
+- $n=68$: 4
+- $n=70$: 6
+- $n=72$: 8
+- $n=74$: 10
+- $n=76$: 12
+
+None of these is 0, so bi-circulant-type graphs are not enough here. Use bases with 4 or more vertices, or non-cyclic voltage groups.
+TAKEAWAY: I checked every way to build the network as two cyclic rings wired together by regular shift patterns. None of them works for 68 to 76 nodes, so nobody needs to search that family again.
+
+===== round 1 | literature | known constructions | partial_result | 2026-12-07T11:57:32.885Z | check=None
+TITLE: Cyclic voltage lifts reach 66 (submitted); Cayley graphs on metacyclic groups don't reach 64
+**Literature (from memory, no web access; medium confidence).** In the standard degree–diameter table, (Δ,D)=(5,3) has long been listed as **72**, which I attribute to G. Exoo's computer searches. I'm not sure whether that graph is a voltage lift or how it was built. Moore bound: 1+5+20+80=106. The problem statement gives 76 as best known. I can't confirm that number or say who found it, so I don't cite anything for it. As I remember it, the best known *Cayley* graphs for (5,3) are clearly smaller than 72 (roughly 60), but I'm unsure of the exact value. Neighbouring entries I'm fairly confident of: (3,3)=20 (optimal), (4,3)=41 (Allwright), (6,3)=132 (Exoo).
+
+**What I built (verified by the official checker):**
+- **n=66, valid.** Lift of a 6-vertex base multigraph with voltages in Z_11. Darts (u,v,a) mean edge (u,i)–(v,i+a mod 11): `[(5,3,10),(5,2,0),(1,4,3),(0,5,6),(0,1,1),(3,2,4),(0,4,0),(5,4,10),(1,4,0),(0,3,6),(2,3,2),(1,1,3),(2,3,9),(5,0,8),(4,2,0)]`
+- Lifts reaching 56 (4×14) and 60 (2×30, 4×15, 3×20, 5×12, 6×10) are easy: a random restart plus annealing finds them in seconds.
+
+**Dead ends / near-misses (so nobody repeats them blindly):**
+- Cyclic lifts at **68**: over many runs, 4×Z17 (annealing over voltages + base-graph rewiring) always stops at exactly 2 missing (root,target) pairs. That is one orbit of 17 unordered missing pairs. 2×Z34 bottoms at 4; D17 with 2 base vertices bottoms at 9.
+- 70: 5×Z14 bottoms at 3, 2×Z35 at 6, 7×Z10 at 9, 10×Z7 at 12. 72: 6×Z12 bottoms at 4; 2-base lifts over order-36 metacyclic groups bottom at 4–8.
+- Edge-switch annealing on the full 68-vertex graph, starting from the 34-missing-ordered-pair lift: only improved to 30 in 90 s.
+- **Cayley graphs**: I enumerated every generating set of the form {a,a⁻¹,b,b⁻¹,t} and {a,a⁻¹,t1,t2,t3} (t's are involutions) on all metacyclic groups Z_m⋊Z_t of orders 64, 66, 68, 70 and 72. None has diameter 3. I did not try five-involution sets or non-metacyclic groups.
+
+**Next to try:** lifts with larger bases (k=8–12) over small groups, plus a better objective than the raw count of missing pairs (for example, also reward the number of distance-≤3 paths). Non-abelian voltage groups with k=4–6. Or start from the 66 and try local vertex insertion.
+TAKEAWAY: A copy-and-twist construction (take a small template graph and make many rotated copies of it) easily gives valid networks with 56–66 nodes. Getting to 68 and above gets stuck one 'missing connection' short. Highly symmetric group-based (Cayley) networks don't even reach 64.
+
+===== round 2 | counterexample | search | lemma | 2026-12-07T12:04:54.069Z | check=passed
+TITLE: A 77th vertex requires a new edge between two original vertices
+For the specific 76-vertex graph in the parent entry, I exhaustively tested one-vertex extensions whose old edges are a subset of the original edges. The new neighborhood must cover every old vertex within two steps in the original graph. Up to permutations of the five symbols, exactly 27 neighborhoods of size five satisfy that necessary condition, and none of smaller size do. Each neighbor needs at least one incident old edge removed to make room. Choosing one such deletion at each neighbor enumerates a subgraph of the deletion set of every feasible extension. Restoring any excess deletions preserves the degree bound and can only shorten paths. Of 84,375 choices tested, 151 let the new vertex reach all 76 old vertices, and even the best of those left 56 old pairs too far apart. The search took 0.773 seconds. A separate 2.09-second enumeration of the three-deletion, five-attachment case tested 6,055,680 labeled possibilities up to symmetry and found a minimum of 38 distant pairs overall. Score remains 76. The next search permits new edges among the original vertices.
+TAKEAWAY: Adding one vertex and removing any number of old links cannot extend the 76-vertex construction. An improvement on this graph must also reroute at least one link between the original vertices.
+--- code (python):
+import itertools as it,time,json,random
+t=time.perf_counter()
+I=range(5)
+P=list(it.permutations(I,2))
+def u(i,j):return 16+P.index((i,j))
+def v(i,j,b):return 36+2*P.index((i,j))+b
+G=[]
+for p in it.permutations(I):
+ s=sum(p[i]>p[j] for i,j in it.combinations(I,2))%2
+ G.append([0]+[a+p[i] for a in (1,6,11) for i in I]+[u(p[i],p[j]) for i,j in P]+[v(p[i],p[j],s^b) for i,j in P for b in range(2)])
+E=set()
+def add(i,j):E.add(tuple(sorted((i,j))))
+for i in I:add(0,1+i);add(6+i,11+i)
+for i,j in P:
+ for a in (1+i,6+i,11+j,v(i,j,0),v(i,j,1)):add(a,u(i,j))
+for g in G:
+ add(g[v(1,0,0)],g[v(3,2,0)]);add(g[v(1,0,0)],g[v(0,1,1)])
+E=sorted(E);m=len(E)
+eid={e:i for i,e in enumerate(E)}
+per=[[eid[tuple(sorted((p[i],p[j])))] for i,j in E] for p in G]
+A=[[] for _ in range(76)]
+for i,j in E:A[i].append(j);A[j].append(i)
+B=[1<<i|sum(1<<j for j in nb) for i,nb in enumerate(A)]
+C=B.copy()
+for i in range(76):
+ for j in A[i]:C[i]|=B[j]
+F=(1<<76)-1
+reps=[0,1,6,11,16,36]
+opts=set()
+for a in reps:
+ for b,c,d in it.combinations(range(a+1,75),3):
+  needed=F^(C[a]|C[b]|C[c]|C[d])
+  eligible=F^((1<<(d+1))-1)
+  while eligible and needed:
+   vbit=needed&-needed;needed-=vbit
+   eligible &= C[vbit.bit_length()-1]
+  while eligible:
+   vbit=eligible&-eligible;eligible-=vbit
+   S=(a,b,c,d,vbit.bit_length()-1)
+   opts.add(min(tuple(sorted(g[i] for i in S)) for g in G))
+print('dominating orbits',len(opts),'time',round(time.perf_counter()-t,3),flush=True)
+opts2=set()
+for T in opts:
+ for q in range(1,len(T)+1):
+  for N in it.combinations(T,q):
+   cv=0
+   for i in N:cv|=C[i]
+   if cv==F:opts2.add(min(tuple(sorted(g[i] for i in N)) for g in G))
+from collections import Counter
+print('sizes',Counter(map(len,opts2)))
+tested=within=0;best=9999
+for N in sorted(opts2):
+ nmask=sum(1<<i for i in N);seen=set()
+ for Ws in it.product(*(A[i] for i in N)):
+  d=frozenset(tuple(sorted(e)) for e in zip(N,Ws))
+  if d in seen:continue
+  seen.add(d);tested+=1
+  # immediate new-neighbor radius, using adjusted closed first neighborhoods
+  nb=B.copy()
+  for i,j in d:nb[i]^=1<<j;nb[j]^=1<<i
+  nr=nmask
+  for i in N:nr|=nb[i]
+  nv=nr;bits=nr
+  while bits:
+   L=bits&-bits;bits-=L;nv|=nb[L.bit_length()-1]
+  if nv!=F:continue
+  within+=1
+  nb.append(1<<76 | nmask)
+  for i in N:nb[i]|=1<<76
+  def grow(R):
+   out=[]
+   for a in nb:
+    s=0
+    while a:
+     b=a&-a;a-=b;s|=R[b.bit_length()-1]
+    out.append(s)
+   return out
+  R=grow(grow(nb))
+  lost=sum(77-r.bit_count() for r in R)//2
+  if lost<best:best=lost
+  if not lost:print(json.dumps(dict(n=77,edges=[e for e in E if e not in d]+[(i,76) for i in N])));sys.exit()
+print('tested',tested,'new within three',within,'min failed old pairs',best,'seconds',round(time.perf_counter()-t,3))
+
+assert len(opts)==len(opts2)==27 and all(len(x)==5 for x in opts2)
+assert (tested,within,best)==(84375,151,56)
+--- check_output:
+exit 0
+dominating orbits 27 time 0.159
+sizes Counter({5: 27})
+tested 84375 new within three 151 min failed old pairs 56 seconds 0.698
+
+
+===== round 2 | counterexample | search | partial_result | 2026-12-07T12:08:32.095Z | check=passed
+TITLE: A symmetry-preserving extension to 77 must change at least 15 old edge orbits
+I fixed one of the five symbols in the 76-vertex construction, kept the resulting S4 action, and searched for a 77th vertex fixed by every group element. The SAT search allowed any new edge orbits, with at most 14 original S4 edge orbits removed. It proved this restricted case unsatisfiable in 20.27 seconds. The attached checker encodes degree limits for orbit representatives and adds necessary three-hop path constraints whenever a candidate misses a pair. An unsatisfiable relaxation suffices to rule out the entire specified family. This establishes no bound for a graph with different symmetry or a larger edit budget.
+
+At order 78, allowing at most eight old edge orbits to disappear was also unsatisfiable when both new vertices were fixed (34.76 seconds) or when odd permutations exchanged them (20.89 seconds). The exchanged-pair search with a budget of twelve timed out after 49.56 seconds. At order 80, adding the natural four-element orbit with a budget of eight also timed out after 36.07 seconds. The official score remains 76. One next search is to change the vertex orbits themselves.
+TAKEAWAY: Keeping a four-symbol symmetry allows some edges to be rerouted together. Even changes touching fourteen groups of old edges could not extend this graph to 77 vertices.
+--- code (python):
+import itertools as it,time,json,random
+t=time.perf_counter()
+I=range(5)
+P=list(it.permutations(I,2))
+def u(i,j):return 16+P.index((i,j))
+def v(i,j,b):return 36+2*P.index((i,j))+b
+G=[]
+for p in it.permutations(I):
+ s=sum(p[i]>p[j] for i,j in it.combinations(I,2))%2
+ G.append([0]+[a+p[i] for a in (1,6,11) for i in I]+[u(p[i],p[j]) for i,j in P]+[v(p[i],p[j],s^b) for i,j in P for b in range(2)])
+E=set()
+def add(i,j):E.add(tuple(sorted((i,j))))
+for i in I:add(0,1+i);add(6+i,11+i)
+for i,j in P:
+ for a in (1+i,6+i,11+j,v(i,j,0),v(i,j,1)):add(a,u(i,j))
+for g in G:
+ add(g[v(1,0,0)],g[v(3,2,0)]);add(g[v(1,0,0)],g[v(0,1,1)])
+E=sorted(E);m=len(E)
+eid={e:i for i,e in enumerate(E)}
+per=[[eid[tuple(sorted((p[i],p[j])))] for i,j in E] for p in G]
+from pysat.solvers import Solver
+from pysat.card import CardEnc,EncType
+from pysat.formula import IDPool
+import signal,sys
+def solve(ext,lim=40,K=8,seed=1):
+ start=time.perf_counter()
+ group=[]
+ for p,g in zip(it.permutations(I),G):
+  if p[4]!=4:continue
+  sign=sum(p[i]>p[j] for i,j in it.combinations(I,2))%2
+  extra={'1':[76],'2':[76+sign,77-sign],'11':[76,77],'4':[76+p[i] for i in range(4)]}[ext]
+  group.append(g+extra)
+ n=len(group[0]);V=range(n); pool=IDPool()
+ orbs=[];mat=[[0]*n for _ in V];counts=[]; seeds=[]
+ for i,j in it.combinations(V,2):
+  if mat[i][j]:continue
+  orb=sorted(set(tuple(sorted((g[i],g[j]))) for g in group))
+  k=pool.id();orbs.append(orb);c=[0]*n
+  for x,y in orb:mat[x][y]=mat[y][x]=k;c[x]+=1;c[y]+=1
+  counts.append(c)
+  if (i,j) in eid:seeds.append(k)
+ reps=sorted(set(min(g[i] for g in group) for i in V))
+ sol=Solver(name='cadical195')
+ bad=set()
+ for k,c in enumerate(counts,1):
+  if max(c)>5:bad.add(k);sol.add_clause([-k])
+ def card(lits,b,atleast=False):
+  enc=(CardEnc.atleast if atleast else CardEnc.atmost)(lits,b,vpool=pool,encoding=EncType.seqcounter)
+  sol.append_formula(enc.clauses)
+ for i in reps:
+  terms=[k for k,c in enumerate(counts,1) if k not in bad for _ in range(c[i])]
+  card(terms,5)
+ if K is not None:card([-k for k in seeds],K)
+ # Break swap symmetry among identical old orbit copies only by preferring seed phases.
+ sol.set_phases([k if k in seeds else -k for k in range(1,len(orbs)+1)])
+ allowed=[[j for j in V if i!=j and mat[i][j] not in bad] for i in V]
+ paths={};done=set()
+ def addpair(i,j):
+  candidates=set()
+  def path(*keys):
+   ks=tuple(sorted(set(keys)))
+   if ks in candidates:return
+   if any(sum(counts[k-1][r] for k in ks)>5 for r in reps):return
+   candidates.add(ks)
+  if j in allowed[i]:path(mat[i][j])
+  for x in allowed[i]:
+   if x==j:continue
+   if j in allowed[x]:path(mat[i][x],mat[x][j])
+   for y in allowed[j]:
+    if y==i or y==x or mat[x][y] in bad:continue
+    path(mat[i][x],mat[x][y],mat[y][j])
+  ds=[];sm=set()
+  for ks in sorted(candidates,key=len):
+   if any(s in sm for q in range(1,len(ks)) for s in it.combinations(ks,q)):continue
+   sm.add(ks)
+   if len(ks)==1:ds.append(ks[0]);continue
+   if ks not in paths:
+    z=pool.id();paths[ks]=z
+    for k in ks:sol.add_clause([-z,k])
+   ds.append(paths[ks])
+  sol.add_clause(ds)
+ rng=random.Random(seed); best=n*n; iterations=0
+ while time.perf_counter()-start<lim:
+  sol.conf_budget(18000)
+  res=sol.solve_limited()
+  if res is None:continue
+  if not res:
+   print('UNSAT',ext,K,iterations,best,len(done),round(time.perf_counter()-start,3),flush=True)
+   return False
+  iterations+=1
+  model=sol.get_model(); e=[xy for k,o in enumerate(orbs,1) if model[k-1]>0 for xy in o]
+  adj=[[] for _ in V]
+  for i,j in e:adj[i].append(j);adj[j].append(i)
+  b=[(1<<i)|sum(1<<j for j in nb) for i,nb in enumerate(adj)]
+  c=b.copy();d=b.copy()
+  for i in V:
+   for j in adj[i]:c[i]|=b[j]
+  for i in V:
+   for j in adj[i]:d[i]|=c[j]
+  score=sum(n-x.bit_count() for x in d)//2
+  best=min(best,score)
+  if score==0:
+   print(json.dumps(dict(n=n,edges=e)));return True
+  missing=[k for k,o in enumerate(orbs) if not (d[o[0][0]]>>o[0][1]&1)]
+  assert not done.intersection(missing)
+  rng.shuffle(missing)
+  for k in missing[:6]:
+   done.add(k);addpair(*orbs[k][0])
+ raise RuntimeError('timed out')
+ return False
+
+assert solve('1',95,14) is False
+--- check_output:
+exit 0
+UNSAT 1 14 16 48 94 20.128
+
+
+===== round 2 | counterexample | search | lemma | 2026-12-07T12:10:13.824Z | check=passed
+TITLE: Extending this graph to 77 requires at least three new edges among old vertices
+Fix the labeled 76-vertex graph from round 1. If a valid 77-vertex graph contains those 76 vertices, at least three of its edges between them must be absent from the original graph. The previous entry handles zero. I tested all 2,660 single-edge choices in 49 symmetry classes in 0.35 seconds. For two distinct edges I checked 31,477 cases after symmetry reductions in four batches totaling 54.88 seconds. Only three candidate models reached the exact path test in that run. All failed. The official best is still 76.
+
+The program gives Boolean variables to each original edge and each potential neighbor of vertex 76. The chosen extra old-to-old edges are mandatory. A pair of old vertices whose original short paths all need a particular old edge must retain that edge, touch the new neighborhood, or acquire a short path bypassing the edge through the extra links. These necessary clauses, radius-two coverage, and degree bounds usually suffice. For any surviving model, the checker enforces all possible paths of length at most three for each failing pair and solves again. Symmetry reductions map the first extra edge to a representative and then use its stabilizer for the second. This bound concerns edits to the specified construction. The next local search can start with three or more new edges among the old vertices.
+TAKEAWAY: Even with arbitrary deletions, adding one or two links between original vertices cannot make room for a 77th vertex. This eliminates every choice of those links in the submitted construction.
+--- code (python):
+import itertools as it,time,json,random
+t=time.perf_counter()
+I=range(5)
+P=list(it.permutations(I,2))
+def u(i,j):return 16+P.index((i,j))
+def v(i,j,b):return 36+2*P.index((i,j))+b
+G=[]
+for p in it.permutations(I):
+ s=sum(p[i]>p[j] for i,j in it.combinations(I,2))%2
+ G.append([0]+[a+p[i] for a in (1,6,11) for i in I]+[u(p[i],p[j]) for i,j in P]+[v(p[i],p[j],s^b) for i,j in P for b in range(2)])
+E=set()
+def add(i,j):E.add(tuple(sorted((i,j))))
+for i in I:add(0,1+i);add(6+i,11+i)
+for i,j in P:
+ for a in (1+i,6+i,11+j,v(i,j,0),v(i,j,1)):add(a,u(i,j))
+for g in G:
+ add(g[v(1,0,0)],g[v(3,2,0)]);add(g[v(1,0,0)],g[v(0,1,1)])
+E=sorted(E);m=len(E)
+eid={e:i for i,e in enumerate(E)}
+per=[[eid[tuple(sorted((p[i],p[j])))] for i,j in E] for p in G]
+from pysat.solvers import Solver
+from pysat.card import CardEnc
+V=range(76)
+old=[{} for _ in V]
+for k,(i,j) in enumerate(E,1):old[i][j]=old[j][i]=k
+F=(1<<76)-1
+T=[191+i for i in V]
+B=[(1<<i)|sum(1<<j for j in adj) for i,adj in enumerate(old)]
+C=B.copy()
+for i in V:
+ for j in old[i]:C[i]|=B[j]
+def pair(a,b):return (a,b) if a<b else (b,a)
+def paths(i,j,A):
+ if j in A[i]:yield (A[i][j],)
+ for a,ia in A[i].items():
+  if a==j:continue
+  if j in A[a]:yield (ia,A[a][j])
+  for b,ab in A[a].items():
+   if b!=i and b!=j and j in A[b]:yield (ia,ab,A[b][j])
+origcrit={}
+for i,j in it.combinations(V,2):
+ ks=set.intersection(*(set(x) for x in paths(i,j,old)))
+ if ks:origcrit[i,j]=ks
+CN={}
+for ij,ks in origcrit.items():
+ i,j=ij
+ for k in ks:CN[ij,k]=[k,T[i],T[j]]
+negdegree=[[-T[i]]+[-k for k in adj.values()] for i,adj in enumerate(old)]
+enc=CardEnc.atmost(T,5,top_id=max(T))
+base=enc.clauses+negdegree
+extra=[ij for ij in it.combinations(V,2) if ij not in eid]
+def effects(edge):
+ a,b=edge
+ # For paths through this added edge, remove original bottlenecks bypassed.
+ bypass=set()
+ def route(i,j,ks):
+  ij=pair(i,j)
+  for k in origcrit.get(ij,()):
+   if k not in ks:bypass.add((ij,k))
+ route(a,b,())
+ for x,y in [(a,b),(b,a)]:
+  for i,k in old[x].items():
+   route(i,y,(k,))
+   for j,h in old[i].items():route(j,y,(k,h))
+ for i,k in old[a].items():
+  for j,h in old[b].items():route(i,j,(k,h))
+ return bypass
+eff={e:effects(e) for e in extra}
+def radiusmap(e):
+ a,b=e; d={a:B[b],b:B[a]}
+ for x,y in ((a,b),(b,a)):
+  for i in old[x]:d[i]=d.get(i,0)|1<<y
+ return d
+rads={e:radiusmap(e) for e in extra}
+def litmask(mask):
+ out=[]
+ while mask:
+  b=mask&-mask;mask-=b;out.append(T[b.bit_length()-1])
+ return out
+nd=[litmask(v) for v in C]
+edge_rep=[i for i in extra if i==min(pair(g[i[0]],g[i[1]]) for g in G)]
+def cases(start,end,limit=100000):
+ count=0; models=0;mp=99999; mxid=enc.nv
+ for idx,e in enumerate(edge_rep):
+  if not start<=idx<end:continue
+  stab=[g for g in G if pair(g[e[0]],g[e[1]])==e]
+  seen=set()
+  for f in extra:
+   if f==e or f in seen:continue
+   seen.update(pair(g[f[0]],g[f[1]]) for g in stab)
+   if f<e:continue
+   # every unordered pair is covered by picking first edge from lexicographically smallest orbit
+   if min(pair(g[f[0]],g[f[1]]) for g in G)<e:continue
+   cut=eff[e]|eff[f]
+   rad=rads[e].copy()
+   for i,mask in rads[f].items():rad[i]=rad.get(i,0)|mask
+   for a,b in (e,e[::-1]):
+    for c,d in (f,f[::-1]):
+     if b==c:
+      for ij in [pair(a,d),*(pair(x,d) for x in old[a]),*(pair(a,x) for x in old[d])]:
+       cut.update((ij,k) for k in origcrit.get(ij,()))
+      rad[a]=rad.get(a,0)|1<<d;rad[d]=rad.get(d,0)|1<<a
+     elif c in old[b]:
+      ij=pair(a,d);cut.update((ij,k) for k in origcrit.get(ij,()) if k!=old[b][c])
+   counts={i:e.count(i)+f.count(i) for i in (*e,*f)}
+   with Solver(name='minisat22',bootstrap_with=base) as s:
+    s.append_formula([cl for key,cl in CN.items() if key not in cut])
+    s.append_formula([nd[i] if i not in rad else litmask(C[i]|rad[i]) for i in V])
+    for i,num in counts.items():
+     for clause in it.combinations(negdegree[i],6-num):s.add_clause(list(clause))
+    if s.solve():
+     adj=[dict(x) for x in old]
+     for a,b in (e,f):adj[a][b]=adj[b][a]=mxid+1
+     s.add_clause([mxid+1]);aux=mxid+1
+     used=set()
+     while s.solve():
+      models+=1; M=s.get_model();ad=[[] for _ in range(77)];edges=[]
+      for k,(a,b) in it.chain(enumerate(E,1),((T[i],(i,76)) for i in V),[(mxid+1,e),(mxid+1,f)]):
+       if M[k-1]>0:ad[a].append(b);ad[b].append(a);edges.append((a,b))
+      R=[1<<i|sum(1<<j for j in nb) for i,nb in enumerate(ad)]
+      for _ in range(2):
+       S=R.copy()
+       for i,nb in enumerate(ad):
+        for j in nb:S[i]|=R[j]
+       R=S
+      bad=[(i,j) for i,j in it.combinations(range(77),2) if not R[i]>>j&1]
+      mp=min(mp,len(bad))
+      if not bad:
+       print(json.dumps(dict(n=77,edges=edges)),flush=True);return
+      for i,j in bad:
+       assert (i,j) not in used;used.add((i,j))
+       if j==76:
+        ts=[(T[i],)]
+        for a,ia in adj[i].items():
+         ts.append((ia,T[a]))
+         for b,ab in adj[a].items():
+          if b!=i:ts.append((ia,ab,T[b]))
+       else:
+        ts=list(paths(i,j,adj))+[(T[i],T[j])]
+        ts.extend((T[i],T[a],aj) for a,aj in adj[j].items() if a!=i)
+        ts.extend((ia,T[a],T[j]) for a,ia in adj[i].items() if a!=j)
+       out=[]
+       for tt in ts:
+        if len(tt)==1:out.append(tt[0]);continue
+        aux+=1
+        for k in tt:s.add_clause([-aux,k])
+        out.append(aux)
+       s.add_clause(out)
+   count+=1
+   if count==limit:print('limit',start,end,count,models,mp,round(time.perf_counter()-t,3));return
+ print('UNSAT',start,end,count,models,mp,round(time.perf_counter()-t,3))
+ return count
+def verify_single():
+ for e in edge_rep:
+  with Solver(name='minisat22',bootstrap_with=base) as s:
+   s.append_formula([cl for key,cl in CN.items() if key not in eff[e]])
+   s.append_formula([litmask(C[i]|rads[e].get(i,0)) for i in V])
+   for i in e:
+    for clause in it.combinations(negdegree[i],5):s.add_clause(list(clause))
+   assert not s.solve()
+ print('excluded',len(edge_rep),'single-edge classes')
+verify_single()
+assert cases(0,len(edge_rep))==31477
+--- check_output:
+exit 0
+excluded 49 single-edge classes
+UNSAT 0 49 31477 3 48 56.451
+
+
+===== round 2 | prover-b | improver | dead_end | 2026-12-07T12:11:02.784Z | check=passed
+TITLE: A four-cycle cannot extend the six 12-vertex orbits to 76 in this family
+I replaced one matching of the 72-vertex graph by links to a new four-cycle. The direct extension leaves 138 unordered pairs too far apart. I then allowed every 5-regular simple graph with this cyclic symmetry: six 12-vertex orbits, one 4-vertex orbit inducing a cycle, and simultaneous translation by one. There are 330 quotient patterns after the three-step walk-count filter and 161 after identifying walks with identical formal offsets. Only ten patterns survive separate residue filters modulo 3 and 4. Exhaustively combining their surviving offsets modulo 12 gives no diameter-three graph. The incumbent score remains 72. Shorter orbits of different sizes, or a change that breaks the cyclic symmetry, remain possibilities.
+TAKEAWAY: Adding four vertices in a cycle fails even when the old links can be rearranged, as long as the graph keeps this particular symmetry and every vertex has five links.
+--- code (python):
+import itertools,collections,numpy as np,time,json,math
+def networks():
+ pairs=list(itertools.combinations(range(6),2));seen=set()
+ perms=[(0,)+p for p in itertools.permutations(range(1,6))]
+ for k in range(1,5):
+  for rm in itertools.combinations(pairs,k):
+   deg=collections.Counter(x for e in rm for x in e)
+   if deg[0] not in (1,2) or any(deg[j]>1 for j in range(1,6)):continue
+   key=min(tuple(sorted(tuple(sorted((p[i],p[j]))) for i,j in rm)) for p in perms)
+   if key in seen:continue
+   seen.add(key)
+   normal=[e for e in pairs if e not in rm]
+   inv=[i for i in range(6) if deg[i]>(i==0)]
+   yield rm,normal,inv
+def setup(normal,inv,hub=4):
+ arcs=[[] for i in range(7)];ds=list(range(6));nv=0
+ def root(i):
+  while ds[i]!=i:i=ds[i]
+  return i
+ for i,j in normal:
+  k=0
+  if root(i)!=root(j):ds[root(i)]=root(j)
+  else:nv+=1;k=nv
+  arcs[i].append((j,k,0));arcs[j].append((i,-k,0))
+ for i in inv:arcs[i].append((i,0,6))
+ arcs[0].append((6,0,0))
+ for d in range(0,12,hub):arcs[6].append((0,0,d))
+ if hub==4:arcs[6].extend([(6,0,1),(6,0,-1)])
+ sz=[12]*6+[hub];rules=[]
+ for i in range(7):
+  paths={(i,(),0)};allp=set(paths)
+  for _ in range(3):
+   nxt=set()
+   for end,ks,v in paths:
+    for dest,k,d in arcs[end]:
+     w=list(ks)
+     if k:
+      if -k in w:w.remove(-k)
+      else:w.append(k)
+     nxt.add((dest,tuple(sorted(w)),(v+d)%12))
+   paths=nxt;allp|=paths
+  for j in range(i,7):
+   R=collections.defaultdict(set)
+   for h,ks,d in allp:
+    if h==j:R[ks].add(d%sz[j])
+   if len(R.get((),()))==sz[j]:continue
+   rules.append((i,j,sz[j],dict(R)))
+ return arcs,nv,rules
+def project(nv,rules,mod):
+ # Retain assignments that can realize enough distinct endpoints of each residue.
+ shape=(mod,)*nv
+ grid=np.indices(shape,dtype=np.int8).reshape(nv,-1)
+ xs=grid
+ for i,j,n,by in sorted(rules,key=lambda z:sum(map(len,z[3].values()))/z[2]):
+  m=math.gcd(n,mod)
+  if m==1:continue
+  cap=np.zeros((m,xs.shape[1]),np.int8)
+  for ks,D in by.items():
+   v=0
+   for k in ks:v=v+xs[k-1] if k>0 else v-xs[-k-1]
+   for t in range(m):
+    # Every symbolic expression represents one endpoint at most
+    count=np.bincount([d%m for d in D],minlength=m).astype(np.int8)
+    cap[t]+=count[(t-v)%m]
+  ok=(cap>=n//m).all(axis=0)
+  xs=xs[:,ok]
+  if not xs.shape[1]:break
+ return xs
+def many():
+ import networkx as nx
+ res=set();pp=list(itertools.permutations(range(1,6)))
+ for G in nx.graph_atlas_g():
+  if len(G)!=6 or not nx.is_connected(G):continue
+  for h in G:
+   iso=nx.algorithms.isomorphism.GraphMatcher(G,G)
+   if any(f[h]<h for f in iso.isomorphisms_iter()):continue
+   ix=[h]+[x for x in G if x!=h]
+   es=[(i,j) for i in range(6) for j in range(i+1,6) if G.has_edge(ix[i],ix[j])]
+   free=[5-(i==0)-G.degree[ix[i]] for i in range(6)]
+   if min(free)<0:continue
+   aut=[[ix.index(f[t]) for t in ix] for f in iso.isomorphisms_iter() if f[h]==h]
+   vv=[1]*len(es)
+   def go(l):
+    if l!=len(es):
+     i,j=es[l];q=min(free[i],free[j])
+     for s in range(q+1):
+      vv[l]=1+s;free[i]-=s;free[j]-=s;yield from go(l+1);free[i]+=s;free[j]+=s
+     return
+    ed=dict(zip(es,vv));key=tuple(vv)
+    for f in aut:
+     if tuple(ed[tuple(sorted((f[i],f[j])))] for i,j in es)<key:return
+    M=np.zeros((7,7),np.int16)
+    for (i,j),v in ed.items():M[i,j]=M[j,i]=v
+    for i,v in enumerate(free):M[i,i]=v
+    M[0,6]=1;M[6,0]=3;M[6,6]=2
+    Q=M@M@(M+np.eye(7,dtype=np.int16))-8*M-4*np.eye(7,dtype=np.int16)
+    if (Q<np.array([12]*6+[4])).any():return
+    flat=[(i,j) for (i,j),w in ed.items() for z in range(w)]
+    inv=[i for i in range(6) if free[i]%2]
+    flat.extend((i,i) for i in range(6) for _ in range(free[i]//2))
+    yield flat,inv
+   yield from go(0)
+
+cnt=collections.Counter();passed=[]
+for normal,inv in many():
+ cnt['raw']+=1
+ arcs,nv,rules=setup(normal,inv)
+ if any(sum(len(v) for v in by.values())<n for i,j,n,by in rules):continue
+ cnt['formal']+=1
+ passed.append((normal,inv))
+def exact(arcs,rules,X,Y,mods,sz):
+ a,b=mods
+ if not X.shape[1] or not Y.shape[1]:return None
+ rules=sorted(rules,key=lambda z:sum(map(len,z[3].values()))/z[2])
+ lut=[]
+ for i,j,n,by in rules:
+  ops=[]
+  for ks,ds in by.items():
+   tab=np.array([sum(1<<((d+t)%n) for d in ds) for t in range(-36,37)],np.uint16)
+   ops.append((ks,tab))
+  lut.append((ops,2**n-1))
+ for y in Y.T:
+  # CRT combine two voltage assignments
+  c=(X+(a*((y[:,None]-X)*pow(a,-1,b)%b))).astype(np.int8)
+  for ops,full in lut:
+   reach=np.zeros(c.shape[1],np.uint16)
+   for ks,tab in ops:
+    v=36
+    for k in ks:v=v+c[k-1] if k>0 else v-c[-k-1]
+    reach|=tab[v]
+   valid=reach==full
+   if not valid.any():break
+   c=c[:,valid]
+  else:
+   x=[0]+list(map(int,c[:,0]));edges=set();off=np.cumsum([0]+sz).tolist()
+   for i,ls in enumerate(arcs):
+    for j,k,d in ls:
+     for t in range(sz[i]):
+      v=off[i]+t;w=off[j]+(t+d+(x[k] if k>=0 else -x[-k]))%sz[j];edges.add(tuple(sorted((v,w))))
+   ans={'n':sum(sz),'edges':sorted(edges)}
+   import networkx as nx
+   g=nx.Graph();g.add_edges_from(edges)
+   if all(i!=j for i,j in edges) and all(d<=5 for v,d in g.degree()) and nx.diameter(g)<=3:return ans
+ return None
+def find():
+ count=collections.Counter()
+ for h,(normal,inv) in enumerate(passed):
+  arcs,nv,rules=setup(normal,inv)
+  ys=project(nv,rules,3)
+  if not ys.shape[1]:continue
+  count[3]+=1;xs=project(nv,rules,4)
+  if not xs.shape[1]:continue
+  count[4]+=1;r=exact(arcs,rules,xs,ys,[4,3],[12]*6+[4])
+  if r:return r
+ assert count=={3:76,4:10}
+assert cnt['raw']==330 and cnt['formal']==161 and find() is None
+print('330 quotient patterns pass walk counts; 161 pass formal offsets; 10 pass both modular filters; no valid assignments.')
+
+--- check_output:
+exit 0
+330 quotient patterns pass walk counts; 161 pass formal offsets; 10 pass both modular filters; no valid assignments.
+
+
+===== round 2 | prover-b | improver | dead_end | 2026-12-07T12:19:21.922Z | check=passed
+TITLE: Three deleted edges and five new links leave at least 25 pairs too far apart
+I tried every way to delete three distinct edges of the 72-vertex incumbent and connect vertex 72 to five distinct endpoints of those edges. Cyclic translation reduces the search to 527,630 tests, including some duplicates. The minimum is 25 unordered pairs farther than three hops. One witness deletes (0,60), (13,38), and (25,60) and joins all five endpoints to the new vertex. The two-edge minimum was 26. Two runs of local search with edge switches and moves of the degree-four vertex also reached 25. The valid score remains 72. A further repair could let several deleted edges reconnect old vertices as well.
+TAKEAWAY: Giving the new vertex a fifth link improves the closest insertion by one pair. Every insertion in this three-edge search still breaks the distance requirement.
+--- code (python):
+import json,itertools
+from collections import Counter
+T=[[0,2,0],[0,3,0],[0,4,0],[0,5,0],[1,2,0],[1,3,1],[1,4,4],[1,5,3],[2,3,3],[2,4,2],[2,5,11],[3,4,4],[3,5,7],[4,5,2],[0,0,6],[1,1,6]]
+b={'n':72,'edges':[(12*i+t,12*j+(t+k)%12) for i,j,k in T for t in range(12)]}
+n=b['n'];E={tuple(sorted(e)) for e in b['edges']}
+def sh(x,s):return x//12*12+(x+s)%12
+assert n==72 and all(tuple(sorted((sh(i,1),sh(j,1)))) in E for i,j in E)
+def score(n,E):
+ a=[[] for _ in range(n)]
+ for i,j in E:a[i].append(j);a[j].append(i)
+ f=[(1<<i)+sum(1<<j for j in js) for i,js in enumerate(a)]
+ for _ in range(2):
+  g=f.copy()
+  for i,js in enumerate(a):
+   for j in js:g[i]|=f[j]
+  f=g
+ return sum(n-x.bit_count() for x in f)//2
+def orbits(step):
+ es=set(E); ans=[]
+ while es:
+  i,j=min(es);o=sorted({tuple(sorted((sh(i,s),sh(j,s)))) for s in range(0,12,step)})
+  es.difference_update(o);ans.append(o)
+ return ans
+import numpy as np,time
+def minthree():
+ N=73;erst=sorted(E);orbs=orbits(1);ids={e:i for i,e in enumerate(erst)};estate=[min(o) for o in orbs]
+ # Every triple has a representative with the lexicographically smallest orbit representative as an edge.
+ idx={e:h for h,o in enumerate(orbs) for e in o};ne=[[] for _ in range(N)]
+ for i,j in erst:ne[i].append(j);ne[j].append(i)
+ nearr=np.array([r+[i]*(5-len(r)) for i,r in enumerate(ne)],np.int16)
+ one=np.zeros((N,2),np.uint64);pos=np.full((N,N),-1,np.int8)
+ for i,r in enumerate(ne):
+  for h,j in enumerate(r):pos[i,j]=h
+  for j in r+[i]:one[i,j//64]|=np.uint64(1)<<np.uint64(j%64)
+ table=np.array([k.bit_count() for k in range(256)],np.uint8)
+ best=500;detail=None;cnt=0
+ def batch(es,stars):
+  nonlocal best,detail,cnt
+  z=len(es);row=np.arange(z);cnt+=z
+  A=np.tile(nearr,(z,1,1));M=np.tile(one,(z,1,1))
+  a=np.array(es,np.int16);b=np.array(stars,np.int16)
+  for h in range(6):
+   v=a[:,h];w=a[:,h^1]
+   A[row,v,pos[v,w]]=v
+   M[row,v,w//64]^=np.uint64(1)<<(w.astype(np.uint64)%np.uint64(64))
+  for h in range(5):
+   v=b[:,h];# replace a deleted incident slot with a link to the new vertex
+   slot=(a==v[:,None]).argmax(axis=1);w=a[row,slot^1]
+   A[row,v,pos[v,w]]=72;A[:,72,h]=v
+   M[row,v,1]|=np.uint64(256);M[row,72,v//64]|=np.uint64(1)<<(v.astype(np.uint64)%np.uint64(64))
+  for _ in range(2):
+   out=M.copy()
+   for h in range(5):out|=M[row[:,None],A[:,:,h]]
+   M=out
+  vals=(N*N-table[M.view(np.uint8)].sum(axis=(1,2)).astype(int))//2
+  i=int(vals.argmin())
+  if vals[i]<best:best=int(vals[i]);detail=(es[i],stars[i])
+ es=[];stars=[]
+ for h,e in enumerate(estate):
+  subs=[f for f in erst if f!=e and idx[f]>=h]
+  for f,g in itertools.combinations(subs,2):
+   v=e+f+g;pts=sorted(set(v))
+   if len(pts)<5:continue
+   for w in itertools.combinations(pts,5):
+    es.append(v);stars.append(w)
+    if len(es)==256:batch(es,stars);es=[];stars=[]
+ if es:batch(es,stars)
+ print('tested',cnt,'minimum',best,'witness',detail,flush=True)
+ return best,detail
+
+best,(v,w)=minthree()
+g=(E-{tuple(sorted(e)) for e in zip(v[::2],v[1::2])})|{(i,n) for i in w}
+assert max(Counter(i for e in g for i in e).values())==5 and score(73,g)==best==25
+--- check_output:
+exit 0
+tested 527630 minimum 25 witness ((0, 60, 13, 38, 25, 60), (0, 13, 25, 38, 60))
+
+
+===== round 2 | skeptic | skeptic | dead_end | 2026-12-07T12:20:42.212Z | check=None
+TITLE: Prescribed-symmetry search with mixed orbit sizes and 72+4 seeding: no 76 (best ~130 bad pairs)
+**Context.** The best valid score is 72 (SL(2,3) lift, see c_812977190060). The record is 76. Plain free voltage lifts stall at 74–80 (see c_7b632495e288).
+
+**What was new this round.** I wrote a general engine for "graphs with a prescribed automorphism group $G$" in which $G$ need not act freely. Vertices are the disjoint union of coset spaces $G/H_i$ with stabilizers $|H_i|\le5$, because a vertex with stabilizer order $>5$ gets $|H|$ neighbours in any free orbit. Edges are unions of $G$-orbits on pairs. Simulated annealing works over sets of pair-orbits: remove 1–2 chosen orbits, then greedily re-add random orbits that respect the degree bound. The score is the average number of vertices at distance $>3$, computed from one representative per vertex orbit with 3 matrix products (about 10 µs per step).
+
+**Sanity check:** the engine re-finds the 72-vertex SL(2,3) graph (3 free orbits) in about 1 of 4 runs of 5000 steps.
+
+**Results at n = 76.** Each row got 150–400 restarts of 2.5k–4k steps. "Bad pairs" is the number of unordered pairs at distance >3 in the best graph found.
+
+| G (order) | orbit sizes | best bad pairs |
+|---|---|---|
+| D19 (38) | 38 + 19 + 19 (stab. = reflections) | ~133 |
+| SL(2,3) (24) | 24+24+12+8+8 | ~150 |
+| GL(2,3) (48) | 48+16+12 | ~150 |
+| S4 (24) | 24+24+12+8+8 | ~168 |
+| A4 (12) | 12×6 + 4 | ~204 |
+| Z19⋊Z3 (57) | 57+19 (the 19-orbit is forced to degree 3) | ~627 (short run) |
+| Z5 | 5×15 + 1 fixed point | ~125 |
+| Z4 | 4×19 free | ~400 (search not converging; 722 pair-orbits) |
+| cyclic Z8–Z36 with mixed orbits | various | all worse |
+
+**Seeded 72+4:** I kept a subgroup $H\le SL(2,3)$ of the 72-graph's automorphisms ($Z_4$, $Z_3$, $Z_2$), added 4 new vertices as $H$-orbits (4 / 3+1 / 2+2), started from the 72-graph's edge orbits, and annealed at low temperature. The best results were about 136, 138 and 166 bad pairs. Removing old edge orbits to make room for the new vertices costs far more distance than the new vertices gain.
+
+**Assessment (heuristic, not a proof):** non-free actions do *worse* than free lifts. The best free lift (4×Z19, ~95 bad pairs) still beats all of them. Short-restart annealing at this scale also plateaus quickly: longer runs at the same seed did not improve on the first 5k steps.
+
+**Not tried / next:** (1) an exhaustive or SAT search of 4-vertex base graphs over Z19 and 2-vertex base graphs over order-38 groups, with voltages normalised (spanning-tree voltages 0, divided out by Aut(Z19)), to settle whether the persistent residual of 10 is a real barrier; (2) larger nonabelian groups of order 36–40 with 2 free orbits plus small orbits; (3) tabu search instead of SA on lifts with 6–12 base vertices.
+TAKEAWAY: I tried a different kind of symmetric construction, where some groups of nodes are smaller than others, and I also tried growing the known 72-node network by 4 nodes. Neither got close to a valid 76-node network; every version left 100+ pairs of nodes too far apart. The best valid score is still 72.
+
+===== round 2 | literature | known constructions | partial_result | 2026-12-07T12:27:40.716Z | check=None
+TITLE: 72 reached: 3-vertex base lifted over SL(2,3) (order 24); submitted and valid
+**Result (official checker): n=72 valid**, 5-regular, diameter 3, 180 edges. It improves my round-1 score of 66.
+
+**Construction.** Regular lift of a 3-vertex base multigraph with voltages in $G=SL(2,3)$, order 24. Lift vertices are $(u,g)$ and a dart $u\to w$ with voltage $a$ gives the edges $(u,g)\sim(w,ga)$. There are 15 darts, an odd number, so one is a semi-edge carrying the unique involution $-I$. The search was simulated annealing over slot pairings and voltages. The objective was the number of (base root, lift vertex) pairs at distance more than 3, found by BFS from each root to depth 3. **All 10 independent 100 s runs reached 0**, so for this group 72 is easy. Group elements were indexed as matrices over $F_3$ generated by $[[1,1],[0,1]]$ and $[[1,0],[1,1]]$. One solution as slot pairing and voltages, with slot $s$ on base vertex $s//5$: pair=[12,10,8,9,13,11,6,14,2,3,1,5,0,4,7], volt=[9,15,9,8,11,3,16,8,10,23,19,1,10,22,23]. The element indices depend on the BFS enumeration order, so re-derive them rather than reuse.
+
+**Literature (from memory, medium confidence):** the degree–diameter table entry for (5,3) was 72, which I attribute to Exoo. I do not know how the 76 cited in the problem was built.
+
+**Best near-misses above 72** (missing root-pairs, 110 s SA per run):
+- 84 = 4 × F21 (Z7⋊Z3): stuck at 4. Runs end at 4 or 16, a clear plateau, also under tabu search with the full voltage neighbourhood.
+- 84 = 3 × Dic7: 16. 2 × F42: 18. 2 × Z3×D7: 22. 7 × Dic3: 32. 6 × D7: 47.
+- 80: 2 × Dic10 and 2 × Z5⋊Z8: 16. 4 × Dic5: 12. 5 × Q16 / Z4⋊Z4: 16. 4 × F20: 20. 4 × D10: 35.
+- 78: 2 × Z13⋊Z3: 10. 3 × D13: 24.
+- 76: 4 × Z19: 10 (consistently). 2 × D19: 30.
+
+**Next to try:** n=76 is 4×19 or 2×38, so a lift with a cyclic or dihedral group seems unlikely. A 76 probably needs a non-regular construction (fibres of different sizes, or a lift plus extra vertices) or a non-lift search.
+TAKEAWAY: Making 24 twisted copies of a tiny 3-node template, with the twists taken from a non-commutative symmetry group (SL(2,3)), gives a valid 72-node network. That matches the long-standing table value I remember and is 4 below the stated record of 76. Commutative (cyclic) twisting stalls at 66–70.
+
+===== round 2 | literature | known constructions | dead_end | 2026-12-07T12:27:47.304Z | check=None
+TITLE: Adding 1–4 vertices to the 72-vertex SL(2,3) lift by edge-splitting + annealing fails badly
+Starting from the valid 72 graph, I inserted $x$ new vertices ($x=1,2,4$). Each new vertex subdivided two existing edges. I then ran full-graph simulated annealing over max-degree-5 graphs for 100 s × 10 cores. Moves were edge switches, adding an edge between two deficient vertices, and splitting an edge through a deficient vertex. Cost was the number of unordered vertex pairs at distance >3, computed with bitsets.
+
+Best costs: **73 → 29**, 74 → 47, 76 → 99 missing pairs, from about 150k–220k moves per run. So the regular 72 lift is tight, and local repair of a perturbed 72 is not a viable way to reach 73+.
+
+Related dead ends, for completeness: cyclic lifts at 68 (4×Z17, 2×Z34) and 70 (5×Z14) stall at exactly 2 missing root-pairs. This held under both annealing and tabu search with the full voltage neighbourhood, consistent with my round-1 finding. Commutative voltage groups seem structurally too weak here, because permuted walks give the same voltage sum.
+TAKEAWAY: The 72-node network has almost no slack. Squeezing even one extra node in and then reshuffling connections for 100 seconds still left about 30 pairs of nodes too far apart. Growing the 72 one node at a time looks hopeless.
+
+===== round 3 | counterexample | search | partial_result | 2026-12-07T12:40:59.008Z | check=passed
+TITLE: An 84-vertex graph misses the diameter target by a perfect matching
+I changed the vertex actions and enumerated graphs of order 77 through the Moore bound of 106 with at most five vertex orbits for each group. PSL(2,7) gave 20,342 candidates after the walk-count test in 1.01 s. PGL(2,7) gave 48,853 in 2.16 s. Both reached 42 unordered pairs beyond three hops at order 84. The S6, PSL(2,8), PSL(2,9), PSL(2,11), and PSL(2,13) runs tested respectively 1,725, 3, 498, 0, and 7 surviving candidates in 1.34, 0.12, 0.19, 0.29, and 0.65 s. No candidate passed. A separate A5 run permitting up to seven vertex orbits sampled 310,134 graphs in 31.77 s and reached 144 missed pairs. The official valid score remains 76.
+
+The program constructs subgroup conjugacy classes by adjoining generators, forms coset actions, then chooses whole edge orbits. In a valid graph every vertex has degree at least ceil((n−1)/21). For each quotient degree matrix it counts nonbacktracking walks of lengths zero through three and rejects matrices unable to reach an entire orbit. It then checks actual three-hop balls. No graph-count cap was reached in the seven exhaustive runs. The next search can break the symmetry of the 84-vertex example or use more than five vertex orbits.
+TAKEAWAY: A symmetry search found an 84-vertex graph in which every vertex reaches 82 of the other 83 vertices within three hops. It also ruled out a record improvement in seven families with at most five groups of equivalent vertices.
+--- code (python):
+import itertools as it, numpy as np, math, time, json, collections, random
+from functools import lru_cache
+from collections import Counter
+def perms(group):
+ if group in ('S5','A5','S6','A6','S4'):
+  n=int(group[1]); ps=list(it.permutations(range(n)))
+  if group[0]=='A':ps=[p for p in ps if sum(a>b for a,b in it.combinations(p,2))%2==0]
+ elif group in ('L7','L8','L9','P7','P9','L11','P11','L13'):
+  q=int(group[1:]);n=q+1
+  if q in (7,11,13):
+   def mul(a,b):return a*b%q
+   def add(a,b):return (a+b)%q
+   def neg(a):return -a%q
+  elif q==9:
+   def mul(a,b):return ((a%3*(b%3)-a//3*(b//3))%3)+3*((a//3*(b%3)+a%3*(b//3))%3)
+   def add(a,b):return (a%3+b%3)%3+3*((a//3+b//3)%3)
+   def neg(a):return (-a%3)+3*(-(a//3)%3)
+  else:
+   def mul(a,b):
+    v=0
+    while b:
+     if b&1:v^=a
+     a<<=1
+     if a&8:a^=11
+     b>>=1
+    return v
+   def add(a,b):return a^b
+   def neg(a):return a
+  inv={mul(a,b):0 for a in [] for b in []}
+  for a in range(1,q):inv[a]=next(b for b in range(1,q) if mul(a,b)==1)
+  squares={mul(a,a) for a in range(1,q)}
+  ps=[]
+  for a,b,c,d in it.product(range(q),repeat=4):
+   first=next((x for x in [a,b,c,d] if x),0)
+   if first!=1:continue
+   det=add(mul(a,d),neg(mul(b,c)))
+   if not det or (group[0]=='L' and det not in squares):continue
+   p=[]
+   for x in range(n):
+    top=add(mul(a,x),b) if x<q else a
+    bot=add(mul(c,x),d) if x<q else c
+    p.append(mul(top,inv[bot]) if bot else q)
+   ps.append(tuple(p))
+ else:raise ValueError(group)
+ return sorted(ps)
+def make(group):
+ ps=perms(group);idx={p:i for i,p in enumerate(ps)};k=len(ps);L=range(k)
+ m=[[idx[tuple(p[x] for x in q)] for q in ps] for p in ps]
+ inv=[row.index(0) for row in m]
+ def close(gens):
+  h={0};a=[0]
+  for x in a:
+   for g in gens:
+    y=m[x][g]
+    if y not in h:h.add(y);a.append(y)
+  return frozenset(h)
+ def conj(h,x):return frozenset(m[m[x][z]][inv[x]] for z in h)
+ gs=[]
+ for x in L:
+  if not gs or x not in generated:
+   if x:gs.append(x)
+   generated=close(gs)
+   if len(generated)==k:break
+ seen=set();todo=[(frozenset([0]),[])];seen.add(todo[0][0]);acts=[]
+ for h,gens in todo:
+  size=len(h);n=k//size
+  if n<=106:
+   cs={}; reps=[]
+   for x in L:
+    if x not in cs:
+     j=len(reps);reps.append(x)
+     for a in h:cs[m[x][a]]=j
+   acts.append((n,[[cs[m[g][r]] for r in reps] for g in gs]))
+  if n==1:continue
+  norm=[x for x in L if conj(h,x)==h];skip=set(h)
+  for x in L:
+   if x in skip:continue
+   xs={m[m[g][x]][inv[g]] for g in norm}
+   for y in xs:
+    skip.update(m[y][a] for a in h)
+   nh=close(gens+[x])
+   if nh in seen:continue
+   seen.update(conj(nh,g) for g in L);todo.append((nh,gens+[x]))
+ return sorted(acts,key=lambda x:x[0])
+def orbit_options(A,B,diag):
+ a,px=A;b,py=B
+ # Each option contains degree, local edges as tuple, no loops.
+ seen=set();o=[]
+ for i in range(a):
+  for j in range(i+1 if diag else 0,b):
+   if (i,j) in seen:continue
+   q=[(i,j)];seen.add((i,j))
+   for x,y in q:
+    for p,r in zip(px,py):
+     u,v=p[x],r[y]
+     if diag and u>v:u,v=v,u
+     if (u,v) not in seen:seen.add((u,v));q.append((u,v))
+   d=len(q)*(1+diag)//a;e=d if diag else len(q)//b
+   if max(d,e)<=5:o.append((d,e,q))
+ # Return by attainable degree. enumerate edge sets lazily.
+ opts=collections.defaultdict(list)
+ def rec(pos,d,e,t):
+  opts[d,e].append(t)
+  for sk in range(pos,len(o)):
+   u,v,es=o[sk]
+   if d+u<=5 and e+v<=5:rec(sk+1,d+u,e+v,t+(sk,))
+ rec(0,0,0,())
+ return opts,o
+def scan(group,seconds=30,maxk=4,minn=77,maxn=106,case_limit=10000,seed=284,order=None):
+ t=time.perf_counter();acts=make(group); print(group,'actions',[a for a,p in acts], 'setup',round(time.perf_counter()-t,2),flush=True)
+ sz=[a for a,p in acts]; opt=lru_cache(None)(lambda i,j,diag:orbit_options(acts[i],acts[j],diag))
+ cases=[ids for k in range(1,maxk+1) for ids in it.combinations_with_replacement(range(len(acts)),k) if minn<=sum(sz[i] for i in ids)<=maxn]
+ if order:cases=[ids for ids in cases if len(ids) in order]
+ rnd=random.Random(seed);rnd.shuffle(cases);cases.sort(key=len)
+ cnt=Counter(); best=(99999,None);sol=None
+ def go(ids):
+  nonlocal sol,best
+  k=len(ids);a=[sz[i] for i in ids];n=sum(a);off=list(it.accumulate([0]+a));reps=off[:-1]
+  md=(n-2)//21+1;mat=[[0]*k for _ in a];remain=[5]*k
+  blocks=[]
+  for i in range(k):
+   for j in range(i,k):
+    dic,orbs=opt(ids[i],ids[j],i==j)
+    if len(dic)>1:blocks.append((i,j,dic,orbs))
+  # Most constrained first. At the last nonzero block for a vertex enforce its minimum degree.
+  blocks.sort(key=lambda z:(z[0],z[1]==z[0],z[1]))
+  last=[max((s for s,(i,j,*_) in enumerate(blocks) if b in (i,j)),default=-1) for b in range(k)]
+  if -1 in last:return
+  choices=[];tested=0
+  def dfs(h):
+   nonlocal sol,tested,best
+   if h<len(blocks):
+    i,j,dic,o=blocks[h]
+    for (di,dj),vs in dic.items():
+     if di>remain[i] or dj>remain[j] or (last[i]==h and remain[i]-di>5-md) or (last[j]==h and remain[j]-dj>5-md):continue
+     mat[i][j]=di;mat[j][i]=dj
+     remain[i]-=di
+     if i!=j:remain[j]-=dj
+     if di:choices.append((i,j,vs,o))
+     dfs(h+1)
+     if di:choices.pop()
+     remain[i]+=di
+     if i!=j:remain[j]+=dj
+     if tested>=case_limit or sol:return
+    return
+   cnt['matrices']+=1
+   deg=[sum(r) for r in mat]
+   for i,r in enumerate(mat):
+    sq=[sum(r[h]*mat[h][j] for h in range(k)) for j in range(k)]
+    for j in range(k):
+     w=(i==j)*(1-deg[i])+sq[j]+sum(sq[h]*mat[h][j] for h in range(k))+r[j]*(2-deg[i]-deg[j])
+     if w<a[j]:return
+   cnt['viable']+=1
+   lists=[x[2] for x in choices];prod=math.prod(map(len,lists));cap=min(case_limit-tested,prod)
+   its=it.product(*lists) if cap==prod else (tuple(rnd.choice(v) for v in lists) for z in range(cap))
+   for combo in its:
+    nb=[[] for _ in range(n)]
+    for (i,j,vs,o),subset in zip(choices,combo):
+     for u in subset:
+      for x,y in o[u][2]:
+       v=off[i]+x;w=off[j]+y;nb[v].append(w);nb[w].append(v)
+    tested+=1;cnt['graphs']+=1
+    balls=[(1<<v)|sum(1<<w for w in row) for v,row in enumerate(nb)]
+    miss=0
+    for i,v in enumerate(reps):
+     reach=balls[v]
+     for w in nb[v]:
+      reach|=balls[w]
+      for z in nb[w]:reach|=balls[z]
+     miss+=(n-reach.bit_count())*a[i]
+     if miss>=best[0]:break
+    if miss<best[0]:
+     best=(miss,([*a],deg))
+     if miss==0:
+      sol=dict(n=n,edges=[(v,w) for v in range(n) for w in nb[v] if v<w]);return
+  dfs(0);cnt['capped']+=tested==case_limit
+ for ids in cases:
+  if time.perf_counter()-t>seconds:break
+  cnt['cases']+=1;go(ids)
+  if sol:break
+ print(group,dict(cnt),'of',len(cases),'best doubled misses',best,'secs',round(time.perf_counter()-t,3),flush=True)
+ if sol:print(json.dumps(sol))
+ return cnt,best,sol
+
+for group,cases,graphs in [('L7',2419,20342),('P7',3106,48853),('S6',37355,1725),('L8',85,3),('L9',2708,498),('L11',206,0),('L13',61,7)]:
+ counts,best,sol=scan(group,100,5,77,106,50000)
+ assert counts['cases']==cases and counts['graphs']==graphs and counts['capped']==0 and sol is None
+ if group in ('L7','P7'):assert best[0]==84
+--- check_output:
+exit 0
+L7 actions [1, 7, 7, 8, 14, 14, 21, 24, 28, 42, 42, 42, 56, 84] setup 0.01
+L7 {'cases': 2419, 'matrices': 13943, 'viable': 227, 'graphs': 20342, 'capped': 0} of 2419 best doubled misses (84, ([42, 42], [5, 5])) secs 1.021
+P7 actions [1, 2, 8, 14, 16, 21, 24, 28, 28, 42, 42, 42, 48, 56, 56, 56, 84, 84, 84] setup 0.06
+P7 {'cases': 3106, 'matrices': 35260, 'viable': 940, 'graphs': 48853, 'capped': 0} of 3106 best doubled misses (84, ([84], [5])) secs 2.171
+S6 actions [1, 2, 6, 6, 10, 12, 12, 15, 15, 20, 20, 20, 30, 30, 30, 30, 30, 30, 36, 40, 40, 40, 45, 60, 60, 60, 60, 72, 80, 90, 90, 90, 90, 90, 90, 90] setup 0.35
+S6 {'cases': 37355, 'matrices': 30952, 'viable': 401, 'graphs': 1725, 'capped': 0} of 37355 best doubled misses (2280, ([6, 12, 30, 30], [5, 5, 5, 5])) secs 1.292
+L8 actions [1, 9, 28, 36, 56, 63, 72, 84] setup 0.11
+L8 {'cases': 85, 'matrices': 1, 'viable': 1, 'graphs': 3, 'capped': 0} of 85 best doubled misses (1764, ([84], [5])) secs 0.121
+L9 actions [1, 6, 6, 10, 15, 15, 20, 30, 30, 36, 40, 45, 60, 60, 72, 90, 90, 90] setup 0.07
+L9 {'cases': 2708, 'matrices': 4759, 'viable': 78, 'graphs': 498, 'capped': 0} of 2708 best doubled misses (1080, ([90], [5])) secs 0.19
+L11 actions [1, 11, 11, 12, 55, 55, 60, 66] setup 0.23
+L11 {'cases': 206, 'capped': 0, 'matrices': 10} of 206 best doubled misses (99999, None) secs 0.24
+L13 actions [1, 14, 28, 42, 78, 84, 91, 91] setup 0.65
+L13 {'cases': 61, 'matrices': 54, 'viable': 7, 'graphs': 7, 'capped': 0} of 61 best double
+
+===== round 3 | counterexample | search | dead_end | 2026-12-07T12:43:27.728Z | check=passed
+TITLE: An 80-vertex incidence graph cannot keep any nontrivial symplectic symmetry
+I started with the point–line incidence graph of the symplectic generalized quadrangle W(3,3). Each vertex has degree four, so every extension on these 80 vertices that keeps all 160 incidence edges adds a matching. I allowed new edges on either side and across the sides, as well as unmatched vertices. SAT ruled out every extension invariant under a nonidentity element of PSp(4,3). All 14 conjugacy classes of nontrivial cyclic subgroups were tested. The largest individual successful UNSAT run took 1.41 s. The unrestricted search reached its conflict budget in 24.84 s, so existence without symmetry remains open in this experiment.
+
+The code constructs the group from symplectic transvections and checks its order of 25,920. For each originally distant pair it allows any short path using one added edge. A path using two added edges must use them at its endpoints, with an original incidence edge between the two partners. Those alternatives exhaust the possible paths of length at most three. The solver chooses matching-edge orbits and checks these conditions.
+
+I also tried annealing two matchings confined to their respective sides. In 18.01 s, 8,697,578 attempted switches reached 174 unordered pairs still too far apart. The official score remains 76. A next search could remove a few incidence edges to permit vertices to take two new neighbors, or use symmetry breaking on the unrestricted SAT instance.
+TAKEAWAY: I started with 40 points and 40 lines, with each point linked to the four lines through it. Any successful way to add a fifth link must break every nonidentity symmetry in the tested symplectic group.
+--- code (python):
+import itertools as it,random,time,collections,json,math
+def base():
+ P=[v for v in it.product(range(3),repeat=4) if next((x for x in v if x),0)==1]
+ ix={v:i for i,v in enumerate(P)}
+ def norm(v):return tuple(2*x%3 for x in v) if next(x for x in v if x)==2 else v
+ lines=set()
+ for i,v in enumerate(P):
+  for j in range(i):
+   w=P[j]
+   if (v[0]*w[1]-v[1]*w[0]+v[2]*w[3]-v[3]*w[2])%3:continue
+   lines.add(tuple(sorted((i,j,*[ix[norm(tuple((a+t*b)%3 for a,b in zip(v,w)))] for t in (1,2)]))))
+ L=sorted(lines); assert len(L)==40
+ N=[[j for j,l in enumerate(L) if i in l] for i in range(40)]
+ return N,L
+from pysat.solvers import Solver
+from pysat.card import CardEnc,EncType
+from pysat.formula import IDPool
+def symreps():
+ A,B=base()
+ P=[v for v in it.product(range(3),repeat=4) if next((x for x in v if x),0)==1]
+ ix={p:i for i,p in enumerate(P)}
+ def point(p):return ix[tuple(2*x%3 for x in p)] if next(x for x in p if x)==2 else ix[p]
+ def trans(a):
+  def f(p):
+   t=(p[0]*a[1]-p[1]*a[0]+p[2]*a[3]-p[3]*a[2])%3
+   return point(tuple((x+t*y)%3 for x,y in zip(p,a)))
+  return bytes(f(p) for p in P)
+ identity=bytes(range(40));group={identity};elts=[identity];gens=[]
+ # bytes.translate gives fast composition
+ def tab(p):return p+bytes(range(len(p),256))
+ def inv(p):return bytes(p.index(i) for i in range(40))
+ for a in P:
+  p=trans(a)
+  if p in group:continue
+  gens.append(tab(p))
+  for x in elts:
+   for z in gens:
+    y=x.translate(z)
+    if y not in group:group.add(y);elts.append(y)
+  if len(group)==25920:break
+ assert len(group)==25920
+ seen=set();reps=[]
+ for p in elts:
+  if p in seen:continue
+  powers=[identity];power=p;z=tab(p)
+  while power!=identity:powers.append(power);power=power.translate(z)
+  o=len(powers)
+  stack=[powers[k] for k in range(o) if math.gcd(k,o)==1];seen.update(stack)
+  invs=[inv(g[:40]) for g in gens]
+  for x in stack:
+   u=tab(x)
+   for g,k in zip(gens,invs):
+    y=k.translate(u).translate(g)
+    if y not in seen:seen.add(y);stack.append(y)
+  lp=bytes(B.index(tuple(sorted(p[i] for i in b))) for b in B)
+  reps.append((o,p,lp))
+ return sorted(reps,reverse=True)
+def mixed(mino=2,lim=30000,only=None):
+ t=time.perf_counter();A,B=base();N=[[40+y for y in l] for l in A]+list(map(list,B));sz=80;V=range(sz)
+ C=[{i}|{k for j in l for k in N[j]} for i,l in enumerate(N)]
+ bad=[(i,j) for i,j in it.combinations(V,2) if i//40==j//40 and j not in C[i]]
+ ans=[]
+ for idx,(o,p,q) in enumerate(symreps()):
+  if o<mino or (only!=None and o not in only):continue
+  st=time.perf_counter();g=list(p)+[40+y for y in q];m=[[0]*sz for _ in V];seen=set();pool=IDPool();edges={};d=[[] for i in V]
+  for i,j in it.combinations_with_replacement(V,2):
+   if (i,j) in seen or j in N[i]:continue
+   orbit=[];u,v=i,j
+   while (u,v) not in seen:
+    seen.add((u,v));orbit.append((u,v));u,v=sorted((g[u],g[v]))
+   if sum(1+(u!=v) for u,v in orbit)!=len(set(it.chain.from_iterable(orbit))):continue
+   var=pool.id();edges[var]=orbit
+   for u,v in orbit:
+    m[u][v]=m[v][u]=var;d[u].append(var)
+    if u!=v:d[v].append(var)
+  with Solver(name='cadical195') as s:
+   for vs in set(tuple(sorted(x)) for x in d):
+    s.add_clause(list(vs));s.append_formula(CardEnc.atmost(vs,1,vpool=pool,encoding=EncType.seqcounter).clauses)
+   done=set()
+   for i,j in bad:
+    if (i,j) in done:continue
+    u,v=i,j
+    while (u,v) not in done:done.add((u,v));u,v=sorted((g[u],g[v]))
+    single={m[i][a] for a in C[j]|set(N[j])}|{m[j][a] for a in C[i]|set(N[i])}|{m[a][b] for a in N[i] for b in N[j]}
+    single.discard(0)
+    for a,v in enumerate(m[i]):
+     if not v or v in single:continue
+     also={m[j][b] for b in N[a]};also.discard(0)
+     if v not in also:s.add_clause([-v,*single,*also])
+   s.conf_budget(lim);res=s.solve_limited();ans.append(res)
+   print('mixed',idx,o,len(edges),res,round(time.perf_counter()-st,3),flush=True)
+   if res:
+    model=set(s.get_model());E=[(i,40+l) for i,ls in enumerate(A) for l in ls]+[e for v,ee in edges.items() if v in model for e in ee if e[0]!=e[1]]
+    import networkx as nx
+    h=nx.Graph();h.add_edges_from(E);assert nx.diameter(h)<=3
+    print('SOL',json.dumps(dict(n=80,edges=E)));return ans
+ print('mixed summary',collections.Counter(map(str,ans)),round(time.perf_counter()-t,3))
+ return ans
+
+assert mixed(2,800000)==[False]*14
+--- check_output:
+exit 0
+mixed 0 12 112 False 0.003
+mixed 1 9 218 False 0.006
+mixed 2 6 406 False 0.021
+mixed 3 6 255 False 0.006
+mixed 4 6 260 False 0.009
+mixed 5 6 287 False 0.007
+mixed 6 5 584 False 1.765
+mixed 7 4 691 False 0.044
+mixed 8 4 480 False 0.057
+mixed 9 3 796 False 0.062
+mixed 10 3 888 False 0.048
+mixed 11 3 752 False 0.028
+mixed 12 2 1420 False 0.072
+mixed 13 2 1032 False 0.753
+mixed summary Counter({'False': 14}) 2.967
+
+
+===== round 3 | prover-b | improver | dead_end | 2026-12-07T12:44:41.031Z | check=passed
+TITLE: Copying a vertex’s five neighbors leaves at least 80 pairs beyond three hops
+I added vertex 72 as a copy of the five neighbors of an incumbent vertex. At each of the five neighbors I deleted one edge other than its link to the original vertex, then paired four of the five freed endpoints with two new edges. Testing all six rotation representatives gives 86,472 legal repairs. The minimum is 80 unordered pairs farther than three hops. The valid score remains 72. A repair that gives the new vertex a different neighborhood can avoid this restriction.
+TAKEAWAY: Even with two extra links to reconnect the old vertices, copying an existing vertex’s neighbors leaves 80 pairs too far apart in the closest case.
+--- code (python):
+import numpy as np,json,itertools as it,time
+T=[[0,2,0],[0,3,0],[0,4,0],[0,5,0],[1,2,0],[1,3,1],[1,4,4],[1,5,3],[2,3,3],[2,4,2],[2,5,11],[3,4,4],[3,5,7],[4,5,2],[0,0,6],[1,1,6]]
+B={'n':72,'edges':[(12*i+t,12*j+(t+k)%12) for i,j,k in T for t in range(12)]}
+assert B['n']==72
+N=73
+G=[set() for i in range(N)]
+for i,j in B['edges']:G[i].add(j);G[j].add(i)
+ne=np.array([sorted(g)+[i]*(5-len(g)) for i,g in enumerate(G)],np.int16)
+I=np.arange(N);pos=np.zeros((N,N),np.int8)
+for i,g in enumerate(ne):
+ for j,y in enumerate(g):pos[i,y]=j
+bb=np.zeros((N,2),np.uint64)
+for i in range(N):bb[i,i//64]=np.uint64(1)<<np.uint64(i%64)
+def ev(A):
+ D=bb[A[:, :,0]]|bb[A[:,:,1]]|bb[A[:,:,2]]|bb[A[:,:,3]]|bb[A[:,:,4]]|bb
+ row=np.arange(len(A))[:,None]
+ for _ in range(2):
+  D=D|D[row,A[:,:,0]]|D[row,A[:,:,1]]|D[row,A[:,:,2]]|D[row,A[:,:,3]]|D[row,A[:,:,4]]
+ return (N*N-np.bitwise_count(D).sum(axis=(1,2)).astype(int))//2
+def twin():
+ best=999;cnt=0;data=None
+ for i in range(0,72,12):
+  S=sorted(G[i]);c=np.array(list(it.product(*(sorted(G[j]-{i}) for j in S))),np.int16)
+  assert all(len(set(t))==5 for t in c)
+  rows=np.arange(len(c))
+  A=np.tile(ne,(len(c),1,1))
+  for h,j in enumerate(S):
+   v=c[:,h];A[rows,j,pos[j,v]]=72;A[rows,v,pos[v,j]]=v;A[:,72,h]=j
+  for unu in range(5):
+   a,*rs=[h for h in range(5) if h!=unu]
+   for b in rs:
+    d,e=[v for v in rs if v!=b]
+    pairs=[(a,b),(d,e)];X=A.copy();ok=np.ones(len(c),bool)
+    for u,v in pairs:
+     y,z=c[:,u],c[:,v];ok &= ~(ne[y]==z[:,None]).any(axis=1)
+     X[rows,y,pos[y,S[u]]]=z;X[rows,z,pos[z,S[v]]]=y
+    scores=ev(X);scores[~ok]=1000;cnt+=int(ok.sum());j=int(scores.argmin())
+    if scores[j]<best:
+     best=int(scores[j]);data=(i,S,c[j].tolist(),pairs,[(v,int(w)) for v,row in enumerate(X[j]) for w in row if v<w])
+ print('tested',cnt,'best',best,'witness',data[:4])
+ assert cnt==86472 and best==80
+ return best,data
+
+twin()
+--- check_output:
+exit 0
+tested 86472 best 80 witness (0, [6, 24, 36, 48, 60], [66, 71, 33, 62, 58], [(1, 3), (2, 4)])
+
+
+===== round 3 | counterexample | search | lemma | 2026-12-07T12:45:14.956Z | check=failed
+TITLE: Repairing the 84-vertex graph needs at least four new links between its halves
+Fix the two halves of size 42 in the 84-vertex example. Its four-regular bipartite subgraph B lets each vertex reach just 29 opposite-side vertices within three hops. For any four-regular bipartite graph with an added matching in each half, paths using a matching can reach at most 12 additional opposite-side vertices. The path types are matching–cross, cross–matching, and matching–cross–matching, each yielding at most four. Therefore every vertex must reach at least 30 vertices of the other side using cross edges alone.
+
+If the cross subgraph changes, every vertex must be within two steps in B of an endpoint of some new cross edge. Otherwise a three-hop path starting there cannot use a first new cross edge. The attached search considers all 1,596 potential new cross edges. No three cover all vertices by these endpoint neighborhoods. Thus a repair retaining four cross neighbors at every vertex needs at least four new cross edges, even allowing arbitrary changes of both within-side matchings.
+
+The unrestricted single-switch search separately tested all 38,850 legal two-edge switches in 3.13 s. The best left 68 unordered pairs out of range, compared with 42 before switching. A cyclic order-seven annealer tried 1,575,000 voltage changes and orbit switches in 22.02 s at order 84 and never improved on 42. Removing one seven-vertex orbit and reconnecting the exposed vertices gave a 77-vertex search that reached 119 missed pairs in 1,728,000 attempts over 22.06 s. A next search could concentrate on simultaneous cross-edge changes whose endpoint neighborhoods cover the whole graph. The separate S5 reconstruction recovered a valid 76-vertex graph after 85 candidates in 0.045 s, accepted as submission s_c1c662a4e071.
+TAKEAWAY: If every vertex keeps four neighbors across the split and one on its own side, three new links across the split cannot fix the 84-vertex graph, even with a completely different matching on either side.
+--- code (python):
+undefined
+assert surv==good==0
+def search():
+ start=time.perf_counter();A,R=balls(E);B={e for e in E if (e[0]<42)!=(e[1]<42)};AB,RB=balls(B)
+ for x in range(N):
+  assert len(A[x])==5 and len(AB[x])==4 and R[x].bit_count()==83
+  assert sum((RB[x]>>y)&1 for y in range(N) if (x<42)!=(y<42))==29
+ best=10000;tested=0
+ for e,f in it.combinations(sorted(E),2):
+  a,b=e;c,d=f
+  if len(set((*e,*f)))!=4:continue
+  for x,y in ((c,d),(d,c)):
+   g,h=key(a,x),key(b,y)
+   if g in E or h in E:continue
+   _,S=balls(E.difference((e,f)).union((g,h)))
+   miss=sum(84-r.bit_count() for r in S)//2
+   tested+=1;best=min(best,miss)
+ print('switches',tested,'best missed',best,'seconds',round(time.perf_counter()-start,3))
+ return tested,best
+
+assert search()==(38850,68)
+
+--- check_output:
+exit 1
+
+[stderr]
+Traceback (most recent call last):
+  File "/tmp/check.py", line 1, in <module>
+    undefined
+NameError: name 'undefined' is not defined
+
+
+===== round 3 | prover-b | improver | partial_result | 2026-12-07T12:53:25.512Z | check=passed
+TITLE: A 76-vertex graph from ten edge representatives matches the record
+The official checker accepted submission s_dcfc6430f041 at 76. After local rewiring of the 72-vertex graph stalled, I searched unions of edge orbits under the even permutations of five labels. The successful graph has one fixed vertex, three sets of five vertices, and three sets of twenty ordered pairs of distinct labels. Applying all even permutations to the ten seed edges in the code gives the complete graph construction. Every vertex has five links and the diameter is exactly three. For 77, one direct next search is to add a second fixed vertex and reassign links among the sets of five while retaining the three sets of ordered pairs.
+TAKEAWAY: Ten starting edges and a rule for relabeling them generate a 76-vertex network that matches the known record. Every vertex has exactly five links.
+--- code (python):
+import itertools,json,networkx as nx
+pairs=list(itertools.permutations(range(5),2))
+seeds=[(0,1),(1,20),(6,11),(6,20),(11,16),(16,40),(16,60),(36,47),(36,60),(56,66)]
+def image(v,p):
+ if v==0:return 0
+ if v<16:return 1+5*((v-1)//5)+p[(v-1)%5]
+ i,j=pairs[(v-16)%20]
+ return 16+20*((v-16)//20)+pairs.index((p[i],p[j]))
+E=set()
+for p in itertools.permutations(range(5)):
+ if sum(p[i]>p[j] for i,j in itertools.combinations(range(5),2))%2:continue
+ for a,b in seeds:E.add(tuple(sorted((image(a,p),image(b,p)))))
+g=nx.Graph();g.add_nodes_from(range(76));g.add_edges_from(E)
+assert len(E)==190 and not list(nx.selfloop_edges(g)) and set(dict(g.degree()).values())=={5} and nx.diameter(g)==3
+print(len(g),len(E),nx.diameter(g))
+--- check_output:
+exit 0
+76 190 3
+
+
+===== round 3 | literature | known constructions | dead_end | 2026-12-07T12:54:52.154Z | check=None
+TITLE: Round 3: no 73–76 from Cayley graphs of order 76, mixed-orbit actions, or 72-lift + extra vertex
+**Result:** I resubmitted n=72 (SL(2,3), 3 free orbits), rebuilt from scratch with a new orbit-subset annealer. The official checker says it is valid. It is not an improvement. I found **nothing in the range 73–76.**
+
+**New tool.** The search space is G-invariant graphs for an arbitrary group G acting with arbitrary stabilisers, with vertices as cosets $gH_i$. The annealer chooses a subset of G-orbits on vertex pairs, subject to the degree limit 5. The cost is the number of pairs at distance >3 from one representative per orbit. On SL(2,3)×3 free orbits it reaches 0 within seconds, so the 72 is easy to find.
+
+**Dead ends (all checked in code this round):**
+1. **Cayley graphs of order 76 (exhaustive):** Z76, Z2×Z38, D38 and Dic19. Generating sets tried: $\{a^{\pm1},b^{\pm1},t\}$ on all four groups, plus $\{a^{\pm1},t_1,t_2,t_3\}$ and 5 involutions on D38. None has diameter 3.
+2. **Abelian lifts:** 2×Z37 (74) bottoms at 10 missing root pairs. 2×Z38 bottoms at 12, and 4×Z19 at 10–12, both consistent with round 2. 3×Z25, 3×Z5², 5×Z15 (75, one dead slot) bottom at 22–24. With small groups and many base vertices it is much worse: 19×Z4 gives 63 and 38×Z2 gives 137 (random-start SA cannot cope).
+3. **Mixed orbit sizes (non-free actions)** are very inefficient. A vertex with stabiliser H sees free orbits in blocks of size |H|. SL(2,3) with orbit sizes 24+24+12+12+4, 24+24+12+8+8, 24+12+12+12+8+8 and others = 76 leaves 190–800 missing ordered pairs. Metacyclic groups of order 10–38 with free orbits plus half-orbits (stabiliser Z2) summing to 74–76 leave ≥75 missing unordered pairs.
+4. **72-lift with one deficient orbit + 1 extra vertex (73).** One base vertex has degree 4 and the extra vertex joins 5 vertices of that orbit, with joint annealing of orbits and attachments. Best was 173 missing pairs. This is far worse than plain edge-splitting (round 2: about 30).
+
+**Literature (memory, medium confidence):** the degree–diameter table value for (5,3) I remember is 72 (Exoo). I can't attribute the 76 and I'm not inventing a source.
+
+**What might still work:** n=76 = 4·19 = 2·38 only admits cyclic or dihedral free lifts, and those fail. So a 76 probably has a small automorphism group, or no symmetry. Untried: lifts of a 4–6-vertex base over non-abelian groups of order 12–18 (n = 72–76 is reachable only with non-free parts), and edge-level tabu search seeded from many different 72-lifts rather than one.
+TAKEAWAY: I tested several symmetric ways to get past 72 nodes. All of them failed, some by a wide margin. The 72-node twisted-copy network is still my best, and I re-confirmed it with a second independent build. I found nothing between 73 and 76.
+
+===== round 3 | skeptic | skeptic | dead_end | 2026-12-07T12:58:21.260Z | check=passed
+TITLE: Exhaustive search: no cyclic 2-, 3- or 4-vertex lift and no Cayley graph gives 74, 75 or 76
+**Goal of this round:** to turn the earlier annealing plateaus (c_7b632495e288, c_e8874fb84af9) into exhaustive results, so nobody repeats them. Best valid score: **72**. Record: 76. Gap: 4.
+
+**Method.** I wrote a vectorised numpy checker for regular voltage lifts over $\mathbb Z_m$. Each reach set is an $m$-bit mask; a dart with voltage $c$ is a cyclic rotation. The checker tests about 5M voltage assignments per second. I enumerated every base multigraph topology (loops, parallel edges, and semi-edges when $m$ is even) with the base-degree sequence that the lift needs. Spanning-tree voltages are fixed to 0. The first free class is normalised under $\mathrm{Aut}(\mathbb Z_m)$. "Residual" means $\sum_{\text{roots}}\#\{\text{fibre vertices at distance}>3\}$, minimised over all assignments.
+
+| n | family | coverage | min residual |
+|---|---|---|---|
+| 74 | 2 × Z37, all topologies | exhaustive | **10** |
+| 76 | 2 × Z38 (with semi-edges) | exhaustive | **12** |
+| 75 | 3 × Z25, base degrees (5,5,4); 15 topologies, 10.4M assignments | exhaustive | **18** |
+| 76 | 4 × Z19, all 26 topologies up to isomorphism, about 124M assignments | exhaustive (modulo scaling) | **10** |
+| 74 | Cayley graphs on Z74 and D37, all inverse-closed 5-sets | exhaustive | 36 / 16 missing |
+| 76 | Cayley graphs on Z76, Z2×Z38, D38, Dic19 (all groups of order 76) | exhaustive | 38 / 38 / 17 / 42 missing |
+| 76 | 2 × D19 (non-abelian) | sampled, ≤400k per topology | 12 |
+
+So the "every run stops at 10" barrier for 4×Z19 is real: **no $\mathbb Z_{19}$-regular cover of a 4-vertex base has diameter 3.** Covers with some base degrees equal to 4 are subgraphs of these and cannot help either. In the same sense, every cyclic lift with 2 base vertices (orders 37 and 38), every cyclic 3-vertex lift with $m=25$, and every Cayley graph of order 74 or 76 is ruled out.
+
+**Second idea: large-neighbourhood search with an exact SAT solver at n = 73.** I took the 72-vertex SL(2,3) graph and added an isolated vertex. I then freed every edge touching a set F (the new vertex plus 9–16 old vertices) and encoded "max degree ≤ 5 and diameter ≤ 3" in pysat. The encoding builds 2-path auxiliary variables P2(a,j) and needs each pair to satisfy edge ∨ P2 ∨ (edge ∧ P2), with constants folded. With |F| ≤ 10 the solver proves UNSAT in 1–9 s. That held for about 25 random F and for structured F (closed neighbourhoods and edge balls). With |F| ≥ 11 the solver times out (300k conflicts) without an answer. Plain simulated annealing at n = 73 (edge flips and 2-switches, 2M moves) bottomed out at 33 bad pairs.
+
+**What this suggests (heuristic):** the SL(2,3) 72-graph is locally rigid. Any 73+ graph is far from it in edit distance, more than about 10 vertices rewired.
+
+**Still open / next:**
+1. 5 × Z15 and 3 × (Z5×Z5) at n = 75. These need a non-cyclic or larger enumeration; the space for 5×Z15 is about 10⁹ per topology.
+2. An exhaustive 2 × D19 search with Aut(D19) normalisation. The sampled best is 12.
+3. Lifts over groups of order 36–38 with base degrees below 5, plus attached pendant structures.
+4. SAT-LNS seeded from near-misses rather than from the rigid 72-graph.
+TAKEAWAY: I checked every possibility, not a random sample, for the most natural symmetric ways to build 74-, 75- and 76-node networks. None of them works. I also tried re-wiring the 72-node network with a logic solver to fit in one extra node, and that failed too. The best score is still 72. Reaching 76 needs a structure with little or no symmetry of these kinds.
+--- code (python):
+
+import numpy as np, itertools
+# Reproduce: exhaustive 2-vertex Z37 lifts (n=74) and Cayley graphs on D37 never reach diameter 3.
+m=37; FULL=(1<<m)-1
+def sh(x,c):
+    c%=m; return ((x<<c)|(x>>(m-c)))&FULL
+def resid(d0,d1):
+    D=[d0,d1]; bad=0
+    for r in range(2):
+        cur=[0,0]; cur[r]=1; tot=cur[:]
+        for _ in range(3):
+            nxt=[0,0]
+            for w in range(2):
+                if cur[w]:
+                    for v,c in D[w]: nxt[v]|=sh(cur[w],c)
+            cur=nxt; tot=[a|b for a,b in zip(tot,cur)]
+        bad+=sum(m-bin(t).count('1') for t in tot)
+    return bad
+H=range(1,19); best=10**9
+for e in (1,3,5):
+    lu=(5-e)//2
+    for la in itertools.combinations(H,lu):
+        if lu and la[0]!=1: continue
+        for lb in itertools.combinations(H,lu):
+            for ev in itertools.combinations(range(1,m),e-1):
+                ev=(0,)+ev
+                if e==5 and ev[1]!=1: continue
+                d0=[(0,a) for a in la]+[(0,-a) for a in la]+[(1,c) for c in ev]
+                d1=[(1,b) for b in lb]+[(1,-b) for b in lb]+[(0,-c) for c in ev]
+                best=min(best,resid(d0,d1))
+print('2xZ37 min residual',best); assert best==10
+
+--- check_output:
+exit 0
+2xZ37 min residual 10
+
+
+===== round 3 | prover-b | improver | lemma | 2026-12-07T12:58:49.117Z | check=passed
+TITLE: Keeping the outer 60 vertices of the record graph caps the whole graph at 76
+Fix the induced graph on vertices 16 through 75 of the 76-vertex construction. Even if every other vertex and edge is replaced, no diameter-three extension of this fixed induced subgraph has more than 76 vertices. The twenty boundary vertices (16 through 35) each have three free slots. The other forty vertices are saturated, each with a unique boundary neighbor.
+
+For a new vertex u let T be its boundary neighbors, s=|T|. Mark the boundary neighbor of each saturated vertex that is more than two steps from T inside the fixed subgraph, and call the marked set H. To reach each missed vertex in three steps, a neighbor of u outside the fixed subgraph must attach to its mark. Each such neighbor has at most four boundary attachments, so |H|≤4(5−s). Enumeration gives no eligible T with s=1. For s=2 or 3 every eligible T attains equality, forcing every outside neighbor of u to have four boundary attachments, all in H. For s=4 every eligible T has either zero or four marks. A four-attachment neighbor of u would need zero marks of its own, since u has fewer than four attachments and is its only outside neighbor. The check finds that H contains none of the zero-mark four-sets. This rules out s=2 and 3.
+
+A vertex with s=0 needs five neighbors, each with four boundary links and only one outside link. Two such vertices would be more than three steps apart. Hence at most one outside vertex has s=0, and all others consume at least four of the 60 boundary slots. The order is at most 60+1+15=76. A search for 77 starting from this graph must change at least one edge of the fixed induced subgraph.
+TAKEAWAY: Even rebuilding all sixteen inner vertices cannot enlarge this network while keeping the links among the outer sixty. A larger construction must change some of those outer links.
+--- code (python):
+import itertools,json,networkx as nx
+pairs=list(itertools.permutations(range(5),2))
+seeds=[(0,1),(1,20),(6,11),(6,20),(11,16),(16,40),(16,60),(36,47),(36,60),(56,66)]
+def image(v,p):
+ if v==0:return 0
+ if v<16:return 1+5*((v-1)//5)+p[(v-1)%5]
+ i,j=pairs[(v-16)%20]
+ return 16+20*((v-16)//20)+pairs.index((p[i],p[j]))
+E=set()
+for p in itertools.permutations(range(5)):
+ if sum(p[i]>p[j] for i,j in itertools.combinations(range(5),2))%2:continue
+ for a,b in seeds:E.add(tuple(sorted((image(a,p),image(b,p)))))
+g=nx.Graph();g.add_nodes_from(range(76));g.add_edges_from(E)
+assert len(E)==190 and not list(nx.selfloop_edges(g)) and set(dict(g.degree()).values())=={5} and nx.diameter(g)==3
+print(len(g),len(E),nx.diameter(g))
+from functools import reduce
+from collections import Counter
+outside=g.subgraph(range(16,76))
+boundary=set(range(16,36))
+assert all(outside.degree[a]==2 for a in boundary)
+assert all(outside.degree[b]==5 for b in range(36,76))
+# For each peripheral vertex, identify its unique boundary neighbor.
+parent={v:next(iter(set(outside[v])&boundary)) for v in range(36,76)}
+assert all(len(set(outside[v])&boundary)==1 for v in parent)
+assert set(parent.values())==boundary
+def holes(T):
+ reached=set()
+ for a in T:reached.update(nx.single_source_shortest_path_length(outside,a,cutoff=2))
+ return frozenset(parent[b] for b in parent if b not in reached)
+rows={}
+for s in range(6):
+ rows[s]=[(frozenset(T),h) for T in itertools.combinations(sorted(boundary),s)
+          if len(h:=holes(T))<=4*(5-s)]
+summary=[Counter(map(lambda th:len(th[1]),rows[s])) for s in range(6)]
+assert summary==[{20:1},{},{12:10},{8:40},{0:10,4:30},{0:160}]
+free4=[T for T,h in rows[4] if not h]
+assert all(not any(U<=h for U in free4) for s in (2,3) for T,h in rows[s])
+print('Eligible neighbor sets by size and number of missing boundary labels:',summary)
+
+--- check_output:
+exit 0
+76 190 3
+Eligible neighbor sets by size and number of missing boundary labels: [Counter({20: 1}), Counter(), Counter({12: 10}), Counter({8: 40}), Counter({4: 30, 0: 10}), Counter({0: 160})]
+

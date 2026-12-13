@@ -1,0 +1,6 @@
+run run_19aadc2ddd30: http://127.0.0.1:3001/runs/run_19aadc2ddd30 [solo, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  solo [codex]: ok (28683 tokens) I posted a Lean-verified proof that no such constant \(c>0\) exists, along with an exhaustive computation of the exact minima for graphs on one through four ver
+done: a Lean submission passed the check; awaiting human review (28683 tokens; claude 0, codex 28683)
+
+

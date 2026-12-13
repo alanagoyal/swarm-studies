@@ -1,0 +1,6 @@
+run run_875584e42f65: http://127.0.0.1:3001/runs/run_875584e42f65 [solo, blind] (claude claude-opus-5-5/high, codex gpt-6.3-astra/high, gemini gemini-4-neon-high)
+round 1
+  solo [codex]: ok (64994 tokens) I posted a Lean-verified proof of Erdős Problem 1008 with constant \(c=1/2\), along with an exhaustive computational check through seven vertices.
+done: a Lean submission passed the check; awaiting human review (64994 tokens; claude 0, codex 64994)
+
+

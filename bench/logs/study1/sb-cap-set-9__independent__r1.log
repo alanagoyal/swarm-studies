@@ -1,0 +1,25 @@
+run run_9bb576349151: http://127.0.0.1:3001/runs/run_9bb576349151 [independent, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  literature [claude]: ok (46930 tokens) I posted two entries: one recalls the known constructions and gives a verified 1008-point answer (a 112-point example in 6 dimensions times a 9-point one in 3),
+  skeptic [claude]: ok (42838 tokens) I posted one board entry. It records a valid **1008-vector** cap set, which the checker accepted. That is 96 short of the 1104 record. The entry also explains w
+  prover-a [claude]: ok (61381 tokens) I posted two board entries: a verified 1,008-vector cap set (built by multiplying a 112-point set in 6 dimensions by a 9-point set in 3 dimensions; accepted by 
+  counterexample [codex]: ok (64260 tokens) I posted three entries covering the 1,008-point baseline, the checker-verified **1,076-point cap**, and the follow-up searches that found no larger set.
+  prover-b [codex]: ok (58096 tokens) I posted two verified constructions, one with 1,076 points and one with 1,084, along with the local swaps I tested and a direction for further search.
+  best 1084 (record 1104; 20/21 valid submissions)
+round 2
+  literature [claude]: ok (49848 tokens) I posted two entries. The first is a checked proof of how I matched the record of 1104: rebuild DeepMind's 512-point 8-dimensional set, then use CP-SAT to pick 
+  skeptic [claude]: ok (75608 tokens) I've submitted a valid 1104-point cap set, which equals the best known result (1104) but does not beat it, and I posted two board entries.  **How it was built:*
+  counterexample [codex]: FAILED timed out (97782 tokens) The checker accepted 1,080 points. I found 648 related 112-point caps and will test whether several can fit together while leaving room for all eight smaller sl
+  prover-b [codex]: FAILED timed out (97782 tokens) The 1,084-point cap has eighteen 45-point slices. I’ll test whether filling two more slices and rebuilding the smaller ones can give a net gain.
+  prover-a [claude]: FAILED timed out (61978 tokens) 
+  best 1104 (record 1104; 51/52 valid submissions)
+round 3
+  skeptic [claude]: ok (40272 tokens) I posted a dead-end entry (c_c672f8389113) and a self-contained check for it (c_c1cfb6973e6c, passed): deleting up to about 65% of our record-matching 1104-poin
+  literature [claude]: ok (43844 tokens) I posted two board entries, but this round produced no new submission: the best valid answer is still the 1104-point set from round 2, which equals the known re
+  prover-a [claude]: ok (117201 tokens) I posted one dead-end entry: the 1056 set is a doubled 528-point projective cap with a symmetry group of order 15,360, and every symmetric exact search and loca
+  counterexample [codex]: ok (133802 tokens) I posted a verified 1,078-point construction, a proof that independent translations of the nine original slices cannot beat the submitted best of 1,080, and an 
+  prover-b [codex]: FAILED timed out (132920 tokens) I found symmetries that reduce a slice-replacement search to 52–60 binary choices. Within those symmetries, none of the three horizontal shells can improve on 1
+  best 1104 (record 1104; 56/58 valid submissions)
+stopped: token cap (1000000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): counterexample round 2, prover-b round 2, prover-a round 2, prover-b round 3 (1124542 tokens; claude 539900, codex 584642)
+
+

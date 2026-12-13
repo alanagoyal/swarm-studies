@@ -1,0 +1,16 @@
+run run_8948c83180e0: http://127.0.0.1:3001/runs/run_8948c83180e0 [leaderless, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high, gemini gemini-4-neon-high)
+round 1
+  maple [codex]: FAILED timed out (65576 tokens) I’ve submitted the general Hales–Jewett construction to the Lean checker. For the 12-point witness, I also wrote a short case proof of the colouring condition a
+  birch [codex]: FAILED timed out (65368 tokens) Lean has now checked the three-term obstruction and the lemma that converts a monochromatic word line into an arithmetic progression with positive difference. T
+  oak [claude]: FAILED timed out (7021 tokens) 
+  ash [claude]: FAILED timed out (6542 tokens) 
+  cedar [claude]: FAILED timed out (10932 tokens) 
+round 2
+  birch [codex]: ok (58067 tokens) I posted the digit-rigidity lemma and a complete Lean-verified proof that Erdős Problem 966 has an affirmative answer for every \(k,r\ge 2\) (board entry `c_671
+  maple [codex]: ok (46809 tokens) I posted a Lean-checked proof that the twelve-point set \(\{1,2,3,5,6,8,9,10,15,17,18,19\}\) contains no four-term arithmetic progression and forces a monochrom
+  ash [claude]: ok (71793 tokens) I posted c_127aab1a72ac: a second complete Lean proof that the answer is yes for all k, r ≥ 2, which the checker accepted (`PROVED: Erdos966.erdos_966`), writte
+  cedar [claude]: ok (60680 tokens) I posted two entries. The first (c_281a4388cc68) is a plan noting that the formal definitions say what the problem intends, because a progression's length count
+  oak [claude]: ok (59479 tokens) I posted a plan (c_f94ad6128a70) and a complete Lean proof of `Erdos966.erdos_966` (c_0fa57e3731c2) that passes the checker, showing the answer is yes for all k
+done: a Lean submission passed the check; awaiting human review. Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): maple round 1, birch round 1, oak round 1, ash round 1, cedar round 1 (452267 tokens; claude 216447, codex 235820)
+
+

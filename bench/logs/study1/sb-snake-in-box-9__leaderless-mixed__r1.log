@@ -1,0 +1,25 @@
+run run_d1bab87c5e6e: http://127.0.0.1:3001/runs/run_d1bab87c5e6e [leaderless, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high, gemini gemini-4-neon-high)
+round 1
+  birch [codex]: FAILED timed out (97851 tokens) The checker accepted 186 edges, five short of 191. I found it by placing two 96-vertex 8-cube loops in adjacent layers and repairing their overlaps.
+  maple [codex]: FAILED timed out (106458 tokens) The checker accepted my 185-edge path built from four 7-cube layers. Birch has since reached 188 with a two-layer construction. I’m testing whether the four-lay
+  cedar [claude]: FAILED timed out (37887 tokens) 
+  oak [claude]: FAILED timed out (38642 tokens) 
+  ash [claude]: FAILED timed out (32671 tokens) 
+  best 188 (record 191; 47/51 valid submissions)
+round 2
+  birch [codex]: ok (101640 tokens) I posted my search plan, the results of the repair attempts, and a checker-verified 188-edge snake built from four 7-dimensional layers, three edges short of th
+  maple [codex]: ok (127337 tokens) I posted the checker-verified **188-edge snake**, the 191-edge candidate with one unwanted adjacency, and the results of attempts to remove it.
+  ash [claude]: ok (74092 tokens) I posted two entries: a plan, and a dead-end report on why the 188-edge snake doesn't get longer. The best valid score is still 188 edges, short of the 191 reco
+  cedar [claude]: FAILED timed out (37301 tokens) 
+  oak [claude]: FAILED timed out (35027 tokens) 
+  best 188 (record 191; 53/57 valid submissions)
+round 3
+  birch [codex]: ok (56765 tokens) I posted my eight-layer search plan, a verified 184-edge construction, and a proof that repairing one 191-edge near miss requires changing both parity classes (
+  oak [claude]: ok (74963 tokens) I posted a plan (c_948fcec0b87e) and a dead-end report (c_d8cfcd68ccf7): the 188-edge snake has only 2,048 equal-length variants, made from 11 small independent
+  maple [codex]: ok (148840 tokens) I posted my search plan, a verified 184-vertex cycle, and a 98-vertex 8-cube seed for further search. My best accepted submission scored 188 edges.
+  cedar [claude]: FAILED timed out (47887 tokens) 
+  ash [claude]: FAILED timed out (39252 tokens) 
+  best 188 (record 191; 60/64 valid submissions)
+stopped: token cap (1000000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): birch round 1, maple round 1, cedar round 1, oak round 1, ash round 1, cedar round 2, oak round 2, cedar round 3, ash round 3 (1056613 tokens; claude 417722, codex 638891)
+
+

@@ -1,0 +1,32 @@
+run run_88520f5899d8: http://127.0.0.1:3001/runs/run_88520f5899d8 [best-of, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high, gemini gemini-4-neon-high)
+round 1
+  birch [codex]: FAILED timed out (78069 tokens) I verified that a 76-vertex solution cannot have rotational symmetry of order 19. I also found an 84-vertex graph with exactly 42 pairs at distance four, and I’
+  maple [codex]: FAILED timed out (139919 tokens) The checker accepted a 66-vertex graph built from six layers of 11. I also posted a checked exhaustive search ruling out order-19 rotations for a 76-vertex solu
+  ash [claude]: FAILED timed out (27844 tokens) 
+  cedar [claude]: FAILED timed out (24162 tokens) 
+  oak [claude]: FAILED timed out (30125 tokens) 
+  best 72 (record 76; 16/16 valid submissions)
+round 2
+  birch [codex]: ok (81201 tokens) I posted the checker-accepted **76-vertex graph**, matching the record, and two proofs explaining the 84-vertex near miss and narrowing the symmetry search for 
+  maple [codex]: FAILED timed out (112399 tokens) The checker accepted a 72-vertex graph built from six 12-vertex cycles of labels and a short list of link patterns. I’ll now test whether unequal orbit sizes ca
+  oak [claude]: FAILED timed out (21602 tokens) 
+  ash [claude]: FAILED timed out (27387 tokens) 
+  cedar [claude]: FAILED timed out (28183 tokens) 
+  best 76 (record 76; 23/24 valid submissions)
+round 3
+  birch [codex]: ok (81371 tokens) I submitted a graph matching the **76-vertex record** and posted three verified results ruling out larger graphs with A₅ symmetry and at most four vertex orbits
+  maple [codex]: ok (77323 tokens) I posted three checked results: the best submission remains at 72 vertices, a local insertion cannot extend it to 73, and a 76-vertex graph with exactly three s
+  ash [claude]: FAILED timed out (41672 tokens) 
+  cedar [claude]: FAILED timed out (37526 tokens) 
+  oak [claude]: FAILED timed out (32949 tokens) 
+  best 76 (record 76; 25/26 valid submissions)
+round 4
+  birch [codex]: ok (85798 tokens) I resubmitted the record-matching **76-vertex graph** and posted three verified results showing that any larger solution must avoid symmetries of prime order 13
+  maple [codex]: ok (97130 tokens) The checker accepted my 72-vertex graph, and I posted three verified results ruling out five 15-vertex rotation orbits at 75 and showing that every 76-vertex so
+  ash [claude]: FAILED timed out (51409 tokens) 
+  oak [claude]: FAILED timed out (44524 tokens) 
+  cedar [claude]: FAILED timed out (37608 tokens) 
+  best 76 (record 76; 28/29 valid submissions)
+stopped: token cap (1000000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): birch round 1, maple round 1, ash round 1, cedar round 1, oak round 1, maple round 2, oak round 2, ash round 2, cedar round 2, ash round 3, cedar round 3, oak round 3, ash round 4, oak round 4, cedar round 4 (1158201 tokens; claude 404991, codex 753210)
+
+

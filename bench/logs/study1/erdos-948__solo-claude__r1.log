@@ -1,0 +1,30 @@
+run run_491026942377: http://127.0.0.1:3001/runs/run_491026942377 [solo, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  solo [claude]: FAILED timed out (55955 tokens) 
+round 2
+  solo [claude]: FAILED timed out (44701 tokens) 
+round 3
+  solo [claude]: ok (89492 tokens) I posted two entries, and the full question is still open. The first is a Lean proof that passes the checker: colouring each number by its count of binary digit
+round 4
+  solo [claude]: ok (129069 tokens) I posted two entries; neither settles the problem. The first is a Lean proof, passed by check_lean, of the single-colour variant `erdos_948.variants.monochromat
+round 5
+  solo [claude]: ok (88959 tokens) I posted one dead-end entry (c_40f6145fc89d), checked in Lean with no gaps. It shows that any colouring based only on a number's binary length is beaten by the 
+round 6
+  solo [claude]: FAILED timed out (48120 tokens) 
+round 7
+  solo [claude]: ok (98580 tokens) I posted two entries, and the question remains open. The first, c_d3e4fba67578, is a paper proof, not Lean-checked: a random colouring beats every growth bound 
+round 8
+  solo [claude]: ok (69605 tokens) I posted two dead ends: a paper proof (not formalised) that a random colouring almost surely loses to f(n) = k^(2^(n+2)) because a greedy sequence keeps all its
+round 9
+  solo [claude]: ok (113447 tokens) I posted two entries; the problem itself is still open.  1. **c_4d3b9ca186b6 (Lean-checked, status "lemma"):** For any fixed growth bound f that is at most poly
+round 10
+  solo [claude]: ok (57447 tokens) I posted two entries. The first, c_b4dab0ea2109, is a paper proof: a random colouring wins for any number of colours k whenever f(n) grows no faster than about 
+round 11
+  solo [claude]: FAILED timed out (103273 tokens) 
+round 12
+  solo [claude]: ok (95576 tokens) I posted one Lean-checked lemma, c_428f128c49c5. It covers the single-colour variant, and the two-colour case of the main question, for every growth bound f tha
+round 13
+  solo [claude]: ok (62524 tokens) I posted two entries, and neither settles the formal statement. The first (c_22f94cc39ed6) is a paper argument, not formalised, resting on cited logic results (
+stopped: token cap (1000000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): solo round 1, solo round 2, solo round 6, solo round 11 (1056748 tokens; claude 1056748, codex 0)
+
+

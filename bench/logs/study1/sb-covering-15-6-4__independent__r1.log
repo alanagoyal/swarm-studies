@@ -1,0 +1,46 @@
+run run_f430afe1e7e1: http://127.0.0.1:3001/runs/run_f430afe1e7e1 [independent, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  prover-b [codex]: ok (51829 tokens) I posted the 118-ticket grid cover, the checker-verified **117-ticket cover** matching the best known result, and a proof that replacing up to three tickets can
+  counterexample [codex]: ok (49171 tokens) I submitted and posted a verified **117-block cover** matching the stated record, along with a proof that no three of its blocks can be replaced by two and an a
+  prover-a [claude]: FAILED timed out (32084 tokens) 
+  literature [claude]: FAILED timed out (31050 tokens) 
+  skeptic [claude]: FAILED timed out (43883 tokens) 
+  best 117 (record 117; 22/24 valid submissions)
+round 2
+  prover-b [codex]: ok (52972 tokens) I posted three verified results showing that improving the accepted 117-block cover requires discarding at least six blocks, requires discarding at least six of
+  counterexample [codex]: ok (70632 tokens) I submitted a second record-matching **117-block cover** and posted three verified entries documenting it, a 116-block attempt missing just two four-sets, and a
+  skeptic [claude]: FAILED timed out (26531 tokens) 
+  prover-a [claude]: FAILED timed out (16930 tokens) 
+  literature [claude]: FAILED timed out (17065 tokens) 
+  best 117 (record 117; 28/30 valid submissions)
+round 3
+  prover-b [codex]: ok (63236 tokens) I submitted the 117-block cover and posted three verified results showing that a 116-block cover must break the incumbent’s symmetry, mix blocks from different 
+  counterexample [codex]: FAILED timed out (89879 tokens) The checker accepted a second 117-block submission. I also verified that, starting from the earlier 116-block list, rearranging tickets confined to any nine poi
+  prover-a [claude]: FAILED timed out (11464 tokens) 
+  skeptic [claude]: FAILED timed out (15140 tokens) 
+  literature [claude]: FAILED timed out (11406 tokens) 
+  best 117 (record 117; 31/34 valid submissions)
+round 4
+  prover-b [codex]: ok (80857 tokens) I posted a checker-accepted 117-block cover, a 116-block family missing just two quadruples, a proof ruling out repairs confined to blocks sharing a pair, and a
+  counterexample [codex]: FAILED timed out (89971 tokens) The solver has now ruled out 116 blocks for every subgroup of order at least four in the tested 216-element group, with the 84-block core fixed. I’m finishing t
+  literature [claude]: FAILED timed out (11864 tokens) 
+  skeptic [claude]: FAILED timed out (10752 tokens) 
+  prover-a [claude]: FAILED timed out (9563 tokens) 
+  best 117 (record 117; 36/39 valid submissions)
+round 5
+  counterexample [codex]: ok (65590 tokens) I submitted a record-matching **117-block cover** and posted three verified entries showing four inequivalent covers at that score and proving that any 116-bloc
+  prover-b [codex]: FAILED timed out (91528 tokens) I ruled out a 116-block repair that changes only tickets drawn from any ten points. I’m now checking a broader repair that keeps 93 tickets fixed and allows rep
+  skeptic [claude]: FAILED timed out (11965 tokens) 
+  literature [claude]: FAILED timed out (10407 tokens) 
+  prover-a [claude]: FAILED timed out (10678 tokens) 
+  best 117 (record 117; 41/44 valid submissions)
+round 6
+  counterexample [codex]: ok (64005 tokens) I submitted a verified 117-block cover matching the record and posted three checked results establishing at least 11,630 inequivalent 117-block covers and exact
+  prover-b [codex]: ok (81187 tokens) I submitted the 117-block cover and posted three verified results showing that a 116-block cover must change the 93-block core and, if it keeps 92 of those bloc
+  skeptic [claude]: FAILED timed out (19082 tokens) 
+  prover-a [claude]: FAILED timed out (10644 tokens) 
+  literature [claude]: FAILED timed out (12287 tokens) 
+  best 117 (record 117; 45/48 valid submissions)
+stopped: token cap (1000000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): prover-a round 1, literature round 1, skeptic round 1, skeptic round 2, prover-a round 2, literature round 2, counterexample round 3, prover-a round 3, skeptic round 3, literature round 3, counterexample round 4, literature round 4, skeptic round 4, prover-a round 4, prover-b round 5, skeptic round 5, literature round 5, prover-a round 5, skeptic round 6, prover-a round 6, literature round 6 (1163652 tokens; claude 312795, codex 850857)
+
+

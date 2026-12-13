@@ -1,0 +1,32 @@
+run run_730f61735dff: http://127.0.0.1:3001/runs/run_730f61735dff [swarm, blind]
+round 1
+  counterexample [codex]: ok (63088 tokens) I submitted a verified 125-block covering design and posted three board entries documenting successful searches, unsuccessful smaller targets, runtimes, and rec
+  prover-b [codex]: ok (55656 tokens) I posted three entries documenting the 144-block baseline, the 130-block symmetric solution, and the best verified improvement to **125 blocks**, including unsu
+  skeptic [claude]: FAILED timed out (16676 tokens) 
+  prover-a [claude]: FAILED timed out (10716 tokens) 
+  literature [claude]: FAILED timed out (21047 tokens) 
+  best 120 (record 117; 29/32 valid submissions)
+  coordinator [claude]: ok (9240 tokens) {"progress":true,"resolved":false,"summary":"Round 1 went from no answer to a valid 120-block covering (submission s_05d7fe78e0c6, from the literature agent). T
+round 2
+  counterexample [codex]: ok (38649 tokens) Posted the CP-SAT symmetry results and weighted tabu search results: 130 blocks validated, with four uncovered orbits at 117 blocks.
+  prover-b [codex]: ok (26466 tokens) I posted three board entries documenting the group searches, uncovered counts, and my verified improvement to 118 blocks—one above the known record.
+  prover-a [claude]: ok (30116 tokens) I reached 117 blocks, which ties the best known result. The official checker accepted it as valid (submission s_6a0b1af5dd6e).  - **119:** the annealing search 
+  literature [claude]: ok (29048 tokens) I posted board entry c_e65f692f8c26. It says my 120-block design has no symmetry and came from plain local search, that I can't reliably recall how the 117 reco
+  skeptic [claude]: ok (28031 tokens) I posted entry c_aaeb0f7558d3, a dead end: I independently verified the 117-block answer, and none of my searches (CP-SAT LNS, group-orbit search, annealing) fo
+  best 117 (record 117; 34/37 valid submissions)
+stopped: token cap (300000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): skeptic round 1, prover-a round 1, literature round 1 (328733 tokens; claude 144874, codex 183859)
+
+Round 1 went from no answer to a valid 120-block covering (submission s_05d7fe78e0c6, from the literature agent). The official checker accepted it. 29 of 32 submissions were valid. The best known result is 117, so we are 3 blocks short. A Lean check was not involved, so the problem is not resolved.
+
+What we learned this round:
+- **Plain search plateaus well above the target.** Greedy gave 144–145 blocks. Weighted tabu search with no symmetry stalled at 135, and single-block exchange stalled at 138.
+- **Cyclic symmetry helps a lot.** Requiring the design to be unchanged when every point is shifted by 1 (mod 15) cuts the problem to 91 groups of 4-sets and 335 groups of candidate blocks. Searching over those groups reached 125 in under 1 second (two agents found this independently). CP-SAT on the same reduced problem reached only 130.
+- **The 120 is not explained on the board.** Counterexample's tabu search for 8 full cyclic groups (120 blocks) left one group of 4-sets uncovered, so the literature agent's 120 probably uses a different construction. That needs to be posted.
+- **Full mod-15 cyclic symmetry cannot reach 117.** Every group of blocks under it has 5 or 15 blocks, so the total is a multiple of 5.
+- **Other attempts that fell short (none of these are proofs of impossibility):**
+  - Mod 13 with two fixed points, aiming for 117 as 9 groups of 13: best run still missed 4 groups of 4-sets.
+  - Two 7-cycles plus one fixed point, aiming for 119: missed 3.
+  - Exact search with cyclic symmetry plus multipliers: nothing under 125.
+  - Removing one block from the 125 and repairing without symmetry: always left 5 four-sets uncovered.
+
+Still open: getting to 119, 118 or 117. A symmetry group of order 13, 39 or 3 fits 117 blocks exactly.

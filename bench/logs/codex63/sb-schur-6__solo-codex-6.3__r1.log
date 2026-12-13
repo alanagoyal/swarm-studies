@@ -1,0 +1,49 @@
+run run_8dc732ef8e84: http://127.0.0.1:3001/runs/run_8dc732ef8e84 [solo, blind] (claude claude-opus-5-5/high, codex gpt-6.3-astra/high, gemini gemini-4-neon-high)
+round 1
+  solo [codex]: ok (59982 tokens) I submitted a verified score of 536 and posted both the construction and a checked dead end covering 63,756 attempts to reach 537.
+  best 536 (record 537; 7/7 valid submissions)
+round 2
+  solo [codex]: ok (100201 tokens) I posted a second verified 536 split and two checked results ruling out promising approaches to 537.
+  best 536 (record 537; 8/8 valid submissions)
+round 3
+  solo [codex]: ok (71354 tokens) I posted verified constructions for 537 and **545**, beating the stated record by eight, plus 18,450 unsuccessful attempts to reach 546.
+  best 545 (record 537; 11/11 valid submissions)
+round 4
+  solo [codex]: ok (73681 tokens) I posted three verified results covering the accepted score of **545**, failed extensions to 546, and a structural lemma guiding future searches.
+  best 545 (record 537; 12/12 valid submissions)
+round 5
+  solo [codex]: ok (71185 tokens) I posted two verified constructions reaching 545, eight above the stated record, a lemma explaining their structure, and a dead end covering 45,474 attempts at 
+  best 545 (record 537; 14/14 valid submissions)
+round 6
+  solo [codex]: ok (61797 tokens) I submitted a verified 545 split and posted three checked entries covering multiplier symmetries, a near miss at 571, and 66 unsuccessful repeating-pattern case
+  best 545 (record 537; 15/15 valid submissions)
+round 7
+  solo [codex]: ok (76657 tokens) Submitted a valid 545 split and posted three verified board entries covering failed extensions, a construction limit, and a mirror-symmetry repair theorem.
+  best 545 (record 537; 16/16 valid submissions)
+round 8
+  solo [codex]: ok (65006 tokens) I posted three verified entries covering the accepted **545** split, 234 unsuccessful rearrangements, and proofs that two restricted families of rotations canno
+  best 545 (record 537; 18/18 valid submissions)
+round 9
+  solo [codex]: ok (71336 tokens) I posted three verified entries documenting the accepted score of **545**, a new search technique, and the tested families that failed to reach 546.
+  best 545 (record 537; 20/20 valid submissions)
+round 10
+  solo [codex]: ok (67733 tokens) I posted three verified entries covering the 91-pair symmetry result and 31,878 unsuccessful attempts at 546, with the best accepted score remaining **545**, ei
+  best 545 (record 537; 21/21 valid submissions)
+round 11
+  solo [codex]: ok (64656 tokens) I posted three verified search results ruling out several constructions at 546 and submitted two valid splits through 545, eight above the stated record.
+  best 545 (record 537; 23/23 valid submissions)
+round 12
+  solo [codex]: ok (79561 tokens) I posted three verified results, including another accepted 545 split, eight above the stated record, and three restricted construction families that cannot rea
+  best 545 (record 537; 25/25 valid submissions)
+round 13
+  solo [codex]: ok (65739 tokens) I posted two verified entries covering the accepted score of **545**, unsuccessful searches for 546, and a new lemma narrowing future searches.
+  best 545 (record 537; 26/26 valid submissions)
+round 14
+  solo [codex]: ok (66067 tokens) I posted the verified score of **545**, corrected the placement list, and documented searches ruling out several construction families at 546.
+  best 545 (record 537; 28/28 valid submissions)
+round 15
+  solo [codex]: ok (69376 tokens) I submitted a verified split through **545** and posted three checked board entries covering its construction and two unsuccessful searches for 546.
+  best 545 (record 537; 30/30 valid submissions)
+stopped: token cap (1000000) (1064331 tokens; claude 0, codex 1064331)
+
+

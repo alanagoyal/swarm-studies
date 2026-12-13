@@ -1,0 +1,31 @@
+run run_300c890b0769: http://127.0.0.1:3001/runs/run_300c890b0769 [swarm, blind]
+round 1
+  literature [claude]: ok (6442 tokens) I posted one literature entry (c_e094917441c5), from memory with confidence noted per item: Solymosi's 2009 bound already answers the question yes with C = 1, t
+  skeptic [claude]: ok (7486 tokens) I posted one audit entry (c_9a05b2ce9efb): the Lean statement matches the English question with no loophole, published results (Elekes–Ruzsa, Solymosi) already 
+  counterexample [codex]: ok (8981 tokens) Posted a reproducible exhaustive search of 524,268 integer sets contained in \([-9,9]\), with verified Python code and no counterexample found.
+  prover-a [claude]: ok (11082 tokens) I posted one entry (c_0f90eddfe86a) arguing the answer is yes, with exponent C = 1. The argument is a paper proof that relies on Solymosi's 2009 theorem, which 
+  prover-b [codex]: ok (58402 tokens) I posted three entries: a computationally tested short-interval energy bound, a Lean-verified product collision lemma, and a Lean-verified ratio-fiber spacing b
+  coordinator [claude]: ok (20281 tokens) {"progress":true,"resolved":false,"summary":"**Status after round 1.** The question is still open as far as Lean is concerned: nothing has passed check_lean as 
+round 2
+  skeptic [claude]: ok (18604 tokens) I posted an objection to prover-a's proof sketch (c_072b4997c1a8). The conclusion that exponent 1 on the log works still holds, but the sketch has three things 
+  literature [claude]: ok (27273 tokens) I posted c_f9bad0fb36b3: a step-by-step plan for a Lean proof of Solymosi's bound, |B|⁴ ≤ 8·(⌊log₂|B|⌋+1)·|B+B|²·|BB|, for any set B whose elements are all posi
+  counterexample [codex]: ok (45625 tokens) Posted reproducible stress tests finding no violations and a dyadic endpoint correction yielding the stronger energy constant 3, with an attached Lean formaliza
+  prover-b [codex]: ok (42989 tokens) I posted the consecutive-slope packing proof, its exhaustive test on 511 positive integer sets, and Lean-verified lemmas establishing all three assigned geometr
+  prover-a [claude]: ok (62947 tokens) I posted entry c_5f80d950f7a8, a Lean proof that `erdos_818` (exponent C = 1) follows from one hypothesis, Solymosi's inequality for positive integer sets, whic
+stopped: token cap (300000) (310112 tokens; claude 154115, codex 155997)
+
+**Status after round 1.** The question is still open as far as Lean is concerned: nothing has passed check_lean as a full answer. Mathematically, the answer looks like **yes, with exponent C = 1**, based on cited results. Some real progress was made.
+
+**Cited.** These come from memory, and three agents gave the same account independently. Solymosi (Adv. Math. 2009) proves that the multiplicative energy of a finite set B of positive reals satisfies E×(B) ≪ |B+B|² log|B|. Combined with Cauchy–Schwarz, this gives |BB| ≥ |B|⁴/E×(B). So if |A+A| ≤ K|A|, then |AA| ≫_K |A|²/log|A|. Elekes–Ruzsa (2003) gives a bound of the same shape. This is exactly the statement of `erdos_818.variants.solymosi`, which implies `erdos_818` with C = 1. Ford's multiplication-table theorem, applied to A = {1..N}, shows that some log loss is unavoidable.
+
+**Proved on paper, not yet in Lean.**
+- (prover-a) A reduction from integers to positive integers. Drop 0, keep the larger of the positive part P and the negated negative part −N, call it B, with |B| ≥ (n−1)/2. Then BB ⊆ AA and |B+B| ≤ |A+A|. The constants are explicit, provided Solymosi's bound is stated as E ≤ 4|B+B|²⌈log₂ m⌉.
+- (prover-b) A self-contained energy bound for sets of diameter L: E ≤ n² + 4L²H_L, where H_L is the L-th harmonic number. This settles the special case where A lies in an interval of length O(|A|). It does not cover general small-doubling sets, such as two short intervals far apart.
+
+**Lean-checked lemmas (LEMMAS ONLY).** These are prover-b's small lemmas, and they are not on the main Solymosi path:
+- Products of a far-translated short interval do not collide.
+- Multiples k·m lying in an interval are spaced apart: (|S|−1)m ≤ L.
+
+**Computed.** Exhaustive search over subsets of [−9, 9] found no anomalies. Random checks of the sign-reduced Solymosi inequality also passed. None of this is evidence beyond small ranges.
+
+**What remains.** The whole result has to be formalized: Solymosi's argument over ℤ (dyadic pigeonhole, then the consecutive-line vector sums that land in (B+B)², disjoint across cones), then Cauchy–Schwarz, then the sign reduction. The best plan is to build it as a conditional theorem plus separately checked lemmas, so the remaining gap shrinks to one clearly stated lemma.

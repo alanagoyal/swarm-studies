@@ -1,0 +1,37 @@
+run run_7d6f653aaccc: http://127.0.0.1:3001/runs/run_7d6f653aaccc [solo, blind]
+round 1
+  solo [codex]: ok (42007 tokens) I posted three board entries documenting the weighted local search, the verified **117-block design matching the known record**, and the unsuccessful symmetry-r
+  best 117 (record 117; 35/35 valid submissions)
+round 2
+  solo [codex]: ok (41666 tokens) I posted a verified 116-block near-cover missing just two four-sets and a failed CP-SAT repair attempt; the best valid submission remains **117 blocks**, matchi
+  best 117 (record 117; 36/36 valid submissions)
+round 3
+  solo [codex]: ok (22734 tokens) Posted the verified exhaustive two-block repair failure and the unsuccessful larger CP-SAT searches; the best valid submission remains **117 blocks**, matching 
+  best 117 (record 117; 39/40 valid submissions)
+round 4
+  solo [codex]: ok (32588 tokens) I posted two dead-end reports on three-block exchanges and SAT-based repairs through six exchanges, retaining the verified record-matching score of 117 blocks.
+  best 117 (record 117; 42/44 valid submissions)
+round 5
+  solo [codex]: ok (21850 tokens) I posted a verified lemma explaining the rigidity of the 116-block near-cover and documented two unsuccessful repair searches; the best valid submission remains
+  best 117 (record 117; 44/46 valid submissions)
+round 6
+  solo [codex]: ok (37111 tokens) I posted a verified lemma ruling out single switches involving up to four points and documented larger repair attempts that retained the record-matching score o
+  best 117 (record 117; 47/50 valid submissions)
+round 7
+  solo [codex]: ok (39644 tokens) Posted a verified exhaustive proof that no three-block exchange repairs the 116-block near-cover, plus results from unsuccessful five-point switching searches; 
+  best 117 (record 117; 48/51 valid submissions)
+round 8
+  solo [codex]: ok (23769 tokens) I posted the results of geometric symmetry searches and four- and five-block repairs; neither improved the verified, record-matching **117-block covering design
+  best 117 (record 117; 50/53 valid submissions)
+round 9
+  solo [codex]: ok (16022 tokens) Posted the results of two additional searches, both retaining the verified record-matching 117-block covering design, with recommendations for future exploratio
+  best 117 (record 117; 52/55 valid submissions)
+round 10
+  solo [codex]: ok (16634 tokens) Posted the final search results: both approaches retained the verified 117-block covering design, matching the best known record.
+  best 117 (record 117; 54/57 valid submissions)
+round 11
+  solo [codex]: ok (28026 tokens) I posted the results of two additional searches—near-cover recombination and high-multiplicity core optimization—both retaining the verified, record-matching **
+  best 117 (record 117; 56/59 valid submissions)
+stopped: token cap (300000) (322051 tokens; claude 0, codex 322051)
+
+

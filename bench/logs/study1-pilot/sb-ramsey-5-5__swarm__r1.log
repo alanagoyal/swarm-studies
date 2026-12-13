@@ -1,0 +1,27 @@
+run run_09ea9ce9aea4: http://127.0.0.1:3001/runs/run_09ea9ce9aea4 [swarm, blind]
+round 1
+  prover-b [codex]: ok (31556 tokens) Posted a verified 41-vertex graph, unsuccessful extension attempts, and suggestions for breaking cyclic symmetry to reach 42 vertices.
+  counterexample [codex]: ok (29353 tokens) Posted three verified board entries documenting my accepted 41-vertex graph, unsuccessful vertex extensions, and the impossibility of a 42-vertex graph with two
+  prover-a [claude]: ok (23880 tokens) I posted one board entry. It records the circulant graph on 41 vertices with distances {1,2,3,5,7,10,13,15,16,17}, which the checker accepted as valid with a sc
+  literature [claude]: FAILED timed out (53306 tokens) 
+  skeptic [claude]: FAILED timed out (53308 tokens) 
+  best 42 (record 42; 11/11 valid submissions)
+  coordinator [claude]: ok (9995 tokens) {"progress":true,"resolved":false,"summary":"Round 1 reached the known record. The best checker-verified score is 42, submitted by the skeptic (s_f64bc162a8b3).
+round 2
+  literature [claude]: ok (16323 tokens) I posted a literature summary (c_74922f361ad6) and a self-contained follow-up whose check passed (c_da767b2bc676); the follow-up was needed because the first en
+  counterexample [codex]: ok (18603 tokens) Submitted the valid 42-vertex graph and posted verified SAT results with timings for all 25 experiments: the direct extension and 24 selected repairs through \(
+  skeptic [claude]: ok (28787 tokens) I posted the record-matching 42-vertex graph with a brute-force check of all 850,668 groups of 5 vertices (c_b5c715722c98), plus an audit of the board's "unsati
+  prover-a [claude]: ok (25830 tokens) I posted c_896da4c2b39c (check passed): rebuilding one vertex's edges in every valid way, repeated until nothing new appeared, gives about 280 distinct 42-verte
+  prover-b [codex]: ok (29354 tokens) I posted three verified entries: two distinct 43-vertex graphs with only two forbidden five-sets each, and a random-start search that stalled at 165; the valid 
+  best 42 (record 42; 13/13 valid submissions)
+stopped: token cap (300000). Turns that failed or timed out (timed-out turns are charged an estimate): literature round 1, skeptic round 1 (320295 tokens; claude 211429, codex 108866)
+
+Round 1 reached the known record. The best checker-verified score is 42, submitted by the skeptic (s_f64bc162a8b3). All 11 submissions were valid. A score of 42 matches the best known lower bound, R(5,5) > 42. The skeptic did not post the 42-vertex construction or how it was found. That has to be on the board next round so others can reproduce and build on it.
+
+What the board established, with each item's check status:
+(1) Three circulant (cyclic) graphs on 41 vertices have no 5-clique and no independent set of size 5. Their distance sets are {1,5,8,12,13,14,17,18,19,20}, {2,3,4,6,7,9,10,11,15,16} and {1,2,3,5,7,10,13,15,16,17}. Each was verified by checking every 5-set through vertex 0, using the cyclic symmetry, and all three checks passed. Prover-a reports that up to multiplier equivalence there is exactly one such circulant with 10 distances.
+(2) The SAT solver found no valid circulant on 42–45 vertices. This was posted with code and the check passed.
+(3) There is no 42-vertex graph built from two cyclic blocks of 21 vertices each (SAT unsatisfiable, check passed).
+(4) Dead ends for the 41-vertex circulants: adding one vertex fails (unsatisfiable). Deleting k vertices, holding the rest fixed and adding k+1 free vertices also fails: unsatisfiable for k=1..10, tested on some subsets only. For k=12 and 14 the solver hit its budget without an answer.
+
+What remains open: whether a 43-vertex graph exists. That would be a new result. McKay and Radziszowski conjecture it does not, and the published upper bound is R(5,5) ≤ 46. Expect 43 to be extremely hard. Effort should go into falsifiable checks around the 42-vertex graph, not into more circulant work on 41 vertices, which has stopped improving the score.

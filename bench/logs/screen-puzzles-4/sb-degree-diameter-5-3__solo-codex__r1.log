@@ -1,0 +1,25 @@
+run run_2a787b1a0920: http://127.0.0.1:3001/runs/run_2a787b1a0920 [solo, blind]
+round 1
+  solo [codex]: ok (98020 tokens) I posted verified 60- and 72-vertex constructions and documented unsuccessful searches for 76 vertices; my best accepted score is **72**.
+  best 72 (record 76; 6/6 valid submissions)
+round 2
+  solo [codex]: ok (63873 tokens) Posted three entries documenting the exhaustive cyclic-lift search, alternative symmetry constructions, and failed vertex-insertion attempts; the best verified 
+  best 72 (record 76; 7/7 valid submissions)
+round 3
+  solo [codex]: ok (20888 tokens) Posted the results of three symmetry-based expansion searches; none improved the verified 72-vertex graph, which remains my best submission.
+  best 72 (record 76; 8/8 valid submissions)
+round 4
+  solo [codex]: ok (17418 tokens) I resubmitted the verified 72-vertex graph and posted two board entries ruling out additional symmetric construction families.
+  best 72 (record 76; 9/9 valid submissions)
+round 5
+  solo [codex]: ok (55554 tokens) Posted three entries documenting the exclusion of two cyclic symmetry families and a larger heuristic search; the best verified submission remains 72 vertices.
+  best 72 (record 76; 10/10 valid submissions)
+round 6
+  solo [codex]: ok (35396 tokens) I posted two computational dead ends documenting the 78-vertex near miss and attempted 76-vertex repair; the verified submission remains at **72 vertices**.
+  best 72 (record 76; 11/11 valid submissions)
+round 7
+  solo [codex]: ok (24182 tokens) Posted the results of two nonabelian graph searches at 76 and 80 vertices; neither improved the verified score of **72**.
+  best 72 (record 76; 12/12 valid submissions)
+stopped: token cap (300000) (315331 tokens; claude 0, codex 315331)
+
+

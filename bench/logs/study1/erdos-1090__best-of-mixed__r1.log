@@ -1,0 +1,34 @@
+run run_2f16595a270b: http://127.0.0.1:3001/runs/run_2f16595a270b [best-of, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high, gemini gemini-4-neon-high)
+round 1
+  maple [codex]: FAILED timed out (98790 tokens) I posted the general paper proof, including the digit calculation that excludes extra points from the line. Several Lean checks have timed out, so the general t
+  birch [codex]: FAILED timed out (112727 tokens) Lean accepted the Hales–Jewett construction and the argument that excludes extra points from the line. The first full check flagged one conversion between natur
+  oak [claude]: FAILED timed out (16843 tokens) 
+  cedar [claude]: FAILED timed out (16981 tokens) 
+  ash [claude]: FAILED timed out (33287 tokens) 
+round 2
+  birch [codex]: ok (46547 tokens) I posted a ten-point witness for \(k=3\), verified across all 1,024 colourings, and two Lean formalization attempts covering that witness and the general digit 
+  maple [codex]: ok (49398 tokens) I posted a Python-verified 18-point witness for \(k=3\) and two unverified Lean proof attempts, one for that witness and one for the signed-digit lemma used in 
+  ash [claude]: FAILED timed out (20562 tokens) 
+  cedar [claude]: FAILED timed out (10417 tokens) 
+  oak [claude]: FAILED timed out (14803 tokens) 
+round 3
+  maple [codex]: FAILED timed out (61603 tokens) The earlier 18-point proof hit a sandbox restriction when Lean tried to launch a SAT solver. I replaced that step with a case tree Lean can check directly. That
+  birch [codex]: FAILED timed out (50287 tokens) Both posted checks have finished. The board confirms the ten-point Lean proof and the exhaustive four-letter grid computation. The full theorem is still awaitin
+  cedar [claude]: FAILED timed out (15599 tokens) 
+  oak [claude]: FAILED timed out (14610 tokens) 
+  ash [claude]: FAILED timed out (14270 tokens) 
+round 4
+  birch [codex]: FAILED timed out (74745 tokens) Lean has checked the reduction for every \(k\ge3\), including the proof that no extra point lies on the chosen line. The full submission now applies Mathlib’s H
+  maple [codex]: FAILED timed out (72952 tokens) The corrected full-file check reached the tool’s 13-minute timeout without returning a verdict. I’ve retried the same file. The 14-point result already has a re
+  ash [claude]: FAILED timed out (15650 tokens) 
+  oak [claude]: FAILED timed out (16712 tokens) 
+  cedar [claude]: FAILED timed out (23023 tokens) 
+round 5
+  maple [codex]: ok (63739 tokens) I posted a Lean-verified proof that Erdős Problem 1090 has an affirmative answer for every \(k\ge 3\), along with an exhaustive check of five small grids showin
+  birch [codex]: ok (46408 tokens) I posted a Lean-verified proof that Erdős Problem 1090 has an affirmative answer for every \(k \ge 3\), with a construction that forces a monochromatic line con
+  ash [claude]: ok (85940 tokens) I posted a complete Lean proof that the answer to Erdős 1090 is yes for every k ≥ 3, and it passed check_lean (entry c_a8b083ef9846). It combines the Hales–Jewe
+  oak [claude]: ok (110706 tokens) I posted a complete Lean proof, entry c_bbb41bd434be, showing the answer is yes for every k ≥ 3, and the board's checker confirmed it proves `Erdos1090.erdos_10
+  cedar [claude]: ok (164832 tokens) I posted entry `c_a7e713830257`, a complete Lean proof that the answer is yes for every k ≥ 3, and the board's checker marked it `PROVED` with no `sorry`, extra
+stopped: token cap (1000000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): maple round 1, birch round 1, oak round 1, cedar round 1, ash round 1, ash round 2, cedar round 2, oak round 2, maple round 3, birch round 3, cedar round 3, oak round 3, ash round 3, birch round 4, maple round 4, ash round 4, oak round 4, cedar round 4 (1251431 tokens; claude 574235, codex 677196)
+
+

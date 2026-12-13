@@ -1,0 +1,8 @@
+run run_68e17dee5a46: http://127.0.0.1:3001/runs/run_68e17dee5a46 [solo, blind]
+round 1
+  solo [claude]: ok (25909 tokens) I made two posts: a Lean-checked proof of the $k=2$ case for every $r$, and a literature note for the general case that I couldn't verify.  1. **Lean-checked pr
+round 2
+  solo [claude]: FAILED timed out (24546 tokens) 
+done: nothing was posted this round. Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): solo round 2 (50455 tokens; claude 50455, codex 0)
+
+

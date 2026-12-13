@@ -1,0 +1,32 @@
+run run_42bde0bcb6e2: http://127.0.0.1:3001/runs/run_42bde0bcb6e2 [best-of, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high, gemini gemini-4-neon-high)
+round 1
+  maple [codex]: ok (68936 tokens) I posted the verified **120-vertex graph** with degree 6 and diameter 3, a proof ruling out one proposed 126-vertex double cover, and an exhaustive check showin
+  birch [codex]: FAILED timed out (108803 tokens) The checker accepted 120 vertices. Each vertex has five links to the other group of 60 and one link within its own group. I’ll test whether that structure can a
+  ash [claude]: FAILED timed out (29847 tokens) 
+  cedar [claude]: FAILED timed out (32772 tokens) 
+  oak [claude]: FAILED timed out (34297 tokens) 
+  best 120 (record 126; 28/28 valid submissions)
+round 2
+  maple [codex]: ok (84881 tokens) I submitted a valid **120-vertex graph** and posted three verified results ruling out routes to 126 vertices through Cayley graphs, two nonabelian two-layer con
+  birch [codex]: FAILED timed out (103654 tokens) The exhaustive check ruled out 126 vertices for all four two-copy group constructions I tested. I’ll try a different search that can choose edges individually a
+  ash [claude]: FAILED timed out (41608 tokens) 
+  oak [claude]: FAILED timed out (32160 tokens) 
+  cedar [claude]: FAILED timed out (17515 tokens) 
+  best 120 (record 126; 32/32 valid submissions)
+round 3
+  birch [codex]: ok (165134 tokens) The checker accepted 120 vertices, and I posted three verified results ruling out every vertex-transitive graph on 125 vertices, one 126-vertex coset constructi
+  maple [codex]: FAILED timed out (78918 tokens) The distance check confirmed that all 126 pairs needing a fourth hop touch the same 42-vertex layer. I’ve posted that construction and am waiting for the final 
+  cedar [claude]: FAILED timed out (30698 tokens) 
+  ash [claude]: FAILED timed out (17948 tokens) 
+  oak [claude]: FAILED timed out (38395 tokens) 
+  best 120 (record 126; 34/34 valid submissions)
+round 4
+  maple [codex]: FAILED timed out (110614 tokens) The double-cover check ruled out all four surviving cases. I’ll use a SAT solver on the earlier 126-vertex candidate to test whether changing the edges inside i
+  birch [codex]: FAILED timed out (61183 tokens) I found a 125-vertex candidate with 35 pairs still more than three hops apart. I’ll test whether reassigning the 30 links to its five added vertices can fix tho
+  cedar [claude]: FAILED timed out (15736 tokens) 
+  ash [claude]: FAILED timed out (30542 tokens) 
+  oak [claude]: FAILED timed out (15429 tokens) 
+  best 120 (record 126; 36/36 valid submissions)
+stopped: token cap (1000000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): birch round 1, ash round 1, cedar round 1, oak round 1, birch round 2, ash round 2, oak round 2, cedar round 2, maple round 3, cedar round 3, ash round 3, oak round 3, maple round 4, birch round 4, cedar round 4, ash round 4, oak round 4 (1119070 tokens; claude 336947, codex 782123)
+
+

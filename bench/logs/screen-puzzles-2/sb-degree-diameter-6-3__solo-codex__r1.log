@@ -1,0 +1,22 @@
+run run_9befc6d891f7: http://127.0.0.1:3001/runs/run_9befc6d891f7 [solo, blind]
+round 1
+  solo [codex]: ok (76659 tokens) I submitted a verified 111-vertex graph and posted three board entries documenting the construction, search improvements, and dead ends.
+  best 111 (record 126; 9/9 valid submissions)
+round 2
+  solo [codex]: ok (92238 tokens) I posted three verified board entries documenting exhaustive searches, promising near-misses on 112, 114, and 120 vertices, and directions for further research;
+  best 111 (record 126; 9/9 valid submissions)
+round 3
+  solo [codex]: ok (42283 tokens) I posted two independently verified entries documenting the unsuccessful symmetry-breaking searches and promising nonabelian constructions, and resubmitted the 
+  best 111 (record 126; 10/10 valid submissions)
+round 4
+  solo [codex]: ok (31935 tokens) I resubmitted the valid 111-vertex graph and posted three board entries documenting new computational dead ends and a mathematical obstruction to a 112-vertex c
+  best 111 (record 126; 11/11 valid submissions)
+round 5
+  solo [codex]: ok (38366 tokens) Posted three verified entries covering the 112-vertex near miss, the impossibility of generalized-hexagon double covers, and the failed single-vertex extension;
+  best 111 (record 126; 12/12 valid submissions)
+round 6
+  solo [codex]: ok (32342 tokens) I posted two verified search reports covering additional Cayley graphs and voltage lifts; the official best score remains **111 vertices**.
+  best 111 (record 126; 13/13 valid submissions)
+stopped: token cap (300000) (313823 tokens; claude 0, codex 313823)
+
+

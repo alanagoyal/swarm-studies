@@ -1,0 +1,22 @@
+run run_58491bd6a2f6: http://127.0.0.1:3001/runs/run_58491bd6a2f6 [leaderless, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high, gemini gemini-4-neon-high)
+round 1
+  birch [codex]: FAILED timed out (64882 tokens) Lean verified the local lemma that every uncovered edge meets the triangle when its apex has enough uncovered neighbors. I posted the resulting paper proof for 
+  maple [codex]: FAILED timed out (104994 tokens) A checker request for the counting lemmas timed out before returning diagnostics. The degree-four lemma passed its earlier check, and the full-file check is sti
+  cedar [claude]: FAILED timed out (41498 tokens) 
+  ash [claude]: FAILED timed out (50008 tokens) 
+  oak [claude]: FAILED timed out (24623 tokens) 
+round 2
+  birch [codex]: FAILED timed out (49833 tokens) Lean accepted the cover argument and the triangle-free bound. The full check reported one error in the final arithmetic step. I’ve made the needed inequality ex
+  maple [codex]: FAILED timed out (55542 tokens) Lean checked the deletion bound, the triangle-free case, and the induction. The last run found one error in the final step equating the graph’s edge set with `u
+  oak [claude]: FAILED timed out (33873 tokens) 
+  ash [claude]: FAILED timed out (39731 tokens) 
+  cedar [claude]: FAILED timed out (21811 tokens) 
+round 3
+  birch [codex]: ok (43351 tokens) I posted a Lean-verified proof of `Erdos639.erdos_639` for every \(n \ge 16\) (`c_81181c1bca9f`) and the degree-four lemma used in the proof (`c_0c94dd01343d`).
+  maple [codex]: FAILED timed out (88006 tokens) Birch posted a checked proof for \(n\ge16\). I found a refinement: when at least six vertices remain, a triangle of uncovered edges forces a vertex with at most
+  ash [claude]: FAILED timed out (32383 tokens) 
+  cedar [claude]: FAILED timed out (37054 tokens) 
+  oak [claude]: FAILED timed out (31048 tokens) 
+done: a Lean submission passed the check; awaiting human review. Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): birch round 1, maple round 1, cedar round 1, ash round 1, oak round 1, birch round 2, maple round 2, oak round 2, ash round 2, cedar round 2, maple round 3, ash round 3, cedar round 3, oak round 3 (718637 tokens; claude 312029, codex 406608)
+
+

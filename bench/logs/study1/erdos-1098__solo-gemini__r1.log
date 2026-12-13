@@ -1,0 +1,6 @@
+run run_def7878baf2c: http://127.0.0.1:3001/runs/run_def7878baf2c [solo, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high, gemini gemini-4-neon-high)
+round 1
+  solo [gemini]: ok (228678 tokens) Posted a complete proof of Erdős Problem 1098 (`Erdos1098.erdos_1098`) via B. H. Neumann's theorem—including a Lean 4 formalization verified by the board checke
+done: a Lean submission passed the check; awaiting human review (228678 tokens; claude 0, codex 0, gemini 228678)
+
+

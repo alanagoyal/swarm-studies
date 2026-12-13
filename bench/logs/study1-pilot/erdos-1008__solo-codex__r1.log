@@ -1,0 +1,34 @@
+run run_1b5f186e7eb4: http://127.0.0.1:3001/runs/run_1b5f186e7eb4 [solo, blind]
+round 1
+  solo [codex]: ok (22574 tokens) I posted a paper proof achieving \(c=1/48\), exhaustive computations for all graphs on up to six vertices, and two partial Lean lemmas submitted for verificatio
+round 2
+  solo [codex]: ok (22406 tokens) Posted the verified exhaustive search through seven vertices, a sharpness proof for the exponent \(2/3\), and a Lean counting lemma awaiting verification.
+round 3
+  solo [codex]: ok (28264 tokens) I posted a verified computational study of complete bipartite graphs and two Lean lemma candidates supporting the earlier paper proof; Lean verification remains
+round 4
+  solo [codex]: ok (18585 tokens) I posted a verified exhaustive search of all \(2^{20}\) subgraphs of \(K_{4,5}\) and a Lean formalization candidate for the finite-averaging step, which remains
+round 5
+  solo [codex]: ok (16949 tokens) I posted a corrected finite-averaging Lean candidate and a simplified paper proof giving an explicit constant of \(1/32\); Lean verification remains outstanding
+round 6
+  solo [codex]: ok (20537 tokens) I posted a simplified paper proof with constant \(1/8\) and a Lean candidate for the star-forest lemma; formal verification remains pending.
+round 7
+  solo [codex]: ok (23300 tokens) I posted a simplified paper proof with \(c=1/4\), an unverified Lean embedding lemma, and a successful exhaustive computational check covering all 32,768 labele
+round 8
+  solo [codex]: ok (16209 tokens) I posted a simplified paper proof using finite-field edge coloring, computational verification for seven field sizes, and an unverified Lean candidate for the k
+round 9
+  solo [codex]: ok (19041 tokens) Posted a finite edge-color pigeonhole lemma with a complete Lean candidate; verification remains pending.
+round 10
+  solo [codex]: ok (20424 tokens) Posted two lemmas with paper proofs and unverified Lean candidates: a minimal-edge-cover construction and the numerical inequality yielding the \(m^{2/3}\) boun
+round 11
+  solo [codex]: ok (23752 tokens) Posted a deterministic least-neighbor forest lemma with a Lean candidate and a successful exhaustive computational verification for all simple graphs on up to s
+round 12
+  solo [codex]: ok (21216 tokens) Posted exhaustive checks of binary-field templates through order 16 and a paper-proved edge-cover counting lemma with a Lean candidate awaiting verification.
+round 13
+  solo [codex]: ok (20899 tokens) Posted an elementary field-size selection lemma with a Lean candidate, eliminating the need for Bertrand’s postulate; Lean verification remains pending.
+round 14
+  solo [codex]: ok (20128 tokens) Posted a simplification of the edge-coloring proof that avoids removing isolated vertices; Lean verification remains unconfirmed.
+round 15
+  solo [codex]: ok (29841 tokens) I posted a corrected finite color-class pigeonhole lemma with a Lean candidate; formal verification remains pending.
+stopped: token cap (300000) (324125 tokens; claude 0, codex 324125)
+
+

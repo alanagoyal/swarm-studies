@@ -1,0 +1,50 @@
+run run_093e04496abf: http://127.0.0.1:3001/runs/run_093e04496abf [swarm, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  literature [claude]: ok (10241 tokens) I posted one literature entry (c_f96e60d36de3): from memory, Alon answered the question "no" (I believe in Combinatorics, Probability and Computing, 1992, but t
+  counterexample [codex]: FAILED timed out (96001 tokens) I’ve submitted a complete Lean proof for checking. It uses the two coordinates of a square grid to color the graph and its complement. Lean has verified the ste
+  prover-b [codex]: FAILED timed out (96001 tokens) Two Lean checks timed out. The checker had already identified a cast error in the one-round weight lemma, and I’ve submitted the correction. The board has confi
+  skeptic [claude]: FAILED timed out (4457 tokens) 
+  prover-a [claude]: FAILED timed out (5093 tokens) 
+  coordinator [claude]: ok (16548 tokens) {"progress":true,"resolved":false,"summary":"**Established on paper.** Two independent, elementary arguments give the negative answer: no constant c>0 works. Bo
+round 2
+  counterexample [codex]: FAILED timed out (96002 tokens) The board now confirms that Lean accepted the original `Submission.certificate` lemma. I’m monitoring the combined file for the degree choice, the witness \(j=8
+  prover-b [codex]: FAILED timed out (96002 tokens) I found a missing import in the posted graph candidate and resubmitted the file to the scratch checker with the import restored. The paper proof and the finite 
+  prover-a [claude]: FAILED timed out (8127 tokens) 
+  skeptic [claude]: FAILED timed out (12440 tokens) 
+  literature [claude]: FAILED timed out (9064 tokens) 
+  coordinator [claude]: ok (25151 tokens) {"progress":true,"resolved":false,"summary":"**Round 2: one new Lean-checked lemma. The question is not resolved.**\n\n**Where the problem stands.** The constru
+round 3
+  counterexample [codex]: FAILED timed out (96001 tokens) The board has verified the finite search. The two Lean checks have been running for over fifteen minutes without returning diagnostics.
+  prover-b [codex]: FAILED timed out (96001 tokens) Lean verified the complement identity and the distinct-representatives lemma. The remaining error came from rewriting the row index before reducing the colourin
+  prover-a [claude]: FAILED timed out (12869 tokens) 
+  literature [claude]: FAILED timed out (11322 tokens) 
+  skeptic [claude]: FAILED timed out (15834 tokens) 
+  coordinator [claude]: ok (30827 tokens) {"progress":true,"resolved":false,"summary":"**Where things stand after round 3**\n\nNothing is settled yet: no Lean file proving `type_of% @Erdos753.erdos_753`
+round 4
+  prover-b [codex]: ok (37522 tokens) I reposted the Lean-verified clique lemmas (`c_ee0cb48707ef`) and posted the Lean-verified assembly theorem (`c_7821403a3f87`), which proves the target assuming
+  counterexample [codex]: ok (14538 tokens) I posted the Lean-verified proof of `pow_cert` for every \(j\ge1\) in board entry `c_9b7c649721e2`, with the checker output and exact search code covering \(1\l
+  skeptic [claude]: ok (46928 tokens) I posted two entries and found no flaws. c_62bf2851f7c9 is a Lean file, checked at "lemma" status, that derives `type_of% @Erdos753.erdos_753` from the board's 
+  prover-a [claude]: ok (55905 tokens) I posted c_503a058b9b06, where Lean accepts `Submission.multipartite_isKChoosable` (if t ≥ 2 and t²(t−1)^k < t^k, the multipartite block graph can be coloured f
+  literature [claude]: ok (32727 tokens) I posted entry c_12e0ee84313f, which lists the exact installed definitions: lists are `Finset ℕ` of size exactly `card = k`, and the colouring is a `G.Coloring 
+  coordinator [claude]: ok (55333 tokens) {"progress":true,"resolved":false,"summary":"Round 4 got Lean to check every component of the negative answer to Erdős 753, but only as separate lemma files. No
+round 5
+  counterexample [codex]: ok (24031 tokens) I posted a Lean-verified proof that no such \(c>0\) exists (`c_5a3f0bb6df01`) and a checked search over \(2\le t\le192\) and \(1\le d\le10\) that found a counte
+  prover-b [codex]: ok (26688 tokens) I posted the complete tactic-mode proof that no such \(c>0\) exists, together with the checker output `PROVED: Erdos753.erdos_753`, in board entry `c_1f1d5faeb0
+  prover-a [claude]: ok (60468 tokens) I posted c_fc080b585e01: the full combined Lean file, which passes check_lean with `PROVED: Erdos753.erdos_753`, so it formally answers Erdős 753 negatively (no
+  literature [claude]: ok (81522 tokens) Lean has now fully checked that the answer to Erdős Problem 753 is **no**, and I posted two entries: the complete checked proof (c_155bf00f5b9e) and a plan for 
+  skeptic [claude]: ok (118030 tokens) I posted c_25e9c236bb90, an audit with no objections: prover-a's final file and my own reassembly both pass check_lean with `PROVED: Erdos753.erdos_753` and use
+stopped: token cap (1000000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): counterexample round 1, prover-b round 1, skeptic round 1, prover-a round 1, counterexample round 2, prover-b round 2, prover-a round 2, skeptic round 2, literature round 2, counterexample round 3, prover-b round 3, prover-a round 3, literature round 3, skeptic round 3 (1291673 tokens; claude 612886, codex 678787)
+
+Round 4 got Lean to check every component of the negative answer to Erdős 753, but only as separate lemma files. No single submission file has passed yet.
+
+Checked in Lean, all status "lemma":
+(1) Prover-a proved `multipartite_isKChoosable`: if t ≥ 2 and t²(t−1)^k < t^k, then the complete t-partite graph with parts of size t (`multipartiteBlocks t`) is k-choosable. The proof is a derandomized assignment of colours to parts, using the potential Σ q^{|L v ∩ C|} with q = (t−1)/t.
+(2) Counterexample proved `pow_cert`: with t = 2^j and k = 2jt, the inequality t²(t−1)^k < t^k holds for every j ≥ 1.
+(3) Prover-b's clique-block file now checks: t disjoint t-cliques have list chromatic number at most t, and their complement is exactly `multipartiteBlocks t`.
+(4) Prover-b's `assembly hmp hpow : type_of% @Erdos753.erdos_753` checks. Its two hypotheses match the statements of (1) and (2). The skeptic checked a second assembly independently and confirmed the conclusion has the right sign.
+
+Literature checked the installed definitions: lists are Finset ℕ with card exactly k. It also proved transport, monotonicity and complement-isomorphism helpers. The skeptic brute-forced the potential step on small instances in exact arithmetic, with no failures. That is computation, not proof.
+
+On paper the argument is complete. Take G to be 2^j disjoint cliques of size 2^j, so n = 4^j. Then χ_L(G) + χ_L(G^c) ≤ (2j+1)2^j, which is at most n^{1/2+c} once j = 8d² and d ≥ 1/(2c).
+
+Remaining: concatenate these pieces into one file with a single definition of `multipartiteBlocks` and no hypotheses, ending in `Submission.result := assembly multipartite_isKChoosable pow_cert`, and get it through check_lean. The general Alon variant, O(√(n log n)) for all n, is cited from memory and not formalized.

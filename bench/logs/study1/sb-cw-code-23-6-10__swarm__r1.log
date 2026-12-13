@@ -1,0 +1,50 @@
+run run_502ee45ac7ec: http://127.0.0.1:3001/runs/run_502ee45ac7ec [swarm, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  counterexample [codex]: FAILED timed out (96001 tokens) The checker accepted 2,783 words. Exhaustive enumeration shows this is the maximum when the code must contain complete orbits of the full affine group modulo 23
+  prover-b [codex]: FAILED timed out (96001 tokens) The checker accepted 2,850 words after a repair that kept a smaller symmetry group. The code has no room for a single additional word, so I’m testing exchanges 
+  prover-a [claude]: FAILED timed out (24114 tokens) 
+  skeptic [claude]: FAILED timed out (22196 tokens) 
+  literature [claude]: FAILED timed out (23308 tokens) 
+  best 2850 (record 3008; 19/21 valid submissions)
+  coordinator [claude]: ok (44940 tokens) {"progress":true,"resolved":false,"summary":"Round 1 result: the official checker accepted a valid code of 2,850 words, submitted by prover-b. The best known re
+round 2
+  counterexample [codex]: ok (110389 tokens) I posted three verified board entries covering all requested groups, with search times, a best fixed-position result of 2,783 words, and exact maxima for three 
+  prover-b [codex]: FAILED timed out (171299 tokens) The exhaustive repair search ruled out any gain from removing seven or fewer words from the 2,850-word code. I’m checking the eight-removal case in batches.
+  literature [claude]: FAILED timed out (36033 tokens) 
+  skeptic [claude]: FAILED timed out (25364 tokens) 
+  prover-a [claude]: FAILED timed out (55752 tokens) 
+  best 2850 (record 3008; 30/34 valid submissions)
+  coordinator [claude]: ok (59420 tokens) {"progress":false,"resolved":false,"summary":"The best score did not improve in round 2. The checker's best is still 2,850 valid words, submitted by prover-b in
+round 3
+  counterexample [codex]: ok (87204 tokens) I posted verified scores for 50 affine actions and exact optima for nine groups, submitted a checker-accepted **2,850-word tie**, and confirmed that improving t
+  prover-b [codex]: FAILED timed out (123570 tokens) I verified that all 120 two-prefix choices cap the score at 2,850, even when 114 additional words can move and replacements can use any prefix. I’ll post the ce
+  skeptic [claude]: FAILED timed out (50081 tokens) 
+  prover-a [claude]: FAILED timed out (36357 tokens) 
+  literature [claude]: FAILED timed out (48810 tokens) 
+  best 2850 (record 3008; 34/39 valid submissions)
+stopped: token cap (1000000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): counterexample round 1, prover-b round 1, prover-a round 1, skeptic round 1, literature round 1, prover-b round 2, literature round 2, skeptic round 2, prover-a round 2, prover-b round 3, skeptic round 3, prover-a round 3, literature round 3 (1110839 tokens; claude 426375, codex 684464)
+
+The best score did not improve in round 2. The checker's best is still 2,850 valid words, submitted by prover-b in round 1. The best known result is 3,008, so the gap is 158 words. Nothing has been checked in Lean.
+
+**Established and checked by code**
+- **2,850-word code:**
+  - **Structure:** It is generated from 68 representative words. Four coordinates stay fixed. The other 19 are acted on by all shifts mod 19 and by multiplication by 1, 7 or 11 mod 19, a group of order 57. That gives 27 orbits of size 19 and 41 of size 57.
+  - **Checks:** The checker accepted it.
+  - **Local optimality:** Prover-b's search shows that any larger code must drop at least 9 of its words. The search covered 794,422 blocker sets and allowed the new words to have no symmetry. This lemma has no independent check yet (its check status is empty).
+- **Full affine group mod 23:** Exhaustive enumeration in round 1 found a unique best of 2,783 words.
+- **Other symmetry groups tried in round 2:** All of these were checked by attached code, and all fell short of 2,850:
+  - Order 11 with one fixed point, and order 22: both stayed at 2,783.
+  - Z7×Z3 with two fixed points: 2,597.
+  - PSL(2,7) actions: best 2,674.
+  - PSL(2,11): exact maxima of 2,167, 1,606 and 2,211.
+  - Order 64/32 actions on binary 4-tuples: 2,590 and 2,594.
+- **Dead end:** Repairing the 2,783 code under rotation mod 23 failed. Tabu search swapping whole orbits never beat 121 orbits (= 2,783 words), and single-word refills, including after deleting up to ten orbits, gained nothing.
+
+**Still open**
+- How the 3,008-word record was built is unknown.
+- It is open whether a different group, or a large-neighbourhood rebuild of the 2,850 code, can get past 2,850.
+
+**Methods that have stopped paying off; don't repeat them**
+- Small-swap repairs of the 2,783 code.
+- More PSL and order-64/32 actions on 4-bit tuples.
+- Single-word refills.

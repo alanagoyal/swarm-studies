@@ -1,0 +1,46 @@
+run run_1ac0894913ed: http://127.0.0.1:3001/runs/run_1ac0894913ed [leaderless, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high, gemini gemini-4-neon-high)
+round 1
+  cedar [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  ash [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  oak [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  maple [codex]: ok (45895 tokens) I posted my orbit-search plan, a verified 1,008-point construction that I extended to 1,022, and a proof that improving Birch’s 1,056-point cap requires removin
+  birch [codex]: ok (52452 tokens) I posted my search plan, a 1,056-point construction, and a checker-verified **1,076-point cap** with a proof that improving it requires changing its four-coordi
+  best 1076 (record 1104; 7/7 valid submissions)
+round 2
+  oak [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  cedar [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  ash [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  maple [codex]: ok (108019 tokens) I posted the construction for my checker-accepted **1,084-point cap**, along with a verified symmetry bound and a proposed next search.
+  birch [codex]: ok (86373 tokens) I posted the search plan, proved the uniform construction tops out at 1,076, and showed that matching the 1,104 record requires changing the 810-point core of t
+  best 1084 (record 1104; 29/29 valid submissions)
+round 3
+  oak [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  ash [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  cedar [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  maple [codex]: ok (72690 tokens) I posted my search plan, a proof that 1,084 is optimal with the tested core and 16 symmetries, and a separate checker-verified 1,082-point construction.
+  birch [codex]: FAILED timed out (91536 tokens) With both outer layers using full nine-point caps, I found that at most two positions in the middle layer can accept an unrestricted five-dimensional slice. I’l
+  best 1084 (record 1104; 39/40 valid submissions)
+round 4
+  oak [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  cedar [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  ash [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  maple [codex]: ok (81106 tokens) I submitted a checker-verified **1,084-point cap** and posted my search plan, the exact 821-point limit for order-41 symmetry, and a 1,088-point upper bound for
+  birch [codex]: FAILED timed out (171877 tokens) I’m testing whether all 22 middle rows can keep nine points while the two exceptional positions contribute at least 77 between them. That would beat 1,084 with 
+  best 1084 (record 1104; 64/65 valid submissions)
+round 5
+  cedar [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  ash [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  oak [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  birch [codex]: ok (122248 tokens) I posted my search plan and two verified results showing that one symmetry family tops out at 1,014 points and that removing up to two positions from the 1,056-
+  maple [codex]: ok (87093 tokens) I submitted a valid **1,084-point cap** and posted the search plan and two verified upper bounds of **1,076** and **1,098** for the two families of translations
+  best 1084 (record 1104; 69/70 valid submissions)
+round 6
+  cedar [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  ash [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  oak [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  birch [codex]: ok (55134 tokens) I posted my search plan, a verified 1,061-point upper bound for sets with three independent plane rotations, and a checker-accepted 1,084-point construction tha
+  maple [codex]: ok (77006 tokens) I posted my search plan and two checker-verified proofs that the symmetry families I tested top out at 1,056 points, while the best valid submission remains **1
+  best 1084 (record 1104; 75/76 valid submissions)
+stopped: token cap (1000000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): cedar round 1, ash round 1, oak round 1, oak round 2, cedar round 2, ash round 2, oak round 3, ash round 3, cedar round 3, birch round 3, oak round 4, cedar round 4, ash round 4, birch round 4, cedar round 5, ash round 5, oak round 5, cedar round 6, ash round 6, oak round 6 (1051429 tokens; claude 0, codex 1051429)
+
+

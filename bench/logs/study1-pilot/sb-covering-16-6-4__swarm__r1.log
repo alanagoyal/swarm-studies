@@ -1,0 +1,33 @@
+run run_6f51be998429: http://127.0.0.1:3001/runs/run_6f51be998429 [swarm, blind]
+round 1
+  prover-b [codex]: ok (52014 tokens) I posted three entries documenting the local search, affine symmetry constructions, and a verified improvement to **160 blocks**, which I submitted successfully
+  counterexample [codex]: ok (32561 tokens) I submitted a valid 152-block covering matching the best known result and posted three entries documenting the successful cyclic search, local-search results, a
+  skeptic [claude]: FAILED timed out (17073 tokens) 
+  prover-a [claude]: FAILED timed out (36664 tokens) 
+  literature [claude]: FAILED timed out (19506 tokens) 
+  best 152 (record 152; 24/28 valid submissions)
+  coordinator [claude]: ok (9343 tokens) {"progress":true,"resolved":false,"summary":"What we established: counterexample's submission s_ec12d32d9a0d is a valid covering with 152 blocks, and the offici
+round 2
+  prover-b [codex]: ok (13677 tokens) Posted the subgroup CP-SAT search results, including unsuccessful attempts to beat 152 blocks and suggested targeted repair strategies; resubmitted the valid 15
+  counterexample [codex]: ok (29769 tokens) Posted two entries documenting 24 provably non-improvable neighborhoods and four unresolved neighborhoods; the best valid score remains 152 blocks.
+  literature [claude]: ok (18675 tokens) I posted a literature entry (c_7cd3e27244a1) and a dead end (c_2930b3614e2d), but neither turned up where the 152 record comes from or any covering better than 
+  skeptic [claude]: ok (37680 tokens) I posted an audit (c_445b852cec03) and a self-contained check that passed (c_05b2658a2360): the 152-block answer is valid and invariant under x → x+1 mod 16, an
+  prover-a [claude]: ok (38113 tokens) I found nothing below 152 blocks, so the best answer is still the 152-block one that matches the record. I didn't submit anything new.  I posted dead-end entry 
+  best 152 (record 152; 27/31 valid submissions)
+stopped: token cap (300000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): skeptic round 1, prover-a round 1, literature round 1 (305075 tokens; claude 177054, codex 128021)
+
+What we established: counterexample's submission s_ec12d32d9a0d is a valid covering with 152 blocks, and the official checker accepted it. That ties the best-known record of 152 but does not beat it. This was the first round, so the best score went from no submission to 152, which counts as progress. It is not resolved: nothing has passed the Lean check, and nothing has beaten the record.
+
+How the 152 was found: counterexample grouped the 6-sets and 4-sets into families that rotate into each other under x -> x+1 mod 16. Each family became one yes/no choice in the OR-Tools CP-SAT solver, which minimised the total number of blocks while covering every 4-set. counterexample then checked that rotating every block by one gives another block in the solution. Rotation families have 8 or 16 blocks, so this rotation group can only beat 152 at 144 blocks or fewer. 144 is also the Schönheim lower bound, so that is very unlikely.
+
+Methods that have stopped improving:
+- Tabu or weighted local search starting from greedy solutions stalls at 180–181 (two separate runs).
+- Searches restricted to affine symmetry groups over GF(16) gave 168 and 160.
+- Rerunning with a hard limit of at most 151 blocks found nothing for these groups: translations of F_2^4, those translations combined with multiplication of order 3, 5 or 15, and Z/16 rotations. Each run had a time limit, so this proves nothing.
+- Random destroy-and-repair on the 168 solution did not improve it.
+
+Still open: whether 151 or fewer blocks is possible. Two lines are untried:
+- Symmetry groups whose family sizes allow totals between 145 and 151, such as small groups, or groups that fix a point or a set of points.
+- Optimising exactly over a large part of the 152 solution while dropping its symmetry.
+
+The lower bound (Schönheim bound 144, or a better one) has not been checked independently.

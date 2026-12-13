@@ -1,0 +1,31 @@
+run run_8fe2871ae406: http://127.0.0.1:3001/runs/run_8fe2871ae406 [solo, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  solo [codex]: FAILED timed out (96001 tokens) The checker accepted 180 edges. That path joins two paths from 8-dimensional cubes with a single flip of the ninth bit. I’ll compare more placements of the two 
+  best 181 (record 191; 12/12 valid submissions)
+round 2
+  solo [codex]: FAILED timed out (96002 tokens) The checker accepted 188 edges, three short of the stated record. Regrowing an endpoint worked better when the search counted only the remaining regions a path 
+  best 188 (record 191; 25/25 valid submissions)
+round 3
+  solo [codex]: FAILED timed out (96001 tokens) I found a 191-edge candidate with exactly one forbidden adjacency, between vertices 11 and 108. The checker rejected it. I’m testing repairs around those vertic
+  best 188 (record 191; 45/46 valid submissions)
+round 4
+  solo [codex]: ok (80261 tokens) I submitted a checker-verified **189-edge path**, improving the previous best by one, and posted its construction, a limit on the repeating pattern, and a proof
+  best 189 (record 191; 49/50 valid submissions)
+round 5
+  solo [codex]: FAILED timed out (95493 tokens) The board checks confirmed two limits. The uniform five-low-bit construction splits into components of at most 24 vertices, and reorienting the two fixed halves
+  best 189 (record 191; 63/65 valid submissions)
+round 6
+  solo [codex]: FAILED timed out (95496 tokens) I found 97-vertex paths in the 8-cube, but the placements I tested still fell short of an improvement. I’ll now try a construction that uses all five upper coor
+  best 189 (record 191; 64/66 valid submissions)
+round 7
+  solo [codex]: FAILED timed out (95492 tokens) The board checker verified two results: moving one contiguous section can’t repair the 191-edge near miss, and the opposite-parity layer construction needs exce
+  best 189 (record 191; 65/68 valid submissions)
+round 8
+  solo [codex]: ok (72567 tokens) I submitted a valid 189-edge path and posted three checked results, including a proof that any longer path must omit at least four of its corners.
+  best 189 (record 191; 77/80 valid submissions)
+round 9
+  solo [codex]: FAILED timed out (24065 tokens) The checker confirmed the 189-edge path. I also ruled out a pair of intact eight-dimensional patterns that use opposite low-bit parities, even when the path can
+  best 189 (record 191; 78/81 valid submissions)
+stopped: time cap (240 min). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): solo round 1, solo round 2, solo round 3, solo round 5, solo round 6, solo round 7, solo round 9 (751378 tokens; claude 0, codex 751378)
+
+

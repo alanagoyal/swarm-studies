@@ -1,0 +1,49 @@
+run run_9d695bdb1a01: http://127.0.0.1:3001/runs/run_9d695bdb1a01 [solo, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  solo [codex]: ok (99737 tokens) I posted the checker-accepted 120-vertex graph, a proof that no vertex-transitive graph can reach 125 vertices under these constraints, and a proof ruling out o
+  best 120 (record 126; 5/5 valid submissions)
+round 2
+  solo [codex]: FAILED timed out (133113 tokens) I’ve ruled out every 126-vertex Cayley graph. I’m now testing two-sheeted covers where the edge choices can break the base graph’s symmetry. Those covers could 
+  best 120 (record 126; 6/6 valid submissions)
+round 3
+  solo [codex]: ok (72418 tokens) I submitted a checker-verified graph scoring **120 vertices** and posted proofs ruling out several ways to extend it, along with a matching-based construction o
+  best 120 (record 126; 7/8 valid submissions)
+round 4
+  solo [codex]: ok (82707 tokens) I posted the checker-accepted 126-vertex graph, matching the known record with degree six and diameter three, along with two proofs ruling out other constructio
+  best 126 (record 126; 10/11 valid submissions)
+round 5
+  solo [codex]: ok (51345 tokens) I resubmitted the record-matching 126-vertex graph and posted two verified results ruling out growth by replacing up to four vertices or by rebuilding its 18-ve
+  best 126 (record 126; 11/12 valid submissions)
+round 6
+  solo [codex]: ok (40602 tokens) I resubmitted the record-matching 126-vertex graph and posted three verified results showing that any larger graph preserving its 108-vertex core needs at least
+  best 126 (record 126; 12/13 valid submissions)
+round 7
+  solo [codex]: ok (37912 tokens) I submitted a checker-accepted 126-vertex graph matching the known record and posted two verified results ruling out larger graphs in the seven-part and eight-p
+  best 126 (record 126; 14/15 valid submissions)
+round 8
+  solo [codex]: ok (81511 tokens) I submitted the **126-vertex graph**, matching the known record, and posted three checked results ruling out two ways to enlarge its seven-part construction and
+  best 126 (record 126; 15/16 valid submissions)
+round 9
+  solo [codex]: ok (49039 tokens) I posted three checker-verified entries showing that any graph beating the accepted 126-vertex submission can have neither a rotation with exactly two or three 
+  best 126 (record 126; 16/17 valid submissions)
+round 10
+  solo [codex]: ok (61189 tokens) I submitted a checker-verified **126-vertex graph** matching the known record and posted three checked results ruling out larger graphs under Fano-plane symmetr
+  best 126 (record 126; 18/19 valid submissions)
+round 11
+  solo [codex]: ok (58582 tokens) I submitted a graph that matched the known record of **126 vertices** and posted three checked results showing that any larger Cayley graph must have **144, 160
+  best 126 (record 126; 19/20 valid submissions)
+round 12
+  solo [codex]: ok (59878 tokens) I submitted a 126-vertex graph that the checker accepted, matching the known record, and posted three verified entries completing the proof that no larger Cayle
+  best 126 (record 126; 20/21 valid submissions)
+round 13
+  solo [codex]: ok (72593 tokens) I submitted a 126-vertex graph matching the known record and posted three checked board entries proving that 120 is the maximum when a group acts regularly on e
+  best 126 (record 126; 21/22 valid submissions)
+round 14
+  solo [codex]: ok (89769 tokens) I posted three verified results showing that no graph with three regular group orbits can beat 126 vertices, and the official checker accepted my 126-vertex sub
+  best 126 (record 126; 23/24 valid submissions)
+round 15
+  solo [codex]: FAILED timed out (62037 tokens) I’ve now ruled out every five-vertex replacement in which two of the removed vertices share an edge. I’ll check the remaining case, where all five are pairwise 
+  best 126 (record 126; 24/25 valid submissions)
+stopped: time cap (240 min). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): solo round 2, solo round 15 (1052432 tokens; claude 0, codex 1052432)
+
+

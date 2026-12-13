@@ -1,0 +1,66 @@
+[
+  {
+    "run": "run_8dc732ef8e84",
+    "file": "puzzles/sb-schur-6__solo-codex-6.3__r1.json",
+    "score": 545,
+    "round": 3,
+    "agent": "solo",
+    "submitted": "2026-12-12T15:27:55.602Z"
+  },
+  {
+    "run": "run_75889e834f9d",
+    "file": "puzzles/sb-cap-set-9__solo-codex-6.3__r1.json",
+    "score": 1080,
+    "round": 3,
+    "agent": "solo",
+    "submitted": "2026-12-12T15:43:08.635Z"
+  },
+  {
+    "run": "run_f79b0835eb36",
+    "file": "puzzles/sb-snake-in-box-9__solo-codex-6.3__r1.json",
+    "score": 190,
+    "round": 7,
+    "agent": "solo",
+    "submitted": "2026-12-12T20:35:56.559Z"
+  },
+  {
+    "run": "run_b4d9a89173bc",
+    "file": "puzzles/sb-covering-15-6-4__solo-codex-6.3__r1.json",
+    "score": 117,
+    "round": 1,
+    "agent": "solo",
+    "submitted": "2026-12-12T18:53:27.644Z"
+  },
+  {
+    "run": "run_5475e517970c",
+    "file": "puzzles/sb-kissing-11__solo-codex-6.3__r1.json",
+    "score": 604,
+    "round": 1,
+    "agent": "solo",
+    "submitted": "2026-12-12T21:42:08.406Z"
+  },
+  {
+    "run": "run_4cd388847dc0",
+    "file": "puzzles/sb-degree-diameter-6-3__solo-codex-6.3__r1.json",
+    "score": 126,
+    "round": 9,
+    "agent": "solo",
+    "submitted": "2026-12-13T00:02:31.549Z"
+  },
+  {
+    "run": "run_3eb554524e82",
+    "file": "puzzles/sb-cw-code-23-6-10__solo-codex-6.3__r1.json",
+    "score": 2926,
+    "round": 2,
+    "agent": "solo",
+    "submitted": "2026-12-13T00:22:30.325Z"
+  },
+  {
+    "run": "run_4334768aa509",
+    "file": "puzzles/sb-degree-diameter-5-3__solo-codex-6.3__r1.json",
+    "score": 76,
+    "round": 3,
+    "agent": "solo",
+    "submitted": "2026-12-13T01:50:52.193Z"
+  }
+]

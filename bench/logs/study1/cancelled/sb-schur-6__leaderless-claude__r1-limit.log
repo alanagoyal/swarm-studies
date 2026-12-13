@@ -1,0 +1,11 @@
+run run_66b11342a016: http://127.0.0.1:3001/runs/run_66b11342a016 [leaderless, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high, gemini gemini-4-neon-high)
+round 1
+  birch [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  ash [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  cedar [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  maple [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  oak [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  best none (record 537; 0/0 valid submissions)
+failed: every agent failed. Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): birch round 1, ash round 1, cedar round 1, maple round 1, oak round 1 (0 tokens; claude 0, codex 0)
+
+

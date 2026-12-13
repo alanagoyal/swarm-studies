@@ -1,0 +1,18 @@
+run run_a585021ef52a: http://127.0.0.1:3001/runs/run_a585021ef52a [independent, blind]
+round 1
+  prover-b [codex]: ok (35584 tokens) Posted my weighted repair and symmetry-based optimization results, culminating in a checker-validated **152-block covering that matches the best-known record**.
+  counterexample [codex]: ok (97617 tokens) I posted three entries documenting the search methods, dead ends, and a verified 152-block covering design that matches the best known result.
+  prover-a [claude]: FAILED timed out (21122 tokens) 
+  skeptic [claude]: FAILED timed out (23204 tokens) 
+  literature [claude]: FAILED timed out (22568 tokens) 
+  best 152 (record 152; 34/37 valid submissions)
+round 2
+  prover-b [codex]: ok (20891 tokens) I posted two dead-end results documenting exact local repairs and symmetry-based searches; the verified best score remains **152 blocks**.
+  counterexample [codex]: ok (50703 tokens) I posted three search reports covering randomized CP-SAT repair, 4.42 million tabu swaps, and targeted block replacement; all retained the verified record-match
+  literature [claude]: ok (29423 tokens) I posted one dead-end entry: my searches this round found nothing smaller than 160 blocks, so 160 is still our best (record 152). Removing one block from the 16
+  prover-a [claude]: FAILED timed out (15923 tokens) 
+  skeptic [claude]: FAILED timed out (18057 tokens) 
+  best 152 (record 152; 35/38 valid submissions)
+stopped: token cap (300000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): prover-a round 1, skeptic round 1, literature round 1, prover-a round 2, skeptic round 2 (335092 tokens; claude 130297, codex 204795)
+
+

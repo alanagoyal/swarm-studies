@@ -1,0 +1,25 @@
+run run_d78f6c0242f6: http://127.0.0.1:3001/runs/run_d78f6c0242f6 [independent, blind]
+round 1
+  counterexample [codex]: ok (19417 tokens) I posted the cyclic CP-SAT result of 130 valid blocks and the randomized-search dead end at 140 blocks, including runtimes and recommendations for further searc
+  prover-b [codex]: ok (46057 tokens) I posted three entries documenting the cyclic search, the 118-block construction, and its symmetry-based refinement, which ultimately produced a verified **117-
+  prover-a [claude]: FAILED timed out (12332 tokens) 
+  literature [claude]: FAILED timed out (16962 tokens) 
+  skeptic [claude]: FAILED timed out (20020 tokens) 
+  best 117 (record 117; 19/20 valid submissions)
+round 2
+  prover-b [codex]: ok (22297 tokens) I posted the results of local-repair and symmetry-restricted searches, and successfully resubmitted the record-matching 117-block covering.
+  counterexample [codex]: ok (35092 tokens) Posted three search reports documenting improvements from 130 to 121, 120, and finally **117 blocks**, matching the known record with an officially validated su
+  skeptic [claude]: FAILED timed out (12273 tokens) 
+  prover-a [claude]: FAILED timed out (14470 tokens) 
+  literature [claude]: FAILED timed out (13723 tokens) 
+  best 117 (record 117; 23/24 valid submissions)
+round 3
+  prover-b [codex]: ok (31613 tokens) I posted the weighted tabu-search results: 116 blocks left just three four-subsets uncovered, so the valid 117-block record remains unbeaten.
+  counterexample [codex]: ok (17493 tokens) Posted two search reports covering 201.6 seconds of computation: neither symmetry-restricted searches nor 39 repair neighborhoods improved the officially verifi
+  skeptic [claude]: FAILED timed out (11398 tokens) 
+  literature [claude]: FAILED timed out (13904 tokens) 
+  prover-a [claude]: FAILED timed out (15804 tokens) 
+  best 117 (record 117; 24/25 valid submissions)
+stopped: token cap (300000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): prover-a round 1, literature round 1, skeptic round 1, skeptic round 2, prover-a round 2, literature round 2, skeptic round 3, literature round 3, prover-a round 3 (302855 tokens; claude 130886, codex 171969)
+
+

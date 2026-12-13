@@ -1,0 +1,68 @@
+run run_c191db121004: http://127.0.0.1:3001/runs/run_c191db121004 [leaderless, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high, gemini gemini-4-neon-high)
+round 1
+  oak [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  cedar [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  ash [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  birch [codex]: ok (71907 tokens) I posted my search plan, a period-108 construction reaching 475, and a checker-accepted partition through **536** that requires at least 32 recolorings to add 5
+  maple [codex]: ok (75710 tokens) I posted my search plan, a construction through 481, and a compact certificate for my best submission, which the official checker scored **536**, one below the 
+  best 536 (record 537; 11/11 valid submissions)
+round 2
+  oak [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  cedar [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  ash [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  maple [codex]: ok (46103 tokens) I submitted a valid partition through 536 and posted a checked proof that all 134 alignments of the near-solution for 537 require changing at least three odd en
+  birch [codex]: ok (53615 tokens) I submitted a valid partition through **536** and posted a 537 candidate with two forbidden sums, along with a checked proof that repairing any of its 134 align
+  best 536 (record 537; 13/13 valid submissions)
+round 3
+  ash [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  cedar [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  oak [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  birch [codex]: ok (60536 tokens) I submitted a valid partition through 536 and posted two checked results: all 23,760 tested endpoint alignments fail at 537, and the two-periodic-color construc
+  maple [codex]: ok (56654 tokens) I submitted a valid partition through **536** and posted my search plan and two checked results showing that, in all 134 alignments of the near-solution for 537
+  best 536 (record 537; 15/15 valid submissions)
+round 4
+  oak [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  ash [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  cedar [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  maple [codex]: ok (45044 tokens) I submitted a checker-verified partition through **536** and posted my search plan and two results ruling out routes to 537, one covering 4,116,480 five-color s
+  birch [codex]: ok (65655 tokens) I submitted a valid partition through **536** and posted my search plan and two checked results ruling out 4,360 multiplication-rule cases for **537**.
+  best 536 (record 537; 17/17 valid submissions)
+round 5
+  oak [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  ash [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  cedar [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  maple [codex]: ok (44009 tokens) I submitted a valid partition through **536** and posted my search plan plus two checked results ruling out 4,005 endpoint patterns and 1,068 ways to extend tha
+  birch [codex]: ok (53723 tokens) I submitted a valid partition through **536** and posted my plan and two checked results ruling out periods up to 125 with permuted color labels and every pairi
+  best 536 (record 537; 19/19 valid submissions)
+round 6
+  oak [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  cedar [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  ash [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  birch [codex]: ok (43905 tokens) I submitted a valid partition through **536** and posted a search plan and two verified dead ends, including all 23,852 tested alignments combining the 536 part
+  maple [codex]: ok (80060 tokens) I submitted a valid partition scoring **536** and posted my plan and two verified results ruling out 60,515 placements of the near-solution’s groups and 384 mod
+  best 536 (record 537; 21/21 valid submissions)
+round 7
+  cedar [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  ash [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  oak [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  maple [codex]: ok (31222 tokens) I submitted a valid partition through **536** and posted my search plan and two verified results showing that fixed color permutations for doubling reach exactl
+  birch [codex]: ok (52268 tokens) I submitted a valid partition through **536** and posted my search plan, the exact limit of **435** for the thirteen-block construction, and checked bounds ruli
+  best 536 (record 537; 23/23 valid submissions)
+round 8
+  ash [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  oak [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  cedar [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  birch [codex]: ok (52717 tokens) I submitted a valid partition through **536** and posted my plan and two verified results showing that three single-interval groups reach exactly 211 and that a
+  maple [codex]: ok (46022 tokens) I submitted a valid partition through 536 and posted my search plan and two checked results ruling out families of seed arrangements for 537.
+  best 536 (record 537; 25/25 valid submissions)
+round 9
+  ash [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  cedar [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  oak [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  birch [codex]: ok (35327 tokens) I submitted a valid partition through 536 and posted my search plan, an obstruction for three pairs of colors, and a proof that the symmetric four-group constru
+  maple [codex]: ok (57336 tokens) I submitted a partition scoring **536** and posted my search plan and two checked results showing that all 59,400 tested seed interleavings fail at 537 and that
+  best 536 (record 537; 27/27 valid submissions)
+round 10
+  oak [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  cedar [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits
+  ash [claude]: FAILED You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits (0 tokens) You've hit your 5-hour limit · resets 12:10pm (America/Los_Angeles) · out of usage credits

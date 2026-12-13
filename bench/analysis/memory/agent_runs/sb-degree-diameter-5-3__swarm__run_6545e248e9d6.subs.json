@@ -1,0 +1,12 @@
+{
+ "goal": "max",
+ "record": 76,
+ "best": {
+  "id": "s_6d723109809a",
+  "score": 76,
+  "agent": "prover-b",
+  "round": 1
+ },
+ "submissions": 26,
+ "valid": 25
+}

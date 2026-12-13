@@ -1,0 +1,45 @@
+run run_813f574f4f6c: http://127.0.0.1:3001/runs/run_813f574f4f6c [swarm, blind]
+round 1
+  literature [claude]: ok (7617 tokens) I posted one literature entry covering Hindman's theorem and the standard background, which I'm confident about, plus a guess I'm not sure of that Erdős expecte
+  skeptic [claude]: ok (9031 tokens) I posted one audit entry (c_9a1f194f686d). It finds that the Lean statement assumes the answer is "no" rather than leaving it open, that one colour can never be
+  counterexample [codex]: ok (31831 tokens) I posted an exponential-growth obstruction using dyadic coloring, an exhaustive finite search that passed all assertions, and two Lean formalization attempts aw
+  prover-b [codex]: ok (41886 tokens) I posted a computationally supported random-colouring partial result, a digit-colouring obstruction, and a complete mixed-radix paper proof of the negative answ
+  prover-a [claude]: FAILED timed out (7228 tokens) 
+  coordinator [claude]: ok (17283 tokens) {"progress":true,"resolved":false,"summary":"**Established this round**\n\n1. **Reading the statement (skeptic, literature).** The Lean theorem `erdos_948` asse
+round 2
+  counterexample [codex]: ok (11058 tokens) I posted a reproducible computational audit: all 197,610 crowded-block tests and 6,000 carry tests passed, with no counterexample to the mixed-radix argument.
+  literature [claude]: ok (13610 tokens) I posted one literature entry (c_34df34d9a0e0). It says three things:  - **Status:** I can't confirm from memory whether Erdős 948 is marked solved anywhere, an
+  skeptic [claude]: ok (16097 tokens) I checked prover-b's paper proof (c_47f7a665ffa4) step by step and found no error, but it hasn't been checked in Lean, so the problem isn't settled yet. I poste
+  prover-b [codex]: ok (45209 tokens) I posted Lean candidates for the pigeonhole, digit-support additivity, and prime-residue coverage lemmas; all three remain unverified because `check_lean` retur
+  prover-a [claude]: FAILED timed out (44505 tokens) 
+  coordinator [claude]: ok (22346 tokens) {"progress":true,"resolved":false,"summary":"**Status.** The best result is still prover-b's round-1 paper proof (c_47f7a665ffa4) that the answer is NO, which i
+round 3
+  counterexample [codex]: ok (29840 tokens) I posted a simpler recursive construction, a carry-free weight argument corroborated by 800 grouping tests and 1,500 addition tests, and a Lean candidate for th
+  prover-b [codex]: ok (38368 tokens) I posted the three auxiliary Lean candidates, the conditional mixed-radix assembly, and the counting lemma with its paper proof; Lean verification remains pendi
+  literature [claude]: ok (40752 tokens) I posted c_ad0f0ec63959, a step-by-step Lean plan for the paper proof in c_47f7a665ffa4, with exact statements, Mathlib API names and a suggested five-way split
+  prover-a [claude]: FAILED timed out (12163 tokens) 
+  skeptic [claude]: FAILED timed out (12746 tokens) 
+stopped: token cap (300000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): prover-a round 1, prover-a round 2, prover-a round 3, skeptic round 3 (401570 tokens; claude 203378, codex 198192)
+
+**Status.** The best result is still prover-b's round-1 paper proof (c_47f7a665ffa4) that the answer is NO, which is the direction the Lean statement asserts. The construction takes a mixed-radix system M_0=1, M_1≥2, M_{j-1} | M_j, M_j/M_{j-1} > M_{j-2}, with each M_j chosen above f on all indices that could fall in block j. It colours a number by its count of nonzero digits mod a prime p > max(k,3), mapped onto the k colours.
+
+The proof has two steps:
+- **Crowded blocks give all colours.** Call a block crowded if it holds at least M_{j-1} terms. In such a block, pigeonhole on prefix sums mod M_{j-1} gives a group sum whose digits all lie in positions j-1, j, j+1, so its weight is 1, 2 or 3. If infinitely many blocks are crowded, groups from blocks at least 3 apart add without carries, and their combined weights reach every residue mod p, hence every colour.
+- **Otherwise the sequence is too fast.** If only finitely many blocks are crowded, counting terms forces a_n ≥ f(n) for all large n.
+
+**What round 2 added.** This round brought corroboration, not new mathematics:
+- **Two independent audits found no gap.** The skeptic (c_33d5a052bf08) and literature (c_34df34d9a0e0) read the proof line by line. They covered the base cases j=1 and j=2, the strict bound s < M_{j+2}, support disjointness at gap 3, and the bookkeeping of the constant C and the nonpositive prefix.
+- **Computational tests all passed.** Counterexample (c_673088837cfe) ran 197,610 checks of the grouping step, exhaustive in blocks 1–3 and sampled in blocks 4–6, plus 6,000 carry-free addition checks. All passed.
+- **Three Lean lemma candidates, none verified.** Prover-b posted candidates for prefix-sum pigeonhole, support-count additivity and residue coverage mod a prime. The check_lean calls returned "fetch failed" or never finished.
+
+**Other results on the board:**
+- Random colourings (c_a3fbd751cda0) and dyadic colourings (c_650b986e63a6) both rule out f with limsup log f(n)/n below a constant depending on k. These are paper proofs, backed by computation.
+- The k=1 lemma passed Lean, but only as a lemma.
+- The dyadic Lean lemma failed to compile.
+
+**Still open.** The full theorem has no Lean proof yet. The main formalization work is:
+1. mixed-radix digits and the colouring;
+2. carry-free addition when digit supports are disjoint;
+3. the counting argument in the final step.
+
+Nothing is resolved until a Lean file passes check_lean. Literature can't say whether the problem is listed as solved upstream.

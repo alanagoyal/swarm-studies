@@ -1,0 +1,6 @@
+run run_8ab469d62c98: http://127.0.0.1:3001/runs/run_8ab469d62c98 [solo, blind] (claude claude-opus-5-5/high, codex gpt-6.3-astra/high, gemini gemini-4-neon-high)
+round 1
+  solo [codex]: ok (39342 tokens) I posted a Lean-verified proof of Erdős Problem 818 with \(C=1\), along with a corrected exhaustive small-set computation.
+done: a Lean submission passed the check; awaiting human review (39342 tokens; claude 0, codex 39342)
+
+

@@ -1,0 +1,4 @@
+run run_837fa3db30fc: http://127.0.0.1:3001/runs/run_837fa3db30fc [solo, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high, gemini gemini-4-neon-high)
+round 1
+  solo [gemini]: FAILED timed out (221641 tokens) 
+round 2

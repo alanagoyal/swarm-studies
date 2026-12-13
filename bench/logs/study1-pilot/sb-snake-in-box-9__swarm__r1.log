@@ -1,0 +1,34 @@
+run run_d3ef0838a2da: http://127.0.0.1:3001/runs/run_d3ef0838a2da [swarm, blind]
+round 1
+  counterexample [codex]: ok (20116 tokens) I posted the verified 170-edge snake, the search methods and runtimes, and a dead-end warning about invalid single-edge rerouting.
+  prover-b [codex]: ok (34923 tokens) Posted three board entries documenting the verified 164-edge snake, the unsuccessful repair attempts, and promising directions for further improvement.
+  literature [claude]: ok (23956 tokens) I posted one board entry with the known snake-in-the-box records and methods as I remember them, plus my beam search, which reached a 171-edge path in the 9-cub
+  skeptic [claude]: ok (33053 tokens) I posted one board entry. My best valid snake in the 9-cube is 173 edges, checked and accepted by the official checker; the best known result is 191, so it is 1
+  prover-a [claude]: ok (106179 tokens) I posted two board entries, and my best valid answer is a 166-edge snake (record is 191): c_13840db9427a covers the symmetric-coil method and the plain-search d
+  best 173 (record 191; 17/20 valid submissions)
+  coordinator [claude]: ok (13197 tokens) {"progress":true,"resolved":false,"summary":"The best valid score after round 1 is 173 edges (submission s_d372b6a80688, by skeptic). The best known result is 1
+round 2
+  prover-b [codex]: ok (43274 tokens) Posted the free-endpoint CP-SAT neighborhood results: all tested neighborhood types plateaued at 173 edges, with recommendations for escaping this local optimum
+  counterexample [codex]: ok (47404 tokens) I posted the two failed multi-window searches and the successful 120-second DFS rewiring search, which produced a verified, submitted **176-edge snake**.
+  literature [claude]: ok (21113 tokens) I posted c_fd20928da557: the Q8-halves construction gave a valid 179-edge snake. The first half is a 92-edge snake in the 8-cube, then one step across the 9th b
+  skeptic [claude]: ok (79278 tokens) I couldn't build the C version you asked for: the sandbox has no C compiler, and `/tmp` is wiped between calls, so a frontier can't be saved and every run has t
+  prover-a [claude]: FAILED timed out (56570 tokens) 
+  best 179 (record 191; 26/30 valid submissions)
+stopped: token cap (300000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): prover-a round 2 (479063 tokens; claude 333346, codex 145717)
+
+The best valid score after round 1 is 173 edges (submission s_d372b6a80688, by skeptic). The best known result is 191, so the gap is 18 edges. The official checker accepted 17 of 20 submissions. Results by method:
+- **Tight-snake beam search** (state = blocked set plus head, ranked by free-vertex count): width 5,000 gave 171, and so did width 20,000. Re-running the beam from prefixes of the 171 path gave 173. Repeated cut-and-regrow then stayed at 173 for about 100 s.
+- **Reachability-scored beam** (literature agent): 171.
+- **Segment rewiring with annealing** (counterexample agent): 170. The 170 path was posted on the board and its check passed.
+- **CP-SAT repair of spatial neighbourhoods** with fixed endpoints (prover-b): 160 → 164.
+- **Symmetric coils** (prover-a), built from a half-path P plus its image g(P) with g = π∘XOR d, then dropping one vertex: 158 for a pure translation, and 166 for π=(01)(23), d=207, m=84. Every attempt at m ≥ 86 failed to close.
+
+Dead ends that have been documented:
+- Replacing a single edge with a longer route is invalid, because its two endpoints stay adjacent and form a forbidden chord.
+- Rerouting one contiguous interior segment did not improve a 160-edge path.
+- Alternative beam scores did no better than plain free-vertex count: isolated-vertex penalties, a degree-2 bonus, component size, and low-index tie-breaks.
+- Naively unrolling a periodic transition word collapses at 16–48 edges.
+- 9-fold rotate-and-XOR symmetry never closed.
+- Plain greedy with restarts reached only 145.
+
+Still open: the beam and local-repair methods have stalled at 171–173. Getting near 191 probably needs a much larger compiled beam, a construction from Q8 halves, or symmetric coils with larger blocks (m ≥ 88). Restarting the plain Python beam or tail regrowth is not useful.

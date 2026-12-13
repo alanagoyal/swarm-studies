@@ -1,0 +1,32 @@
+run run_7cf565996596: http://127.0.0.1:3001/runs/run_7cf565996596 [solo, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high, gemini gemini-4-neon-high)
+round 1
+  solo [gemini] hit the plan limit: FAILED Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h59m31s. (219730 tokens) 
+  solo: waiting 15 min for the gemini limit to reset
+  solo [gemini] hit the plan limit: FAILED Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h44m28s. (0 tokens) 
+  solo: waiting 15 min for the gemini limit to reset
+  solo [gemini] hit the plan limit: FAILED Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h29m25s. (0 tokens) 
+  solo: waiting 15 min for the gemini limit to reset
+  solo [gemini] hit the plan limit: FAILED Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h14m22s. (0 tokens) 
+  solo: waiting 15 min for the gemini limit to reset
+  solo [gemini] hit the plan limit: FAILED Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 59m18s. (0 tokens) 
+  solo: waiting 15 min for the gemini limit to reset
+  solo [gemini] hit the plan limit: FAILED Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 44m15s. (0 tokens) 
+  solo: waiting 15 min for the gemini limit to reset
+  solo [gemini] hit the plan limit: FAILED Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 29m12s. (0 tokens) 
+  solo: waiting 15 min for the gemini limit to reset
+  solo [gemini] hit the plan limit: FAILED Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 14m9s. (0 tokens) 
+  solo: waiting 15 min for the gemini limit to reset
+  solo [gemini]: FAILED timed out (219070 tokens) 
+  best 183 (record 191; 3/4 valid submissions)
+round 2
+  solo [gemini]: FAILED timed out (276536 tokens) 
+  best 184 (record 191; 4/5 valid submissions)
+round 3
+  solo [gemini]: FAILED timed out (212285 tokens) 
+  best 184 (record 191; 4/5 valid submissions)
+round 4
+  solo [gemini]: FAILED timed out (265825 tokens) 
+  best 186 (record 191; 5/7 valid submissions)
+stopped: token cap (1000000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): solo round 1, solo round 2, solo round 3, solo round 4 (1193446 tokens; claude 0, codex 0, gemini 1193446; waited for plan limits 120 min)
+
+

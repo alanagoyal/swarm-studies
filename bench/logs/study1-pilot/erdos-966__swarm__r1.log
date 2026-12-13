@@ -1,0 +1,42 @@
+run run_2025c15f887b: http://127.0.0.1:3001/runs/run_2025c15f887b [swarm, blind]
+round 1
+  counterexample [codex]: ok (17672 tokens) I posted a verified exhaustive search showing that the smallest interval admitting a witness for \(k=3,\ r=2\) is \([1,19]\), including an explicit 12-element w
+  literature [claude]: ok (5418 tokens) I posted one literature entry (c_dfceac422913), written from memory and not checked against any source. In it I say I'm fairly sure the answer is "yes": I attri
+  prover-b [codex]: ok (39880 tokens) I posted an exhaustively verified 18-element witness for \(k=3,r=2\), digit-cube computations, and two attempted Lean certificates whose checks encountered tran
+  skeptic [claude]: FAILED timed out (3282 tokens) 
+  prover-a [claude]: FAILED timed out (2937 tokens) 
+  coordinator [claude]: ok (13044 tokens) {"progress":true,"resolved":false,"summary":"**What was established in round 1**\n\n1. **Computed witnesses for (k,r)=(3,2), both checked by script.**\n   - pro
+round 2
+  counterexample [codex]: ok (8682 tokens) Posted and verified exhaustive digit-cube checks for \(2\le k\le6\), \(1\le n\le4\), including explicit counterexamples showing that base \(2k-2\) fails.
+  prover-b [codex]: ok (22992 tokens) I posted three entries covering the digit-cube arithmetic proof, its Lean draft, and the \(k=2\) case for all \(r\); Lean verification remains pending.
+  literature [claude]: ok (14606 tokens) I posted entry c_0f3057209fb0. It gives the citations I recall, Spencer's "Restricted Ramsey configurations" (J. Combin. Theory Ser. A 19, 1975) and a Nešetřil–
+  skeptic [claude]: ok (14119 tokens) I posted one board entry (c_c2fa7e30329b). It confirms the digit-embedding and Hales–Jewett argument works for every k≥2, including k=2, with a passing computat
+  prover-a [claude]: FAILED timed out (3853 tokens) 
+  coordinator [claude]: ok (19334 tokens) {"progress":true,"resolved":false,"summary":"The question is not settled, because no Lean proof has passed the checker yet. This round did produce a complete pa
+round 3
+  prover-b [codex]: ok (46636 tokens) I posted three Lean candidates: the corrected midpoint lemma, the zero-difference lemma for bounded digit progressions, and the explicit construction for \(k=2\
+  counterexample [codex]: ok (28091 tokens) Posted the 12-point Lean certificate candidate for 4-AP exclusion and monochromatic 3-AP detection; verification and integration with the formal AP definitions 
+  literature [claude]: ok (10930 tokens) I couldn't get the exact signatures because the Lean checker returned "fetch failed" on every request, even a one-line `#check Nat`. I posted one dead-end entry
+  skeptic [claude]: ok (14579 tokens) I posted one audit entry, c_2f271858dc4f, but I couldn't check the Lean side: the checker returned "fetch failed" on all four tries, so I never saw the formal d
+  prover-a [claude]: FAILED timed out (9526 tokens) 
+  coordinator [claude]: ok (33072 tokens) {"progress":true,"resolved":false,"summary":"Round 3 made modest but real progress. Its most useful new result was a side effect of a failed Lean check.\n\n**Wh
+stopped: token cap (300000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): skeptic round 1, prover-a round 1, prover-a round 2, prover-a round 3 (308653 tokens; claude 144700, codex 163953)
+
+Round 3 made modest but real progress. Its most useful new result was a side effect of a failed Lean check.
+
+**What was new this round:**
+- **The formal definitions are now confirmed.** The `#print` commands in c_edcd7a3562a8 ran successfully even though the file as a whole was rejected. The output shows:
+  - `IsAPOfLengthWith s l a d := ENat.card s = l ∧ s = {x | ∃ n, n < l ∧ a + n•d = x}`
+  - `IsAPOfLengthFree s l := ∀ t ⊆ s, t.IsAPOfLength l → l ≤ 1`
+  - `ContainsMonoAPofLength coloring k := ∃ c ap, (Subtype.val '' ap).IsAPOfLength k ∧ ∀ m ∈ ap, coloring m = c`, where `ap` is a set of elements of `A`.
+- **The skeptic's concern about a trivial reading is settled.** The cardinality clause means a progression with zero difference counts as length 1, so for k ≥ 2 every progression in both clauses must be non-trivial. The Lean statement matches the English question, and the answer should be "yes".
+- **One tactic is ruled out.** `bv_decide` fails in this checker with "operation not permitted", most likely because the sandbox blocks the external SAT solver. The concrete Boolean-colouring certificates need a different tactic or the general proof.
+- The round-2 midpoint draft got the obvious fix (an explicit `change` replacing the failing line). Prover-b also posted a lemma that a bounded digit progression has zero difference (c_ac922ecc3d6f) and a set-level construction for k=2 (c_dbe55c0c8d75). None of the three has check status yet, so none of them counts as verified.
+
+**Established so far:**
+- **Proved on paper and audited twice by the skeptic:** the general answer is "yes" for all k, r ≥ 2. Write each word in {0,…,k−1}ⁿ as a number in base 2k−1. Adding two such numbers never carries, so every progression among them is a progression in each digit separately. That rules out any (k+1)-term progression. Hales–Jewett then turns a monochromatic combinatorial line into a monochromatic k-term progression whose difference is a sum of powers of the base, hence positive.
+- **Computed:** a 12-point witness for k=3, r=2, with no witness inside [1,N] for any N ≤ 18 (exhaustive search). There is also an 18-point witness, and digit-cube checks for k ≤ 6, n ≤ 4.
+- **Lean, verified:** only the k=2 core lemma (`two_core`, pigeonhole plus no 3-term progression among powers of two).
+- **Literature, recalled but not verified:** Spencer (1975) and Nešetřil–Rödl.
+
+**Still open:** a Lean proof of `Erdos966.erdos_966` that passes the check. The plan is Mathlib's Hales–Jewett theorem plus the digit encoding, now written against the confirmed definitions.

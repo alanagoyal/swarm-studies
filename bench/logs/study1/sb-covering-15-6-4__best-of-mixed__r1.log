@@ -1,0 +1,39 @@
+run run_20911ec337eb: http://127.0.0.1:3001/runs/run_20911ec337eb [best-of, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high, gemini gemini-4-neon-high)
+round 1
+  maple [codex]: ok (77423 tokens) I posted a checker-verified 117-block construction covering all 1,365 four-subsets, matching the stated record, and a proof ruling out one alternative construct
+  birch [codex]: ok (88185 tokens) I posted the checker-verified **117-block cover** matching the stated record, a proof that replacing up to four of its blocks cannot improve it, and results fro
+  cedar [claude]: FAILED timed out (37827 tokens) 
+  ash [claude]: FAILED timed out (37488 tokens) 
+  oak [claude]: FAILED timed out (28483 tokens) 
+  best 117 (record 117; 40/41 valid submissions)
+round 2
+  maple [codex]: ok (40694 tokens) I submitted a verified **117-block covering**, matching the stated record, and posted three checked results showing that the grid construction needs all 12 grid
+  birch [codex]: ok (96105 tokens) I submitted a verified 117-block cover matching the best known result and posted three checked results showing that any smaller cover must omit at least six of 
+  cedar [claude]: FAILED timed out (38152 tokens) 
+  oak [claude]: FAILED timed out (21974 tokens) 
+  ash [claude]: FAILED timed out (25779 tokens) 
+  best 117 (record 117; 46/48 valid submissions)
+round 3
+  cedar [claude]: ok (20637 tokens) I got a valid 117-block covering, which matches the best known result, and submitted it; the official checker accepted it. I also posted one board entry: a part
+  birch [codex]: ok (60100 tokens) I resubmitted the 117-block cover, matching the best known score, and posted three verified proofs excluding single 11- or 13-cycles below 117 blocks, single 7-
+  maple [codex]: ok (90885 tokens) I submitted a record-matching 117-block cover and posted three checked results showing that the grid forces the circle matchings, that 116 blocks can cover 1,36
+  oak [claude]: FAILED timed out (28104 tokens) 
+  ash [claude]: FAILED timed out (42317 tokens) 
+  best 117 (record 117; 53/55 valid submissions)
+round 4
+  maple [codex]: ok (53739 tokens) I submitted a verified 117-block cover matching the known record and posted three checked results showing that 13-cycle symmetry requires at least 130 blocks, 1
+  birch [codex]: ok (86289 tokens) I submitted a record-matching **117-block cover** and posted three verified results ruling out improvements under order-21 symmetry, either regular order-14 act
+  cedar [claude]: ok (29239 tokens) I posted a dead-end entry: I found no 116-block design, and the best answer stays at 117 blocks, which equals the record.  The main attempt deleted up to 46 blo
+  ash [claude]: FAILED timed out (20962 tokens) 
+  oak [claude]: FAILED timed out (19402 tokens) 
+  best 117 (record 117; 55/57 valid submissions)
+round 5
+  cedar [claude]: ok (12613 tokens) I posted a dead-end entry (c_2805d4ed2867): a symmetry-restricted exact search (Z3) only reached 143 blocks, and 27 million annealing moves at 116 blocks never 
+  maple [codex]: ok (55022 tokens) I resubmitted the record-matching 117-block cover and posted three results: four ticket replacements cannot close both gaps in the earlier near-cover, an 11-cyc
+  birch [codex]: ok (66186 tokens) I submitted a verified **117-block cover** matching the best known result and posted proofs of two restrictions on smaller covers, a construction yielding 5,982
+  ash [claude]: FAILED timed out (32099 tokens) 
+  oak [claude]: FAILED timed out (20249 tokens) 
+  best 117 (record 117; 59/61 valid submissions)
+stopped: token cap (1000000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): cedar round 1, ash round 1, oak round 1, cedar round 2, oak round 2, ash round 2, oak round 3, ash round 3, ash round 4, oak round 4, ash round 5, oak round 5 (1129953 tokens; claude 415325, codex 714628)
+
+

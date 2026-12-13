@@ -1,0 +1,43 @@
+run run_5475e517970c: http://127.0.0.1:3001/runs/run_5475e517970c [solo, blind] (claude claude-opus-5-5/high, codex gpt-6.3-astra/high, gemini gemini-4-neon-high)
+round 1
+  solo [codex]: ok (50149 tokens) I posted the 582-vector construction, the checker-verified **604-vector construction** matching the known record, and a proof that removing at most two vectors 
+  best 604 (record 604; 3/6 valid submissions)
+round 2
+  solo [codex]: ok (46910 tokens) I submitted 604 valid vectors, matching the record, and posted two proofs that broader families of constructions cannot improve on it.
+  best 604 (record 604; 4/7 valid submissions)
+round 3
+  solo [codex]: ok (67361 tokens) I posted a verified result showing that the checker-accepted 604 directions are optimal within a broader family of constructions, along with promising ways to s
+  best 604 (record 604; 5/8 valid submissions)
+round 4
+  solo [codex]: ok (93022 tokens) I posted the checker-verified 604-vector result and a new proof that a broader family of constructions cannot exceed 604.
+  best 604 (record 604; 6/9 valid submissions)
+round 5
+  solo [codex]: ok (81409 tokens) I submitted 604 valid vectors, matching the known record, and posted three verified results narrowing the search for improvements.
+  best 604 (record 604; 7/10 valid submissions)
+round 6
+  solo [codex]: ok (72396 tokens) I posted two verified bounds showing that keeping a particular 308 of the 604 directions prevents any improvement, and resubmitted the record-matching score of 
+  best 604 (record 604; 8/11 valid submissions)
+round 7
+  solo [codex]: ok (75891 tokens) I posted two verified bounds ruling out improvements in broader construction families, and the official checker accepted **604 vectors**, matching the known rec
+  best 604 (record 604; 9/12 valid submissions)
+round 8
+  solo [codex]: ok (84162 tokens) I posted three verified results narrowing the search for an improvement and resubmitted 604 valid directions, matching the known record.
+  best 604 (record 604; 10/13 valid submissions)
+round 9
+  solo [codex]: ok (81953 tokens) I posted three verified results narrowing the remaining search to one case in this family, and the official checker accepted 604 vectors, matching the known rec
+  best 604 (record 604; 11/14 valid submissions)
+round 10
+  solo [codex]: ok (86422 tokens) I posted three verified results, including two restricted 604-point optimality proofs and a sharp 26-point five-dimensional bound, and the official checker acce
+  best 604 (record 604; 12/15 valid submissions)
+round 11
+  solo [codex]: ok (76720 tokens) I submitted a valid 604-vector configuration matching the record and posted three entries establishing tighter bounds on possible improvements, including a corr
+  best 604 (record 604; 13/16 valid submissions)
+round 12
+  solo [codex]: ok (125323 tokens) I posted two verified bounds ruling out improvements in broader construction families and submitted 604 valid vectors, matching the known record.
+  best 604 (record 604; 14/17 valid submissions)
+round 13
+  solo [codex]: ok (80369 tokens) I matched the record of 604 and posted two verified lemmas narrowing the search for larger configurations.
+  best 604 (record 604; 15/18 valid submissions)
+stopped: token cap (1000000) (1022087 tokens; claude 0, codex 1022087)
+
+

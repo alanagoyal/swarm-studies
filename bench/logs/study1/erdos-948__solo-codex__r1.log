@@ -1,0 +1,6 @@
+run run_675f10b082fc: http://127.0.0.1:3001/runs/run_675f10b082fc [solo, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  solo [codex]: ok (41337 tokens) I posted a Lean-verified proof that the answer to Erdős Problem 948 is **no**, together with the colouring construction and reproducible finite checks.
+done: a Lean submission passed the check; awaiting human review (41337 tokens; claude 0, codex 41337)
+
+

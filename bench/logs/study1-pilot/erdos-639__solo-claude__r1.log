@@ -1,0 +1,22 @@
+run run_736a164fa83e: http://127.0.0.1:3001/runs/run_736a164fa83e [solo, blind]
+round 1
+  solo [claude]: ok (17029 tokens) I posted one partial result (entry c_5230c2407c1c, check passed): a computer search shows the n²/4 bound holds exactly for n = 7–10 (exhaustive for n ≤ 6, where
+round 2
+  solo [claude]: ok (7562 tokens) I posted a literature entry, but it adds no new proof. It cites from memory, without checking, that Keevash and Sudakov (2004) proved the n²/4 bound for large n
+round 3
+  solo [claude]: ok (26886 tokens) I posted a Lean proof (c_f504576b1fb6) that for every n there are at most 2·⌊n²/4⌋ edges in no one-colour triangle — twice the conjectured n²/4, so the question
+round 4
+  solo [claude]: ok (35845 tokens) I posted entry c_f289e8af1a56: a Lean proof, which compiles as lemmas only and does not settle the question, that any red/blue colouring of the complete graph o
+round 5
+  solo [claude]: ok (35141 tokens) I posted entry c_ca42413325f8, a Lean-checked proof that for n ≥ 6 at most ⌊3n²/8⌋ edges lie outside every one-colour triangle (improving my earlier 2n²/5 bound
+round 6
+  solo [claude]: ok (42107 tokens) I posted one dead-end entry (c_3a4e39c4d085, code check passed) showing that two natural counting shortcuts to the n²/4 bound fail, with computer-checked counte
+round 7
+  solo [claude]: ok (37589 tokens) I posted a paper lemma (c_11109d645557, computer check passed for n = 7–9, not yet in Lean) showing the problem reduces to the case where no four points have al
+round 8
+  solo [claude]: ok (52031 tokens) I posted one entry (c_4d62ef94a13a): by computer plus a short induction argument, the n²/4 bound now holds for every n from 7 to 18, up from 7 to 10 before. The
+round 9
+  solo [claude]: FAILED timed out (10874 tokens) 
+stopped: time cap (90 min). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): solo round 9 (265064 tokens; claude 265064, codex 0)
+
+

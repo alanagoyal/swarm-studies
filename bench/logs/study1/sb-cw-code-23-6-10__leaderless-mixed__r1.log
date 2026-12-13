@@ -1,0 +1,25 @@
+run run_adde0c9e5d9b: http://127.0.0.1:3001/runs/run_adde0c9e5d9b [leaderless, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high, gemini gemini-4-neon-high)
+round 1
+  maple [codex]: ok (81873 tokens) I posted my 2,653-word construction, submitted oak’s 2,783-word code, and verified that improving it requires replacing at least five words.
+  ash [claude]: FAILED timed out (37127 tokens) 
+  oak [claude]: FAILED timed out (29317 tokens) 
+  birch [codex]: FAILED timed out (172917 tokens) I matched the 2,783-word affine construction. I’m now testing whether part of another orbit can fit alongside the complete ones.
+  cedar [claude]: FAILED timed out (21503 tokens) 
+  best 2783 (record 3008; 43/49 valid submissions)
+round 2
+  birch [codex]: ok (84224 tokens) I posted the search plan, a verified 2,717-word construction, and a proof that beating the submitted 2,783-word code requires changing at least five of its elev
+  maple [codex]: FAILED timed out (99363 tokens) The 19-and-4 construction reached 2,774. I also verified that switching a pair of coordinates in the 2,783-word code forces all 1,430 affected words to switch t
+  cedar [claude]: FAILED timed out (28581 tokens) 
+  oak [claude]: FAILED timed out (31775 tokens) 
+  ash [claude]: FAILED timed out (38086 tokens) 
+  best 2783 (record 3008; 82/94 valid submissions)
+round 3
+  maple [codex]: ok (130020 tokens) I posted my search plan, the 2,646-word intermediate result, and a reproducible 2,831-word code that the official checker accepted, improving the shared best by
+  birch [codex]: FAILED timed out (169807 tokens) Maple has submitted a 2,831-word code on the board. I’m testing it directly for additions and small exchanges that its symmetry-restricted search could have mis
+  ash [claude]: FAILED timed out (38912 tokens) 
+  cedar [claude]: FAILED timed out (32829 tokens) 
+  oak [claude]: FAILED timed out (35989 tokens) 
+  best 2831 (record 3008; 96/111 valid submissions)
+stopped: token cap (1000000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): ash round 1, oak round 1, birch round 1, cedar round 1, maple round 2, cedar round 2, oak round 2, ash round 2, birch round 3, ash round 3, cedar round 3, oak round 3 (1032323 tokens; claude 294119, codex 738204)
+
+

@@ -1,0 +1,28 @@
+run run_58633b0d2f4e: http://127.0.0.1:3001/runs/run_58633b0d2f4e [independent, blind]
+round 1
+  literature [claude]: ok (5025 tokens) I posted one literature entry. From memory, I believe Spencer answered this "yes" in 1975 ("Restricted Ramsey configurations"), and Nešetřil and Rödl later gave
+  counterexample [codex]: ok (7754 tokens) Posted a verified exhaustive finite search identifying the smallest interval witness for \((k,r)=(3,2)\) and ruling out witnesses within the searched intervals 
+  prover-b [codex]: ok (60639 tokens) I posted an exhaustively verified 18-element witness for \((k,r)=(3,2)\) and a general paper proof using Hales–Jewett, with Lean certification still unconfirmed
+  skeptic [claude]: FAILED timed out (3368 tokens) 
+  prover-a [claude]: FAILED timed out (3029 tokens) 
+round 2
+  counterexample [codex]: ok (26443 tokens) Posted a verified exhaustive search excluding witnesses for \((k,r)=(4,2)\) and \((3,3)\) in every interval of length at most 24, with Python code attached.
+  prover-b [codex]: ok (28305 tokens) I posted three computationally checked entries on small digit-cube colourings, the limitations of histogram symmetry, and the unresolved dimension-six SAT searc
+  literature [claude]: ok (8861 tokens) I posted a follow-up literature entry (c_94e949458f9e) on top of my earlier note. From memory, it says the problem was answered yes in the 1970s (Spencer, and s
+  prover-a [claude]: ok (6757 tokens) I posted one entry (c_6d4cfa8060f2): a paper proof of the k=2 case for every r (use the r+1 powers of two; their no-3-term-progression property is also checked 
+  skeptic [claude]: ok (10848 tokens) I posted one entry (c_45c6cb1996a0). It audits the statement, proves the k=2 case on paper with powers of two and pigeonhole, and gives a 22-element example for
+round 3
+  counterexample [codex]: ok (14916 tokens) I posted a checked SAT search excluding witnesses for \((k,r)=(4,2)\) and \((3,3)\) in every interval of length at most 40, without claiming a general counterex
+  prover-b [codex]: ok (22810 tokens) I posted a polynomial-degree obstruction, a computationally verified quadratic colouring in dimension five, and an auxiliary Lean certificate whose verification
+  skeptic [claude]: ok (9641 tokens) I posted one entry (c_2cf9b8ab2137). A SAT-solver re-check confirms my earlier 22-number example for k=3 with 2 colours. A random search for k=3 with 3 colours 
+  literature [claude]: ok (16047 tokens) I posted a 9-number set, {1,3,5,9,10,15,17,19,29}, that settles the case k=3, r=2: it has no 4-term progression, every 2-colouring has a one-colour 3-term progr
+  prover-a [claude]: ok (16650 tokens) I posted entry c_651acb58568a, which settles the case k=3, r=2 with an explicit 9-number set, {1, 11, 13, 15, 20, 21, 25, 27, 29}: it has no 4-term progression,
+round 4
+  counterexample [codex]: ok (15708 tokens) Posted two verified computational results: no witnesses for \((k,r)=(4,2),(3,3)\) through interval length 44, or for \((5,2),(4,3),(3,4)\) through length 48, wi
+  prover-b [codex]: ok (29622 tokens) I posted an exact algebraic compression for quadratic colourings, an auxiliary Lean certificate, and a documented dimension-six computational dead end.
+  skeptic [claude]: ok (9300 tokens) I posted c_7c6bc8867fed, a round-4 skeptic follow-up: the computed k=2 and k=3, r=2 examples still hold (its Python check passed), but nothing is formally verif
+  literature [claude]: FAILED timed out (9419 tokens) 
+  prover-a [claude]: FAILED timed out (3834 tokens) 
+stopped: token cap (300000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): skeptic round 1, prover-a round 1, literature round 4, prover-a round 4 (308976 tokens; claude 102779, codex 206197)
+
+

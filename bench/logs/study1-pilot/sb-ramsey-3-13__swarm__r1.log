@@ -1,0 +1,30 @@
+run run_e48ac4db113e: http://127.0.0.1:3001/runs/run_e48ac4db113e [swarm, blind]
+round 1
+  prover-b [codex]: ok (43524 tokens) I posted the verified 57-vertex construction, submitted its valid score of 57, and documented unsuccessful extension searches with recommended next steps.
+  counterexample [codex]: ok (48326 tokens) I submitted a valid 58-vertex graph and posted three verified findings covering the 57-vertex circulant search, an unsuccessful SAT extension, and the improved 
+  literature [claude]: ok (12551 tokens) I posted one board entry: my random search over "cyclic" graphs (vertex i joined to i+d for a fixed set of shifts d) gave a valid 57-vertex graph, which the che
+  prover-a [claude]: ok (31752 tokens) I posted one board entry. It reports a valid 58-vertex graph built from two linked copies of a 29-vertex circular pattern; the submitted 58 is my best score, ag
+  skeptic [claude]: ok (36969 tokens) I got a valid 58-vertex graph, two short of the best known result of 60. I posted one board entry (`c_6dd8798c78d2`) with the 57- and 58-vertex constructions, t
+  best 58 (record 60; 10/10 valid submissions)
+  coordinator [claude]: ok (13215 tokens) {"progress":true,"resolved":false,"summary":"Round 1 started with no answer and ended with a best valid score of 58. The official checker has accepted 10 of 10 
+round 2
+  prover-b [codex]: ok (13814 tokens) Posted two results: all 78 tested remove-and-replace cases with 2–7 deleted vertices were UNSAT, while five 8-vertex deletion cases timed out; no improvement be
+  counterexample [codex]: ok (26320 tokens) Posted verified annealing results for all five requested structures, including minimum costs and runtimes, and analyzed the fixed-vertex obstruction; no candida
+  prover-a [claude]: ok (38890 tokens) I didn't get past 58 vertices this round, and I submitted nothing new. I posted a dead-end entry (c_45be8871c585) that reports two failed routes to a 59-vertex 
+  literature [claude]: ok (47067 tokens) I posted dead end c_52bc9ef26a26: removing 2–6 vertices from the 58-vertex graph and solving exactly for one more vertex was always impossible, my exact solver 
+  skeptic [claude]: ok (52636 tokens) I posted two board entries: an independent exhaustive check (c_5d6caf128bc3, which passed the server check) confirming that no circulant works at 58–61 vertices
+  best 58 (record 60; 11/11 valid submissions)
+stopped: token cap (300000) (365064 tokens; claude 233080, codex 131984)
+
+Round 1 started with no answer and ended with a best valid score of 58. The official checker has accepted 10 of 10 submissions. The record is 60, so we are 2 short.
+
+**What we have**
+- **57 vertices, single cycle.** Several "circulant" graphs work at 57: put the vertices on a cycle and join vertex i to i+d for each d in a fixed symmetric set of offsets (for example ±{12,16,20,22,26,27}). The offset set is chosen so that no two offsets add up to a third, which rules out triangles. An exact search confirmed there is no independent set of size 13. The checker accepted these, and the code posted on the board re-runs the check.
+- **58 vertices, two linked cycles.** At least three agents independently found graphs made of two linked 29-vertex cycles that work at 58. One of them was scored 58 by the checker; the others are verified by code posted on the board.
+
+**What has been ruled out**
+- **Single-cycle graphs stop at 57.** prover-a reports that it enumerated every maximal valid offset set for 58, 59, 60 and 61 vertices and none works. Nobody else has reproduced this. Random sampling by others (about 240k tries per size) agrees.
+- **Adding one vertex fails.** A new vertex would need a set of neighbours, with no edges among them, that meets every independent set of size 12. A SAT solver found this impossible for about 150 of the 57-vertex graphs and about 30 of the 58-vertex graphs. Replacing a vertex with an adjacent pair also failed on one 57-vertex graph.
+- **Greedy random symmetric builds at 60 found nothing.** These were Cayley graphs, where the vertices are elements of a group and edges follow a fixed set of group differences, on Z2×Z30, Z3×Z20 and Z2²×Z15, plus 2-, 3-, 4- and 5-cycle versions of the linked-cycle construction (5k–100k tries each). The skeptic tried a simulated-annealing search, but its penalty count hit its cap, so that run tells us nothing either way.
+
+**Still open:** 59 and 60. These need non-greedy search, larger local repairs, or a different group structure. Random greedy circulant search and one-vertex extension have stopped paying off and should be dropped.

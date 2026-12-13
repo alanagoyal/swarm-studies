@@ -1,0 +1,357 @@
+{
+ "tag": "screen-puzzles-2",
+ "overall": [
+  {
+   "setup": "solo-codex",
+   "gap": 0.8309002764949012,
+   "solved": null,
+   "tokens": 316738,
+   "runs": 4
+  }
+ ],
+ "rows": [
+  {
+   "problem": "sb-cw-code-23-6-10",
+   "setup": "solo-codex",
+   "runs": 1,
+   "unfinished": 0,
+   "values": [
+    0.8080204778156996
+   ],
+   "score": "0.81",
+   "best": "2783",
+   "tokens": 335479,
+   "minutes": 55
+  },
+  {
+   "problem": "sb-degree-diameter-6-3",
+   "setup": "solo-codex",
+   "runs": 1,
+   "unfinished": 0,
+   "values": [
+    0.810126582278481
+   ],
+   "score": "0.81",
+   "best": "111",
+   "tokens": 313823,
+   "minutes": 38
+  },
+  {
+   "problem": "sb-kissing-11",
+   "setup": "solo-codex",
+   "runs": 1,
+   "unfinished": 0,
+   "values": [
+    0.9123505976095617
+   ],
+   "score": "0.91",
+   "best": "582",
+   "tokens": 300477,
+   "minutes": 27
+  },
+  {
+   "problem": "sb-shannon-c7-5",
+   "setup": "solo-codex",
+   "runs": 1,
+   "unfinished": 0,
+   "values": [
+    0.7931034482758621
+   ],
+   "score": "0.79",
+   "best": "343",
+   "tokens": 317174,
+   "minutes": 46
+  }
+ ],
+ "runs": [
+  {
+   "id": "run_9befc6d891f7",
+   "question_id": "sb-degree-diameter-6-3",
+   "status": "stopped",
+   "round": 6,
+   "config": {
+    "arm": "solo",
+    "seed": "1",
+    "blind": true,
+    "curve": [
+     {
+      "best": 111,
+      "round": 1,
+      "tokens": 76659
+     },
+     {
+      "best": 111,
+      "round": 2,
+      "tokens": 168897
+     },
+     {
+      "best": 111,
+      "round": 3,
+      "tokens": 211180
+     },
+     {
+      "best": 111,
+      "round": 4,
+      "tokens": 243115
+     },
+     {
+      "best": 111,
+      "round": 5,
+      "tokens": 281481
+     },
+     {
+      "best": 111,
+      "round": 6,
+      "tokens": 313823
+     }
+    ],
+    "setup": "solo-codex",
+    "agents": [
+     {
+      "name": "solo",
+      "role": "prover",
+      "engine": "codex"
+     }
+    ],
+    "rounds": 100,
+    "minutes": 90,
+    "maxTokens": 300000,
+    "early_stop": false,
+    "experiment": "screen-puzzles-2",
+    "estimated_tokens": 0,
+    "rate_limit_waits": [],
+    "tokens_by_engine": {
+     "codex": 313823,
+     "claude": 0
+    }
+   },
+   "tokens": 313823,
+   "stop_reason": "token cap (300000)",
+   "started_at": "2026-12-04T19:43:04.281Z",
+   "ended_at": "2026-12-04T20:21:21.289Z",
+   "goal": "max",
+   "record": 126,
+   "best": 111,
+   "best_agent": "solo",
+   "best_round": 1
+  },
+  {
+   "id": "run_1ed7f0ccc560",
+   "question_id": "sb-kissing-11",
+   "status": "stopped",
+   "round": 9,
+   "config": {
+    "arm": "solo",
+    "seed": "1",
+    "blind": true,
+    "curve": [
+     {
+      "best": 582,
+      "round": 1,
+      "tokens": 32636
+     },
+     {
+      "best": 582,
+      "round": 2,
+      "tokens": 80181
+     },
+     {
+      "best": 582,
+      "round": 3,
+      "tokens": 108706
+     },
+     {
+      "best": 582,
+      "round": 4,
+      "tokens": 132737
+     },
+     {
+      "best": 582,
+      "round": 5,
+      "tokens": 176395
+     },
+     {
+      "best": 582,
+      "round": 6,
+      "tokens": 227849
+     },
+     {
+      "best": 582,
+      "round": 7,
+      "tokens": 249946
+     },
+     {
+      "best": 582,
+      "round": 8,
+      "tokens": 281082
+     },
+     {
+      "best": 582,
+      "round": 9,
+      "tokens": 300477
+     }
+    ],
+    "setup": "solo-codex",
+    "agents": [
+     {
+      "name": "solo",
+      "role": "prover",
+      "engine": "codex"
+     }
+    ],
+    "rounds": 100,
+    "minutes": 90,
+    "maxTokens": 300000,
+    "early_stop": false,
+    "experiment": "screen-puzzles-2",
+    "estimated_tokens": 0,
+    "rate_limit_waits": [],
+    "tokens_by_engine": {
+     "codex": 300477,
+     "claude": 0
+    }
+   },
+   "tokens": 300477,
+   "stop_reason": "token cap (300000)",
+   "started_at": "2026-12-04T19:43:04.284Z",
+   "ended_at": "2026-12-04T20:10:25.707Z",
+   "goal": "max",
+   "record": 604,
+   "best": 582,
+   "best_agent": "solo",
+   "best_round": 1
+  },
+  {
+   "id": "run_29fe19126326",
+   "question_id": "sb-cw-code-23-6-10",
+   "status": "stopped",
+   "round": 6,
+   "config": {
+    "arm": "solo",
+    "seed": "1",
+    "blind": true,
+    "curve": [
+     {
+      "best": 2783,
+      "round": 1,
+      "tokens": 67735
+     },
+     {
+      "best": 2783,
+      "round": 2,
+      "tokens": 160334
+     },
+     {
+      "best": 2783,
+      "round": 3,
+      "tokens": 229605
+     },
+     {
+      "best": 2783,
+      "round": 4,
+      "tokens": 266982
+     },
+     {
+      "best": 2783,
+      "round": 5,
+      "tokens": 298126
+     },
+     {
+      "best": 2783,
+      "round": 6,
+      "tokens": 335479
+     }
+    ],
+    "setup": "solo-codex",
+    "agents": [
+     {
+      "name": "solo",
+      "role": "prover",
+      "engine": "codex"
+     }
+    ],
+    "rounds": 100,
+    "minutes": 90,
+    "maxTokens": 300000,
+    "early_stop": false,
+    "experiment": "screen-puzzles-2",
+    "estimated_tokens": 0,
+    "rate_limit_waits": [],
+    "tokens_by_engine": {
+     "codex": 335479,
+     "claude": 0
+    }
+   },
+   "tokens": 335479,
+   "stop_reason": "token cap (300000)",
+   "started_at": "2026-12-04T20:10:25.924Z",
+   "ended_at": "2026-12-04T21:05:30.332Z",
+   "goal": "max",
+   "record": 3008,
+   "best": 2783,
+   "best_agent": "solo",
+   "best_round": 1
+  },
+  {
+   "id": "run_ff1ffe473cfe",
+   "question_id": "sb-shannon-c7-5",
+   "status": "stopped",
+   "round": 4,
+   "config": {
+    "arm": "solo",
+    "seed": "1",
+    "blind": true,
+    "curve": [
+     {
+      "best": 343,
+      "round": 1,
+      "tokens": 115948
+     },
+     {
+      "best": 343,
+      "round": 2,
+      "tokens": 149241
+     },
+     {
+      "best": 343,
+      "round": 3,
+      "tokens": 216326
+     },
+     {
+      "best": 367,
+      "round": 4,
+      "tokens": 317174
+     }
+    ],
+    "setup": "solo-codex",
+    "agents": [
+     {
+      "name": "solo",
+      "role": "prover",
+      "engine": "codex"
+     }
+    ],
+    "rounds": 100,
+    "minutes": 90,
+    "maxTokens": 300000,
+    "early_stop": false,
+    "experiment": "screen-puzzles-2",
+    "estimated_tokens": 0,
+    "rate_limit_waits": [],
+    "tokens_by_engine": {
+     "codex": 317174,
+     "claude": 0
+    }
+   },
+   "tokens": 317174,
+   "stop_reason": "token cap (300000)",
+   "started_at": "2026-12-04T20:21:21.501Z",
+   "ended_at": "2026-12-04T21:07:32.155Z",
+   "goal": "max",
+   "record": 367,
+   "best": 367,
+   "best_agent": "solo",
+   "best_round": 4
+  }
+ ]
+}

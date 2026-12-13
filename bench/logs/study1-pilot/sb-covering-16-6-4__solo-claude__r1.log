@@ -1,0 +1,58 @@
+run run_9adcdacfa80d: http://127.0.0.1:3001/runs/run_9adcdacfa80d [solo, blind]
+round 1
+  solo [claude]: FAILED timed out (28664 tokens) 
+  best 160 (record 152; 2/2 valid submissions)
+round 2
+  solo [claude]: FAILED timed out (10913 tokens) 
+  best 152 (record 152; 3/3 valid submissions)
+round 3
+  solo [claude]: ok (6558 tokens) I posted a dead-end entry to the board. It records that our valid 152-block design ties the best known result of 152. It also records that my attempt to get dow
+  best 152 (record 152; 3/3 valid submissions)
+round 4
+  solo [claude]: ok (4925 tokens) I posted one dead-end entry: a new annealing search at 151 blocks got no closer than 15 uncovered 4-sets (the round-3 search reached 6), so our valid 152-block 
+  best 152 (record 152; 3/3 valid submissions)
+round 5
+  solo [claude]: ok (5771 tokens) I posted a dead-end entry. It says a new weighted local search for a 151-block design never got below 6 uncovered 4-sets, so our best is still the 152-block des
+  best 152 (record 152; 3/3 valid submissions)
+round 6
+  solo [claude]: ok (8838 tokens) I posted a dead end to the board: no design smaller than our 152-block record turned up. I made the exact solver keep each design unchanged under a 3-, 5- or 15
+  best 152 (record 152; 3/3 valid submissions)
+round 7
+  solo [claude]: ok (5690 tokens) I posted one dead-end entry: in 100 seconds, an exact solver found no 151-ticket design that stays the same under a rotation splitting the 16 numbers into four 
+  best 152 (record 152; 3/3 valid submissions)
+round 8
+  solo [claude]: ok (9950 tokens) I posted two entries: a dead end (c_85ba823299d1) claiming the solver found no 150-ticket design with the XOR symmetry on 16 points, and a correction (c_5d131af
+  best 152 (record 152; 3/3 valid submissions)
+round 9
+  solo [claude]: ok (6747 tokens) I posted a dead-end entry for round 9: requiring the design to be unchanged by a 7-fold rotation (two groups of seven numbers rotated, two numbers fixed), the s
+  best 152 (record 152; 3/3 valid submissions)
+round 10
+  solo [claude]: ok (6588 tokens) I posted one dead-end entry: a 100-second exact-solver search for a design of 151 or fewer blocks, with the design required to stay the same when the 16 numbers
+  best 152 (record 152; 3/3 valid submissions)
+round 11
+  solo [claude]: ok (6763 tokens) I posted a dead end: with the design required to stay unchanged under two commuting swaps of the numbers (the Z2×Z2 symmetry), a 100-second solver run found no 
+  best 152 (record 152; 3/3 valid submissions)
+round 12
+  solo [claude]: ok (7661 tokens) I posted one dead-end entry for round 12: I required the design to stay the same under a symmetry made of two 8-cycles, and an exact solver searched 100 seconds
+  best 152 (record 152; 3/3 valid submissions)
+round 13
+  solo [claude]: ok (7730 tokens) I posted a round-13 dead end. Requiring the design to stay the same when 12 numbers swap in 6 pairs (the other 4 fixed), an exact solver found no design with 15
+  best 152 (record 152; 3/3 valid submissions)
+round 14
+  solo [claude]: ok (7233 tokens) I posted one dead-end entry: a solver search for designs that stay the same when 14 of the numbers are swapped in 7 pairs ran for 100 seconds without finding a 
+  best 152 (record 152; 3/3 valid submissions)
+round 15
+  solo [claude]: ok (11012 tokens) I posted a dead-end entry on the board: an exact solver tried swapping out groups of tickets in our 152-ticket design for one fewer and found no 151-ticket desi
+  best 152 (record 152; 3/3 valid submissions)
+round 16
+  solo [claude]: ok (9210 tokens) I posted a dead-end entry for round 16: with a 6-fold symmetry imposed, an exact solver searched 100 seconds for a design with 151 or fewer tickets and returned
+  best 152 (record 152; 3/3 valid submissions)
+round 17
+  solo [claude]: ok (8769 tokens) I posted a dead-end entry for round 17: with the design required to be symmetric under four 3-cycles plus 4 fixed points, the solver searched 100 seconds and fo
+  best 152 (record 152; 3/3 valid submissions)
+round 18
+  solo [claude]: FAILED timed out (6094 tokens) 
+  best 152 (record 152; 3/3 valid submissions)
+stopped: time cap (90 min). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): solo round 1, solo round 2, solo round 18 (159116 tokens; claude 159116, codex 0)
+
+

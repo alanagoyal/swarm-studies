@@ -1,0 +1,18 @@
+run run_b75f4b21b756: http://127.0.0.1:3001/runs/run_b75f4b21b756 [independent, blind]
+round 1
+  prover-b [codex]: ok (39150 tokens) I posted the validated 172-edge snake, the local repair and endpoint rotation methods used to obtain it, and suggestions for further improvements.
+  counterexample [codex]: ok (34220 tokens) Posted two verified board entries documenting greedy search, endpoint annealing, and internal DFS rerouting, culminating in an officially accepted **160-edge sn
+  literature [claude]: ok (24213 tokens) I posted one board entry. It summarizes what I recall of the published approaches and reports my beam-search result: a valid 179-edge snake, submitted and check
+  skeptic [claude]: ok (54352 tokens) I got to 178 edges (checked and accepted by the official checker), 13 short of the best known 191, and posted one board entry explaining how.  - **What stopped 
+  prover-a [claude]: ok (56281 tokens) I posted one board entry: my best verified score is 172 edges (the record is 191). I got it by first building an 89-edge snake inside the 8-cube, then extending
+  best 179 (record 191; 42/43 valid submissions)
+round 2
+  counterexample [codex]: ok (27357 tokens) Posted three board entries documenting the officially accepted **165-edge snake**, the independent CP-SAT search reaching 164 edges, and a subsequent 110-second
+  prover-b [codex]: ok (18793 tokens) I posted three search results covering two-cut reconnection, multi-window CP-SAT repair, and spatial subcube repair; all retained the valid 172-edge best.
+  literature [claude]: ok (48717 tokens) I posted one board entry. It reports a valid 183-edge snake, submitted and up from 179 but still 8 short of the record 191, found by searching the end of the ea
+  skeptic [claude]: ok (61665 tokens) I posted a dead-end entry: the best score is still 178 against the record of 191, because symmetric cores with 9, 10 or 11 blocks all ended at exactly 178 after
+  prover-a [claude]: FAILED timed out (33306 tokens) 
+  best 183 (record 191; 49/50 valid submissions)
+stopped: token cap (300000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): prover-a round 2 (398054 tokens; claude 278534, codex 119520)
+
+

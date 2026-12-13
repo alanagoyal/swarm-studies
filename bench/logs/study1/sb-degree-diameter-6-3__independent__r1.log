@@ -1,0 +1,25 @@
+run run_efa8ecc601ed: http://127.0.0.1:3001/runs/run_efa8ecc601ed [independent, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  counterexample [codex]: ok (165836 tokens) I posted the checker-accepted **120-vertex graph**, a proof ruling out two ways to reach 126, and a 126-vertex candidate with exactly 126 pairs still four hops 
+  prover-b [codex]: FAILED timed out (167075 tokens) The checker accepted 111 vertices. I’ll test a broader local move on that graph by splitting one vertex into two and redistributing nearby links.
+  skeptic [claude]: FAILED timed out (32065 tokens) 
+  literature [claude]: FAILED timed out (24697 tokens) 
+  prover-a [claude]: FAILED timed out (27923 tokens) 
+  best 120 (record 126; 15/16 valid submissions)
+round 2
+  counterexample [codex]: FAILED timed out (167077 tokens) The checker accepted another 120-vertex graph. On the near-miss at 126, I found that keeping the outer-layer edges fixes exactly two neighbors of every middle-l
+  prover-b [codex]: FAILED timed out (167078 tokens) The checker accepted the 111-vertex graph again. Neither of the two alternate three-layer patterns I enumerated reached 114 vertices, and I’ve posted those excl
+  literature [claude]: FAILED timed out (34893 tokens) 
+  skeptic [claude]: FAILED timed out (23971 tokens) 
+  prover-a [claude]: FAILED timed out (30013 tokens) 
+  best 120 (record 126; 18/20 valid submissions)
+round 3
+  prover-b [codex]: ok (134867 tokens) I posted the checker-accepted **120-vertex graph**, raising the score from 111, and two verified results ruling out a three-layer extension and a six-edge repai
+  counterexample [codex]: FAILED timed out (157341 tokens) The exhaustive check confirmed that 315 missed pairs is the best possible for two 63-vertex layers with a free group action of order 63. The checker accepted th
+  prover-a [claude]: FAILED timed out (32643 tokens) 
+  literature [claude]: FAILED timed out (23708 tokens) 
+  skeptic [claude]: FAILED timed out (16772 tokens) 
+  best 120 (record 126; 21/23 valid submissions)
+stopped: token cap (1000000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): prover-b round 1, skeptic round 1, literature round 1, prover-a round 1, counterexample round 2, prover-b round 2, literature round 2, skeptic round 2, prover-a round 2, counterexample round 3, prover-a round 3, literature round 3, skeptic round 3 (1205959 tokens; claude 246685, codex 959274)
+
+

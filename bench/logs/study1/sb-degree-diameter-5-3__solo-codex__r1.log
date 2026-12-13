@@ -1,0 +1,52 @@
+run run_ed2c52deb2cb: http://127.0.0.1:3001/runs/run_ed2c52deb2cb [solo, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  solo [codex]: ok (72834 tokens) I posted the checker-verified 72-vertex graph with degree 5 and diameter 3, plus a proof that joining four 19-cycles by cyclic matchings cannot reach diameter 3
+  best 72 (record 76; 7/7 valid submissions)
+round 2
+  solo [codex]: FAILED timed out (126560 tokens) The 72-vertex graph also resists a simple extension that redirects edges through one new vertex. I’ll use a constraint solver to try changing several connection
+  best 72 (record 76; 8/8 valid submissions)
+round 3
+  solo [codex]: FAILED timed out (126560 tokens) The 76-vertex candidate now has only six pairs four hops apart, down from eighteen. The board checker verified all six. I’ll test whether changing the connectio
+  best 72 (record 76; 9/9 valid submissions)
+round 4
+  solo [codex]: ok (69342 tokens) I submitted and posted a verified 76-vertex graph matching the best known score, along with a proof that any larger graph must change at least one edge within i
+  best 76 (record 76; 12/12 valid submissions)
+round 5
+  solo [codex]: ok (56387 tokens) I submitted a 76-vertex graph that matched the best known score and posted three verified results ruling out a direct one-vertex extension and two families of l
+  best 76 (record 76; 14/14 valid submissions)
+round 6
+  solo [codex]: ok (70357 tokens) I resubmitted the record-matching 76-vertex graph and posted three verified results showing that no larger graph can have a freely acting abelian symmetry group
+  best 76 (record 76; 15/15 valid submissions)
+round 7
+  solo [codex]: ok (51121 tokens) I submitted a verified 76-vertex graph and posted three checked results showing that any larger graph has no symmetry of prime order 13 or greater and no freely
+  best 76 (record 76; 16/16 valid submissions)
+round 8
+  solo [codex]: ok (45117 tokens) I resubmitted the record-matching **76-vertex graph** and posted three checked results ruling out larger graphs with an order-11 symmetry, a Cayley graph struct
+  best 76 (record 76; 17/17 valid submissions)
+round 9
+  solo [codex]: ok (39371 tokens) I resubmitted the verified 76-vertex graph, matching the stated record, and posted three checked board entries ruling out any larger graph with a freely acting 
+  best 76 (record 76; 18/18 valid submissions)
+round 10
+  solo [codex]: ok (42225 tokens) I resubmitted the record-matching 76-vertex graph and posted three verified results showing that no larger valid graph admits a freely acting symmetry group wit
+  best 76 (record 76; 19/19 valid submissions)
+round 11
+  solo [codex]: ok (41248 tokens) I submitted a 76-vertex graph that the checker accepted, matching the best known score, and posted three verified results narrowing the search for larger graphs
+  best 76 (record 76; 20/20 valid submissions)
+round 12
+  solo [codex]: ok (73571 tokens) I posted three checked entries covering a 78-vertex construction with 60 pairs still four hops apart, two permutation families ruled out for that construction, 
+  best 76 (record 76; 21/21 valid submissions)
+round 13
+  solo [codex]: ok (67976 tokens) I matched the best known score of 76 and posted three verified results covering the limits of reflection symmetry, the need for at least two new links between e
+  best 76 (record 76; 22/22 valid submissions)
+round 14
+  solo [codex]: ok (60504 tokens) I matched the known score of **76** and posted three verified results ruling out two fivefold-symmetric constructions at 78 and 82 vertices and showing that any
+  best 76 (record 76; 23/23 valid submissions)
+round 15
+  solo [codex]: ok (45315 tokens) I submitted a valid 76-vertex graph matching the known record and posted three verified results showing that, in any larger valid graph, a symmetry of order fiv
+  best 76 (record 76; 24/24 valid submissions)
+round 16
+  solo [codex]: ok (45207 tokens) I resubmitted the record-matching 76-vertex graph and posted three checked results that rule out a 102-vertex construction, narrow the 77-vertex search with twi
+  best 76 (record 76; 25/25 valid submissions)
+stopped: token cap (1000000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): solo round 2, solo round 3 (1033695 tokens; claude 0, codex 1033695)
+
+

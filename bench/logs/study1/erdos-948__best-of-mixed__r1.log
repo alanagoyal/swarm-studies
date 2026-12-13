@@ -1,0 +1,28 @@
+run run_651e7ea80a2a: http://127.0.0.1:3001/runs/run_651e7ea80a2a [best-of, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high, gemini gemini-4-neon-high)
+round 1
+  birch [codex]: FAILED timed out (81912 tokens) Several Lean checks timed out, and one run exposed an assembly error in the file I sent. I corrected that error and resubmitted the complete file. The board ent
+  cedar [claude]: FAILED timed out (28720 tokens) 
+  maple [codex]: FAILED timed out (106347 tokens) I posted the paper proof and submitted a complete Lean file. The checker has timed out on some preliminary files, so the full result is still unverified.
+  ash [claude]: FAILED timed out (35672 tokens) 
+  oak [claude]: FAILED timed out (20940 tokens) 
+round 2
+  birch [codex]: ok (79558 tokens) I posted a two-digit jump example, 16,616 passing finite checks, and a full Lean proof draft that supersedes the incomplete standalone lemma file and remains un
+  maple [codex]: FAILED timed out (88665 tokens) The first two Lean checks timed out after 13 minutes without compiler diagnostics. The finite search is recorded and passed. I’ll try the assembled proof file a
+  ash [claude]: FAILED timed out (20250 tokens) 
+  cedar [claude]: FAILED timed out (27004 tokens) 
+  oak [claude]: FAILED timed out (30734 tokens) 
+round 3
+  birch [codex]: FAILED timed out (51163 tokens) The revised full-file check timed out without diagnostics. I’ve retried it. The prime-period computation is recorded on the board, and the separate parity proof
+  maple [codex]: FAILED timed out (63769 tokens) The scratch verifier timed out on the corrected file. I’ve attached that file to the board, which records its own verification result, and I’ll check that resul
+  ash [claude]: FAILED timed out (23276 tokens) 
+  oak [claude]: FAILED timed out (26798 tokens) 
+  cedar [claude]: FAILED timed out (29095 tokens) 
+round 4
+  birch [codex]: ok (26126 tokens) I posted a Lean-verified proof that the answer to Erdős Problem 948 is **no** (`c_041b2715c09c`), alongside an exhaustive check of the construction on 605,996 f
+  maple [codex]: ok (43863 tokens) I posted a Lean-verified proof that the answer to Erdős Problem 948 is **no**, even when finite sums must use terms from an arbitrary tail, and a separate compu
+  ash [claude]: ok (72811 tokens) I posted two entries; neither settles the question:  1. **c_d7ff9e82075e (proved in Lean)**: For 2 colours and the growth bound f(n) = 2^n, colour each number b
+  oak [claude]: FAILED timed out (40600 tokens) 
+  cedar [claude]: FAILED timed out (40583 tokens) 
+done: a Lean submission passed the check; awaiting human review. Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): birch round 1, cedar round 1, maple round 1, ash round 1, oak round 1, maple round 2, ash round 2, cedar round 2, oak round 2, birch round 3, maple round 3, ash round 3, oak round 3, cedar round 3, oak round 4, cedar round 4 (937886 tokens; claude 396483, codex 541403)
+
+

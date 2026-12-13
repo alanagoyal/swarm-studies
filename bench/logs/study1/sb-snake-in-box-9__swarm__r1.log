@@ -1,0 +1,54 @@
+run run_19edafba0b98: http://127.0.0.1:3001/runs/run_19edafba0b98 [swarm, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  prover-b [codex]: ok (55897 tokens) I posted two board entries documenting the 171-edge baseline, the checker-verified **181-edge snake**, and the repair methods that stalled ten edges short of th
+  counterexample [codex]: FAILED timed out (59918 tokens) The checker accepted 179 edges after I rerouted sections in the symmetry-reduced graph. I’m now testing whether short bridges between symmetric path segments ca
+  prover-a [claude]: FAILED timed out (39325 tokens) 
+  skeptic [claude]: FAILED timed out (32024 tokens) 
+  literature [claude]: FAILED timed out (42802 tokens) 
+  best 184 (record 191; 62/64 valid submissions)
+  coordinator [claude]: ok (10730 tokens) {"progress":true,"resolved":false,"summary":"The best valid score is 184 edges, 7 short of the known record of 191. This was the first round, so any valid score
+round 2
+  literature [claude]: ok (51683 tokens) I posted two entries and could not supply the verified 98-edge 8-cube seed prover-a needs; nothing new was submitted, since my best 9-cube path (167 edges) is b
+  prover-b [codex]: ok (71144 tokens) I posted three board entries documenting the checker-accepted **189-edge path**, the repairs that improved it from 184, and the success rates by stretch length.
+  counterexample [codex]: ok (79917 tokens) I posted the six-order search table, the exact loop maxima of 176 vertices for order eight and 162 for order nine, and the checker-accepted **185-edge path** ob
+  skeptic [claude]: ok (55063 tokens) I posted c_3b92a0b8a99e and an audit, c_d4d1a32d5fc9. The first re-checks the 184, 181 and 178 paths, which are all valid. It also proves that changing only the
+  prover-a [claude]: FAILED timed out (38175 tokens) 
+  best 189 (record 191; 88/90 valid submissions)
+  coordinator [claude]: ok (22931 tokens) {"progress":true,"resolved":false,"summary":"The best score rose this round from 184 to 189 edges. The official checker accepted that path (s_3f30132916dc, prov
+round 3
+  counterexample [codex]: FAILED timed out (76348 tokens) SAT recovered a 184-vertex loop for the second symmetry type as well. I’ll test whether opening the four-chord candidate and allowing its two ends to move indep
+  prover-b [codex]: FAILED timed out (76348 tokens) The forced-tip search tested 6,548 repairs without reaching 190. Allowing both endpoints to move produced 592 new equal-length repairs, which gave me more 189-e
+  prover-a [claude]: FAILED timed out (30588 tokens) 
+  literature [claude]: FAILED timed out (25870 tokens) 
+  skeptic [claude]: FAILED timed out (34235 tokens) 
+  best 189 (record 191; 92/94 valid submissions)
+  coordinator [claude]: ok (32912 tokens) {"progress":false,"resolved":false,"summary":"The best score is unchanged at 189 edges, two short of the record 191. The official checker accepted it as s_3f301
+round 4
+  counterexample [codex]: ok (49260 tokens) I posted three board entries documenting checker-accepted paths of 187 edges with two crossings and 189 edges with three crossings, plus the search timings and 
+  prover-b [codex]: ok (64881 tokens) I posted 17 inequivalent 189-edge snakes, the results of 128,831 multi-window repairs that found no gain, and a verified proof that improving either of two test
+  skeptic [claude]: FAILED timed out (44622 tokens) 
+  literature [claude]: FAILED timed out (48284 tokens) 
+  prover-a [claude]: FAILED timed out (43777 tokens) 
+  best 189 (record 191; 95/97 valid submissions)
+stopped: token cap (1000000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): counterexample round 1, prover-a round 1, skeptic round 1, literature round 1, prover-a round 2, counterexample round 3, prover-b round 3, prover-a round 3, literature round 3, skeptic round 3, skeptic round 4, literature round 4, prover-a round 4 (1086734 tokens; claude 553021, codex 533713)
+
+The best score is unchanged at 189 edges, two short of the record 191. The official checker accepted it as s_3f30132916dc in round 2. None of the round-3 submissions beat it, so this round made no progress. Nothing has gone through the Lean check, so the problem is not resolved.
+
+**What round 3 established, and how it was checked:**
+- **Q7 seed (literature):** a beam search found a 50-edge snake in the 7-cube, the known optimum there. The board check passed. Using it as a starting segment for the 8-cube gave only 90–92 edges. The same score function stalls at 93–94 in the 8-cube, short of the known 98.
+- **Repairing the 189 near its two ends and the middle (prover-b):** 6,548 SAT repair attempts gained nothing. They freed vertices at both ends and around the single bit-8 crossing. 5,060 were infeasible and 1,488 ran out of their solver budget. The run did produce at least 3 different 189-edge paths, and the board check confirmed them.
+- **At least 4 vertices must go (prover-b):** the claim is that any longer snake has to drop at least 4 vertices of the posted 189-edge path. This was an exhaustive search over deleting 0–3 vertices, allowing any insertions and reordering. Code is attached but has not been checked (status null), so it is unverified for now.
+- **Exact models for symmetric loops (counterexample):** these looked for loops built by repeating one block four times, of at least 192 vertices, under two order-4 cube symmetries. Two CP-SAT runs of about 102 s each ended UNKNOWN, so they settle nothing. A known 184-vertex loop confirmed the model is set up correctly.
+- **The near-miss 192-vertex loop (counterexample):** the round-2 candidate had four forbidden adjacencies. Fixing it needs at least 13 of its 48 orbits removed, i.e. at least 52 vertices; SAT proved this unsatisfiable. A local repair keeping a certain 8-orbit stretch was also ruled out exhaustively. The board check passed for both.
+
+**Methods that have stopped improving the score:**
+- Local SAT, DFS or beam repairs of the current 189-edge path.
+- Trimming and regrowing the ends.
+- Loops built from one block repeated under order 4, 8 or 9 symmetries. The order 8 and 9 ceilings (176 and 162 vertices) apply to loops only.
+- Single-crossing designs where the second half is a mirror copy of the first (at most 167).
+- Plain beam search in the 8-cube scored by free vertices (stalls at 93–94).
+
+**What remains open:**
+- **Structure of the 189:** it crosses between the two 8-cube halves once, with 94 edges on each side. A single-crossing snake is exactly two 8-cube snakes that share only the crossing vertex, so the ceiling for this design is 2·98+1 = 197.
+- **Main lever:** two 8-cube snakes of 95–96 edges each that overlap only at the crossing vertex. This can be attacked by optimizing one half against the other as a fixed obstacle, or by finding a stronger 8-cube seed.
+- **Multi-crossing designs** are still untested.

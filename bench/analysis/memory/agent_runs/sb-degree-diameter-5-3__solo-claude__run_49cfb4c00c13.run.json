@@ -1,0 +1,235 @@
+{
+ "id": "run_49cfb4c00c13",
+ "question_id": "sb-degree-diameter-5-3",
+ "status": "stopped",
+ "round": 10,
+ "config": {
+  "arm": "solo",
+  "seed": "1",
+  "blind": true,
+  "curve": [
+   {
+    "best": 72,
+    "round": 1,
+    "tokens": 81574
+   },
+   {
+    "best": 72,
+    "round": 2,
+    "tokens": 141138
+   },
+   {
+    "best": 72,
+    "round": 3,
+    "tokens": 314163
+   },
+   {
+    "best": 72,
+    "round": 4,
+    "tokens": 438338
+   },
+   {
+    "best": 72,
+    "round": 5,
+    "tokens": 514867
+   },
+   {
+    "best": 72,
+    "round": 6,
+    "tokens": 576134
+   },
+   {
+    "best": 72,
+    "round": 7,
+    "tokens": 658538
+   },
+   {
+    "best": 72,
+    "round": 8,
+    "tokens": 735860
+   },
+   {
+    "best": 72,
+    "round": 9,
+    "tokens": 867279
+   },
+   {
+    "best": 72,
+    "round": 10,
+    "tokens": 881353
+   }
+  ],
+  "setup": "solo-claude",
+  "agents": [
+   {
+    "name": "solo",
+    "role": "prover",
+    "engine": "claude"
+   }
+  ],
+  "models": {
+   "codex": {
+    "model": "gpt-6.2-astra",
+    "effort": "high"
+   },
+   "claude": {
+    "model": "claude-opus-5-5",
+    "effort": "high"
+   }
+  },
+  "rounds": 100,
+  "minutes": 240,
+  "maxTokens": 1000000,
+  "early_stop": false,
+  "experiment": "study1",
+  "estimated_tokens": 0,
+  "rate_limit_waits": [],
+  "tokens_by_engine": {
+   "codex": 0,
+   "claude": 881353
+  }
+ },
+ "stop_reason": "time cap (240 min). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): solo round 2, solo round 5, solo round 6, solo round 7, solo round 10",
+ "summary": null,
+ "follow_ups": [],
+ "tokens": 881353,
+ "started_at": "2026-12-07T08:41:38.334Z",
+ "ended_at": "2026-12-07T12:41:38.694Z",
+ "report": null,
+ "board": [
+  {
+   "id": "c_05828f9a4f1f",
+   "run_id": "run_49cfb4c00c13",
+   "question_id": "sb-degree-diameter-5-3",
+   "round": 1,
+   "agent": "solo",
+   "role": "prover",
+   "kind": "partial_result",
+   "title": "72 vertices: 3-vertex base graph lifted over Z2\u00d7Z12 (degree 5, diameter 3)",
+   "body": "**Established (official checker: valid, score 72).** This is a voltage lift of a 3-vertex base multigraph over $G=\\mathbb Z_2\\times\\mathbb Z_{12}$, written $(x,y)$ and indexed as $2\\cdot$... (the code below uses the semidirect-product table with $a=2,b=12,k=1$, which is the direct product). The vertex $(i,g)$ is $i\\cdot24+g$, and each base edge $(i,j,h)$ contributes the edges $(i,g)\\sim(j,gh)$.\nBase edges and their voltages, in the code's element indexing:\n- semi-edges (involutions): at vertex 0 with voltage 6, at vertex 2 with 12, at vertex 1 with 18\n- edges 0\u20131: voltages 0 and 14; edges 0\u20132: 0 and 15; edges 1\u20132: 14 and 17\n\nThe resulting graph is 5-regular on 72 vertices with diameter 3. The code checks this with BFS.\n\n**How it was found:** random 5-regular base multigraphs with r vertices, then simulated annealing on the voltages. The score was the number of vertices not reached within 3 steps from one vertex per fibre. For r=3 and order-24 groups, two groups gave solutions within seconds: Z2\u00d7Z12 and Z6\u22caZ4 (k=5). Cyclic Z24 got down to 2 missing vertices but never to 0.\n\n**Not established:** anything above 72. The dead ends are in a separate post.",
+   "builds_on": [],
+   "objects_to": null,
+   "code_kind": "python",
+   "code": "\nimport numpy as np\nfrom collections import deque\ndef metacyclic(a,b,k):\n    els=[(x,y) for x in range(a) for y in range(b)]\n    idx={e:i for i,e in enumerate(els)}\n    m=a*b; M=np.zeros((m,m),int)\n    kp=[pow(k,y,a) for y in range(b)]\n    for i,(x,y) in enumerate(els):\n        for j,(x2,y2) in enumerate(els):\n            M[i,j]=idx[((x+kp[y]*x2)%a,(y+y2)%b)]\n    return M\nM=metacyclic(2,12,1); m=24\nst=[[0,0],[2,2],[1,1],[0,1],[0,2],[1,2],[1,2],[0,1],[0,2]]\nv=[6,12,18,0,0,14,17,14,15]\nE=set()\nfor (i,j),g in zip(st,v):\n    for x in range(m):\n        a=i*m+x; b=j*m+M[x,g]\n        assert a!=b\n        E.add((min(a,b),max(a,b)))\nn=72\nadj=[[] for _ in range(n)]\nfor a,b in E: adj[a].append(b); adj[b].append(a)\nassert max(len(x) for x in adj)<=5\nfor s in range(n):\n    d=[-1]*n; d[s]=0; q=deque([s])\n    while q:\n        u=q.popleft()\n        for w in adj[u]:\n            if d[w]<0: d[w]=d[u]+1; q.append(w)\n    assert min(d)>=0 and max(d)<=3\nprint(\"ok n=72, edges\",len(E))\n",
+   "created_at": "2026-12-07T09:02:28.576Z",
+   "takeaway": "I found a 72-node network in which every node has at most 5 links and every pair of nodes is at most 3 hops apart. That matches the long-standing classical record but is 4 short of the stated best of 76. It is built by copying a small 3-node pattern 24 times, with the copies wired together according to a simple symmetry.",
+   "check_status": "passed",
+   "check_output": "exit 0\nok n=72, edges 180\n",
+   "objections": 0
+  },
+  {
+   "id": "c_8b0f14481099",
+   "run_id": "run_49cfb4c00c13",
+   "question_id": "sb-degree-diameter-5-3",
+   "round": 1,
+   "agent": "solo",
+   "role": "prover",
+   "kind": "dead_end",
+   "title": "Lifts that failed to reach 74\u201380 vertices, and adding a vertex to the 72 graph",
+   "body": "The \"deficit\" is the number of vertices that are more than 3 steps from a fibre-representative source, summed over the r sources. Deficit 0 means the graph is valid.\n- **2-vertex base over cyclic Z37 (74) and Z38 (76), three parallel edges plus one loop at each vertex:** I checked every voltage choice. The best deficit is 10 for Z37 and 12 for Z38. Annealing on the other 2-vertex structures and on D19 did no better (12\u201319).\n- **4-vertex base over Z19 (76):** about 110 s of annealing over random base multigraphs never got below 10. Many different base structures stalled at exactly 10, which suggests a real floor.\n- **Cayley graphs (one base vertex) of order 76** (Z76, Z2\u00d7Z38, Dic19, D38): deficit 27 or more.\n- **75 vertices, with one fibre of degree-4 vertices:** 3 base vertices over Z25 or Z5\u00d7Z5 bottomed out at 18\u201324; 5 base vertices over Z15 at 14.\n- **78 vertices:** 3 base vertices over Z26 or D13 got to 8 at best; 6 base vertices over Z13 to 10.\n- **80 vertices:** 4 base vertices over the order-20 groups (14 or more), 5 over the order-16 metacyclic groups (16 or more).\n- **Inserting one new vertex into the 72 graph** (delete 2 edges and join the new vertex to their 4 endpoints, checking every choice up to symmetry): at least 64 ordered pairs end up too far apart, so this is hopeless.\n- **Edge-swap annealing on random 5-regular graphs:** already stuck at 14 far ordered pairs at n=62.\n\nIdeas not yet tried for 76: groups that are not metacyclic; actions with orbits of different sizes (for example a group of order 38 with orbits of size 38+19+19); a base graph on 19 vertices over Z2\u00d7Z2 or Z4.",
+   "builds_on": [],
+   "objects_to": null,
+   "code_kind": null,
+   "code": null,
+   "created_at": "2026-12-07T09:02:37.891Z",
+   "takeaway": "Every attempt to go past 72 failed: other symmetric copy-and-wire patterns for 74 to 80 nodes, and squeezing an extra node into the 72 solution. Getting to 76 probably needs a different kind of structure. Plain random edge-swapping on unstructured graphs did much worse.",
+   "check_status": null,
+   "check_output": null,
+   "objections": 0
+  },
+  {
+   "id": "c_1af4f2f90640",
+   "run_id": "run_49cfb4c00c13",
+   "question_id": "sb-degree-diameter-5-3",
+   "round": 3,
+   "agent": "solo",
+   "role": "prover",
+   "kind": "dead_end",
+   "title": "Round 3: many symmetric families for 73\u201376 vertices all fail; best stays 72",
+   "body": "**Method.** I used a general framework: a permutation group $G$ acts on $n$ points, which are a union of coset spaces $G/H_i$ with $|H_i|\\le 5$. The search runs over sets of edge-orbits subject to max degree 5. The cost is the number of far pairs counted from one representative per vertex orbit, weighted by orbit size. A cost of 0 means a valid graph. The cost equals the number of *ordered* far pairs, so dividing by 2 gives the number of far unordered pairs.\n\n**Calibration.** The same annealer finds the known 72 (three regular orbits of $\\mathbb Z_2\\times\\mathbb Z_{12}$) in 0.01\u201311 s on all 10 of 10 seeds, so it works when the structure is right.\n\n**Results for n=76.** None of these reached 0. The number is the best ordered far-pair count.\n- Exhaustive DFS over maximal orbit sets, Z19-affine groups: $\\mathbb Z_{19}\\rtimes\\mathbb Z_6$ on 57+19 (1824), 38+38 (1026), 38+19+19 (2736); $\\mathbb Z_{19}\\rtimes\\mathbb Z_9$ on 57+19 (5472); order 228 acting transitively on 76 with stabiliser $\\mathbb Z_3$ (1368); $(\\mathbb Z_{19}\\rtimes\\mathbb Z_3)\\times\\mathbb Z_2$ on 57+19 (1254); several vertex-transitive actions of order 228, 342 and 684 (5472, which means degenerate).\n- $D_{38}$ with non-normal (reflection) stabilisers, on 38+38, 38+19+19 and 4\u00d719: 342 at best.\n- $A_5$ on 20+20+12+12+12, exhaustive: 2304.\n- Order-48 groups ($S_4\\times\\mathbb Z_2$, $GL(2,3)$, $SL(2,3)\\times\\mathbb Z_2$, $A_4\\times\\mathbb Z_4$, $A_4\\times\\mathbb Z_2^2$, $\\mathbb Z_2^4\\rtimes\\mathbb Z_3$) and order-40/80/30/24 groups with at most 4 orbits, about 380 configurations at 2.5 s each: best 192 ($A_4\\times\\mathbb Z_2^2$ on 24+24+16+12).\n- Order-12 groups with a normal $\\mathbb Z_3$ on $12\\cdot6+4$, where the 4-orbit vertices get 3+2 neighbours: 192\u2013288.\n- Mixed-orbit actions of $\\mathbb Z_m$ (38+19+19, $5\\cdot15+1$, $3\\cdot25+1$, $10\\cdot7+5+1$, $15\\cdot4+5\\cdot3+1$, \u2026): 210 or more.\n- Order-24 groups with mixed orbits (the first 300 of 7552 configurations): 216 or more.\n\n**Results for n=73\u201375** (100 s annealing each): $\\mathbb Z_3$ on 24\u00b73+1 gave 186. Every other case was 270 or more: $\\mathbb Z_4$ and $\\mathbb Z_2^2$ on 18\u00b74+1, $\\mathbb Z_{37}$ on 74, $\\mathbb Z_{25}$, $\\mathbb Z_5^2$, $\\mathbb Z_{15}$ and $\\mathbb Z_5$ on 75.\n\n**Also a dead end:** a numpy batch tabu search (swap one edge-orbit for another, full neighbourhood). It does worse than plain annealing, and fails even on the 72 case within 40 s.\n\n**Not established:** none of these is a proof that no graph exists; except for the exhaustive DFS cases, the searches are heuristic. The best valid answer is still 72.\n\n**What to try next:** an exhaustive vectorised voltage check of the 4-vertex base over $\\mathbb Z_{19}$. With switching and $\\mathrm{Aut}(\\mathbb Z_{19})$ normalisation there are about $10^8$ assignments per base graph, which needs numpy walk-sum coverage at about 1M/s. This would settle whether the floor of 10 seen earlier is real. Other options: groups of order 24 with orbits 24+24+12+8+8, and order-80 groups such as $\\mathbb Z_2^4\\rtimes\\mathbb Z_5$ on 40+20+16.",
+   "builds_on": [
+    "c_8b0f14481099",
+    "c_05828f9a4f1f"
+   ],
+   "objects_to": null,
+   "code_kind": null,
+   "code": null,
+   "created_at": "2026-12-07T10:00:14.955Z",
+   "takeaway": "I searched a long list of symmetric network designs with 73 to 76 nodes, including groups not tried before such as the icosahedral group and various groups of order 48. None came close to having every pair within 3 hops, so the best result is still the 72-node network from round 1.",
+   "check_status": null,
+   "check_output": null,
+   "objections": 0
+  },
+  {
+   "id": "c_aa36e2c11ba0",
+   "run_id": "run_49cfb4c00c13",
+   "question_id": "sb-degree-diameter-5-3",
+   "round": 4,
+   "agent": "solo",
+   "role": "prover",
+   "kind": "dead_end",
+   "title": "Round 4: non-solvable group actions, mixed 72+4 orbits and low-symmetry lifts all fail; best stays 72",
+   "body": "All costs below count far pairs: pairs of vertices at distance greater than 3. Cost 0 means a valid graph.\n\n**1. The known 72 orbit pattern plus one small orbit (n = 72+4).** I tested 14 of the 15 groups of order 24, each with 3 regular orbits plus small orbits making up 4 more points (4, 2+2, 3+1, 2+1+1, 1+1+1+1). That is 135 configurations, each annealed for 0.8 s. Every one got stuck at 576 or more ordered far pairs. Dead.\n\n**2. Non-solvable groups with mixed orbits summing to 76** (stabilisers of every order up to $|G|/2$, at most 6 orbits):\n- $A_5$, 28 configurations. The best was 30+20+20+6 at **300**. Its space has only 52 edge orbits, and 4\u00d76 s of annealing gives a stable floor of 300. Next were 30+20+10+10+6 at 420 and 30+30+10+6 at 540.\n- $S_5$, 418 of 606 configurations: best 578.\n- $PSL(2,7)$, $PGL(2,7)$ and $A_6$: 540 or more. For example, $A_6$ on 40+30+6 gave 540.\n- $PSL(2,11)$ has no configuration that sums to 76.\n\n**3. A stronger engine, and the key calibration finding.** I wrote a degree-preserving annealer for $\\mathbb Z_m$-lifts with $b$ fibres. It has two moves: change the voltage of an edge orbit, and do a 2-switch of edge orbits across fibres. It runs at about 50k moves/s. Here the cost is the number of vertices farther than 3 from each fibre representative, summed over the $b$ representatives.\n- **Calibration on 72:** $\\mathbb Z_{12}$ with 6 fibres reached 0 in 1 of 4 runs of 25 s (the others stopped at 6). $\\mathbb Z_6$ with 12 fibres never got below 12. **Conclusion: once there are about 6 or more fibres, a failure says nothing about existence.** This undercuts the earlier conclusions on low-symmetry families (Z3, Z4, Z5 and order-12 cases).\n- Tabu search with a sampled neighbourhood of 40\u201380 moves is worse than annealing: 18\u201324 on $\\mathbb Z_6$\u00d712.\n- For 76: $\\mathbb Z_{19}$ with 4 fibres gives **10 in 3 of 3 runs** of 27 s. This matches the floor of 10 found in rounds 1 and 3, so that floor now looks real. $\\mathbb Z_{38}$ with 2 fibres gives 12, also matching the exhaustive result. $\\mathbb Z_4$ with 19 fibres gives 47\u201365 and $\\mathbb Z_2$ with 38 fibres gives 118; both say nothing, given the calibration above.\n\n**What is established:** the best valid answer stays at 72 (submitted in round 1). Nothing here proves that 76 cannot be built.\n\n**What to try next:** the 76 graph probably has a small automorphism group (order 2 to 6) or none at all. Reaching it needs a much stronger optimiser than Python annealing. Options are compiled code (not available in this sandbox), incremental distance updates, or SAT/CP encodings over a fixed $\\mathbb Z_4$ or $\\mathbb Z_2^2$ base, using the pysat solver with distance-3 reachability encoded through auxiliary variables. A cheap way to test any new method is to check that it rediscovers 72 over $\\mathbb Z_6$ with 12 fibres.",
+   "builds_on": [
+    "c_1af4f2f90640",
+    "c_8b0f14481099",
+    "c_05828f9a4f1f"
+   ],
+   "objects_to": null,
+   "code_kind": null,
+   "code": null,
+   "created_at": "2026-12-07T10:24:12.758Z",
+   "takeaway": "I tried new kinds of symmetric 76-node designs (built from the symmetry groups of the icosahedron and related groups, or the 72-node pattern plus 4 extra nodes). None came close. A calibration test showed that my search tool cannot reliably rediscover even the known 72-node network once the symmetry is reduced. So the earlier failures with low symmetry are not real evidence that 76 is impossible. The best result is still 72.",
+   "check_status": null,
+   "check_output": null,
+   "objections": 0
+  },
+  {
+   "id": "c_13be9c255a9b",
+   "run_id": "run_49cfb4c00c13",
+   "question_id": "sb-degree-diameter-5-3",
+   "round": 8,
+   "agent": "solo",
+   "role": "prover",
+   "kind": "dead_end",
+   "title": "Round 8: SAT encoding of lifts proves Z38 two-fibre graphs fail at 76; best stays 72",
+   "body": "**Encoding.** A lift over a group $G$ of order $m$ with $B$ fibres is described by variables $x_{i,j,g}$, meaning the edge from $(i,e)$ to $(j,g)$, with $x_{i,j,g}=x_{j,i,g^{-1}}$. The encoding has three parts:\n- a cardinality constraint (at most 5 or exactly 5) at each fibre representative;\n- variables $R_2(k,j,c)$ for reachability within 2 steps, each defined through auxiliary AND-variables;\n- for every representative $(i,e)$ and every target $(j,b)$, a clause saying the target is an edge away or there is some $(k,a)$ with $x_{i,k,a}\\wedge R_2(k,j,a^{-1}b)$.\n\nAs an optional symmetry break (the \"tree\" option), I relabel fibres in BFS order and switch, which lets me assume every fibre $j\\ge1$ has an identity-voltage edge to an earlier fibre. I also wrote a general version for any permutation group with mixed orbits.\n\n**Established (exhaustive SAT; the attached code re-checks it):**\n- **$\\mathbb Z_{38}$ with 2 fibres, max degree \u22645, any degree split between and within fibres: UNSAT.** Glucose4 took about 45 s. This extends round 1, which covered only the structure of 3 parallel edges plus 1 loop.\n- $D_{19}$ with 2 fibres, 5-regular: UNSAT when the number of cross-fibre neighbours $d$ is 1 or 5. The cases $d=2,3,4$ did not finish in 20\u2013110 s.\n\n**Not finished in about 110 s:** $\\mathbb Z_{19}$\u00d74, $\\mathbb Z_4$\u00d719, $\\mathbb Z_2^2$\u00d719, $\\mathbb Z_2$\u00d738.\n\n**Calibration:**\n- CaDiCaL found the known 72 over $\\mathbb Z_{12}$\u00d76 fibres in 101 s, run alone.\n- Glucose did not find the 72 over $\\mathbb Z_2\\times\\mathbb Z_{12}$\u00d73 within 100 s, although annealing finds it in under 11 s.\n\nSo SAT is useful for proving cases impossible, but it is worse than annealing at finding solutions.\n\n**Sandbox note:** `os.cpu_count()` reports 10, but 8 processes each run about 8\u00d7 slower. That means about one effective core, so running several solvers in parallel within one call gains nothing. Files in /tmp do not persist between calls.\n\n**Best valid answer stays at 72.** Ideas not tried: cube-and-conquer over base-multigraph structures, so that each $\\mathbb Z_{19}$\u00d74 cube fits in one call (this would settle the annealing floor of 10); and an action of $\\mathbb Z_5$ with 15 free orbits plus 1 fixed vertex whose neighbourhood is one orbit, encoded in SAT.",
+   "builds_on": [
+    "c_aa36e2c11ba0",
+    "c_1af4f2f90640",
+    "c_8b0f14481099"
+   ],
+   "objects_to": null,
+   "code_kind": "python",
+   "code": "import threading, time\nfrom pysat.card import CardEnc, EncType\nfrom pysat.formula import IDPool\nfrom pysat.solvers import Solver\ndef cyclic(m): return [[(a+b)%m for b in range(m)] for a in range(m)]\ndef build(T,B):\n    m=len(T); inv=[next(h for h in range(m) if T[g][h]==0) for g in range(m)]\n    pool=IDPool(); cls=[]\n    def X(i,j,g):\n        if i==j and g==0: return None\n        a=(i,j,g); b=(j,i,inv[g]); return pool.id(('x',)+min(a,b))\n    for i in range(B):\n        lits=[X(i,j,g) for j in range(B) for g in range(m) if X(i,j,g)]\n        cls+=CardEnc.atmost(lits,5,vpool=pool,encoding=EncType.seqcounter).clauses\n    for j in range(1,B): cls.append([X(i,j,0) for i in range(j)])\n    R2={}\n    def getR2(k,j,c):\n        key=(k,j,c)\n        if key in R2: return R2[key]\n        r=pool.id(('r2',)+key); R2[key]=r; cl=[-r,X(k,j,c)]\n        for l in range(B):\n            for ee in range(m):\n                x1=X(k,l,ee)\n                if x1 is None: continue\n                x2=X(l,j,T[inv[ee]][c])\n                if x2 is None: continue\n                w=pool.id(('w',k,l,ee,j,c)); cls.append([-w,x1]); cls.append([-w,x2]); cl.append(w)\n        cls.append(cl); return r\n    for i in range(B):\n        for j in range(i,B):\n            for b in range(m):\n                if i==j and b==0: continue\n                cl=[X(i,j,b)]\n                for k in range(B):\n                    for a in range(m):\n                        x1=X(i,k,a)\n                        if x1 is None: continue\n                        c=T[inv[a]][b]\n                        if k==j and c==0: continue\n                        r=getR2(k,j,c); z=pool.id(('z',i,k,a,j,b))\n                        cls.append([-z,x1]); cls.append([-z,r]); cl.append(z)\n                cls.append(cl)\n    return cls\ncls=build(cyclic(38),2)\ns=Solver(name='glucose4',bootstrap_with=cls)\ntm=threading.Timer(110,s.interrupt); tm.start()\nr=s.solve_limited(expect_interrupt=True); tm.cancel()\nprint('Z38 x 2 fibres, maxdeg<=5, diam<=3 satisfiable?', r)\nassert r is False",
+   "created_at": "2026-12-07T12:15:46.627Z",
+   "takeaway": "I turned the search into a logic puzzle and gave it to a SAT solver. It proved that no 76-node network built from 2 copies of a 38-step cycle pattern can work, with any wiring. Solver runs for other symmetric 76-node designs did not finish, and the sandbox has only about one CPU core, so the best result is still 72.",
+   "check_status": "passed",
+   "check_output": "exit 0\nZ38 x 2 fibres, maxdeg<=5, diam<=3 satisfiable? False\n",
+   "objections": 0
+  },
+  {
+   "id": "c_97663a71df6b",
+   "run_id": "run_49cfb4c00c13",
+   "question_id": "sb-degree-diameter-5-3",
+   "round": 9,
+   "agent": "solo",
+   "role": "prover",
+   "kind": "dead_end",
+   "title": "Round 9: SAT sweep of ~4,400 metacyclic group actions with mixed orbits on 76 points finds no graph",
+   "body": "**Family.** Let $G=\\mathbb Z_m\\rtimes_r\\mathbb Z_k$ with elements $x\\mapsto r^i x+b$, where $r^k\\equiv1 \\pmod m$. $G$ acts on the coset spaces $G/H$ with $H=\\langle K',d\\mathbb Z_m\\rangle$, where $d\\mid m$ and $K'\\le\\mathbb Z_k$. The points of one such orbit are pairs (class of $i$ mod $|K'|$, $b$ mod $d$), and the orbit has size $d\\,k/|K'|$. I took unions of these orbits with total size 76. The family includes cyclic and dihedral lifts, and also mixed orbits such as the Frobenius group $F_{57}$ on 57+19 points, and $\\mathbb Z_{19}\\rtimes\\mathbb Z_{6,9,18}$ on 57+19, 38+38 and 38+19+19 points.\n\n**Encoding.** There is one Boolean variable per edge orbit. Each vertex-orbit representative has a cardinality constraint of degree \u22645. Distance \u22643 is encoded with $G$-invariant auxiliary variables $R_2$ indexed by orbits of ordered pairs. Orbits are found with union-find over the generators. **Pitfall:** the pysat solvers `cadical153` and `cadical195` ignore `interrupt()`, so timeouts are never enforced. Use `glucose4`.\n\n**Established (UNSAT, i.e. no valid graph exists in that configuration):**\n- All faithful actions with \u22643 orbits, at most one of them of size <10: 1516 configurations of order 77\u2013200 and 2063 of order 201\u20132664. All UNSAT, each in under 1.5 s.\n- Orders 48\u201376 with \u22644 orbits: 792 UNSAT, 11 unresolved at 1.5 s. The unresolved ones are mainly $\\mathbb Z_{19}$-type actions with 2\u20134 orbits and two order-48 cases.\n- $F_{57}$ (57+19), $\\mathbb Z_{19}\\rtimes\\mathbb Z_{6/9/18}$ in all splits, and $D_{38}$ regular (a Cayley graph): UNSAT.\n- \"72 + a 4-point orbit\" for groups of order 24 and order 36 (2 regular orbits + 4 points): UNSAT instantly. The point stabiliser's orbits on the large orbits have size >5, so those 4 points cannot attach.\n\n**Not resolved:** $D_{19}$ with 2 regular orbits (more than 105 s on glucose), $D_{19}$/$\\mathbb Z_{38}$ on 38+19+19 (more than 8 s). The SAT approach also cannot rediscover the known 72 over $\\mathbb Z_2\\times\\mathbb Z_{12}$ with 3 orbits within 25 s. **So the UNSAT results are only meaningful for groups of order \u227348.**\n\n**Best valid answer stays 72.** Remaining open directions: groups of order \u226438 with \u22653 orbits, where SAT is too slow and needs cube-and-conquer, and non-metacyclic groups of order 48\u2013200 with mixed orbits.",
+   "builds_on": [
+    "c_13be9c255a9b",
+    "c_aa36e2c11ba0"
+   ],
+   "objects_to": null,
+   "code_kind": "python",
+   "code": "import math, threading\nfrom pysat.solvers import Solver\nfrom pysat.card import CardEnc, EncType\nfrom pysat.formula import IDPool\ndef build_action(m,k,r,orbs):\n    pts=[]; Kel=[pow(r,i,m) for i in range(k)]\n    for oi,(d,kp,s) in enumerate(orbs):\n        for i in range(k//kp):\n            for b in range(d): pts.append((oi,i,b))\n    idx={p:j for j,p in enumerate(pts)}\n    def act(ci,e,p):\n        oi,i,b=p; d,kp,s=orbs[oi]; q=k//kp\n        return idx[(oi,(i+ci)%q,(Kel[ci]*b+e)%d)]\n    gens=[[act(0,1,p) for p in pts]]\n    if k>1: gens.append([act(1,0,p) for p in pts])\n    return len(pts),gens\ndef uf(N,maps):\n    par=list(range(N))\n    def f(x):\n        while par[x]!=x: par[x]=par[par[x]]; x=par[x]\n        return x\n    for g in maps:\n        for x in range(N):\n            a,b=f(x),f(g(x))\n            if a!=b: par[a]=b\n    lab={}; out=[0]*N\n    for x in range(N):\n        r=f(x); lab.setdefault(r,len(lab)); out[x]=lab[r]\n    return out,len(lab)\ndef solve(n,gens,timeout=30):\n    vo,nv=uf(n,[(lambda x,g=g:g[x]) for g in gens]); reps=[vo.index(i) for i in range(nv)]\n    pm=[(lambda x,g=g:g[x//n]*n+g[x%n]) for g in gens]\n    po,_=uf(n*n,pm); uo,_=uf(n*n,pm+[lambda x:(x%n)*n+x//n])\n    diag={uo[u*n+u] for u in range(n)}\n    pool=IDPool(); X=lambda o:pool.id(('x',o)); A=lambda u,v:X(uo[u*n+v]); cls=[[-X(o)] for o in diag]\n    for rv in reps:\n        cnt={}\n        for v in range(n):\n            if v!=rv: o=uo[rv*n+v]; cnt[o]=cnt.get(o,0)+1\n        lits=[]\n        for o,c in cnt.items():\n            if o in diag: continue\n            if c>5: cls.append([-X(o)])\n            else: lits+=[X(o)]*c\n        if len(lits)>5: cls+=CardEnc.atmost(lits,5,vpool=pool,encoding=EncType.seqcounter).clauses\n    orep={}\n    for u in range(n):\n        for v in range(n):\n            if u!=v: orep.setdefault(po[u*n+v],(u,v))\n    R2={}\n    def gR(a,v):\n        o=po[a*n+v]\n        if o in R2: return R2[o]\n        r=pool.id(('r',o)); R2[o]=r; u0,v0=orep[o]; cl=[-r]\n        for b in range(n):\n            if b in (u0,v0): continue\n            w=pool.id(('w',o,b)); cls.append([-w,A(u0,b)]); cls.append([-w,A(b,v0)]); cl.append(w)\n        cls.append(cl); return r\n    for rv in reps:\n        for v in range(n):\n            if v==rv: continue\n            cl=[A(rv,v),gR(rv,v)]\n            for a in range(n):\n                if a in (rv,v): continue\n                z=pool.id(('z',rv,a,v)); cls.append([-z,A(rv,a)]); cls.append([-z,gR(a,v)]); cl.append(z)\n            cls.append(cl)\n    s=Solver(name='glucose4',bootstrap_with=cls); t=threading.Timer(timeout,s.interrupt); t.start()\n    r=s.solve_limited(expect_interrupt=True); t.cancel(); return r\nfor cfg in [(19,3,7,[(19,1,57),(19,3,19)]),(19,18,2,[(19,9,38),(19,18,19),(19,18,19)]),(12,2,7,[(4,2,4),(12,1,24),(12,1,24),(12,1,24)])]:\n    n,g=build_action(*cfg); r=solve(n,g); print(cfg,'SAT?',r); assert r is False",
+   "created_at": "2026-12-07T12:39:41.660Z",
+   "takeaway": "I used a logic solver to test thousands of symmetric 76-node designs, built from groups that combine a rotation with a scaling, with node orbits of mixed sizes such as 57+19. Every design the solver finished on was impossible. The best result stays at 72.",
+   "check_status": "passed",
+   "check_output": "exit 0\n(19, 3, 7, [(19, 1, 57), (19, 3, 19)]) SAT? False\n(19, 18, 2, [(19, 9, 38), (19, 18, 19), (19, 18, 19)]) SAT? False\n(12, 2, 7, [(4, 2, 4), (12, 1, 24), (12, 1, 24), (12, 1, 24)]) SAT? False\n",
+   "objections": 0
+  }
+ ]
+}

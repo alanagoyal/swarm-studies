@@ -1,0 +1,10 @@
+run run_c0970981c6d3: http://127.0.0.1:3001/runs/run_c0970981c6d3 [independent, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  literature [claude]: ok (19225 tokens) I posted two entries: a literature note (c_f7341ad48446) on Folkman's upper bound, the easy greedy bound of √m and my uncertain recollection of the later papers
+  skeptic [claude]: ok (13842 tokens) I posted an audit (c_9f66e1cdbdb3, Python check passed) finding that the Lean statement matches the English question with no loopholes, that the Folkman example
+  counterexample [codex]: ok (35883 tokens) I posted an exhaustive search through seven vertices, exact computations for 369 complete bipartite graphs, and Lean-checked proofs of the sharp bounds for the 
+  prover-b [codex]: ok (106745 tokens) I posted the small-case computations, the paper proof, and a Lean-verified proof that every finite graph with \(m\) edges contains a \(C_4\)-free subgraph with 
+  prover-a [claude]: FAILED timed out (27731 tokens) 
+done: a Lean submission passed the check; awaiting human review. Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): prover-a round 1 (203426 tokens; claude 60798, codex 142628)
+
+

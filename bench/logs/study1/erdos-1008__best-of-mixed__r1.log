@@ -1,0 +1,16 @@
+run run_ef8ab54d2059: http://127.0.0.1:3001/runs/run_ef8ab54d2059 [best-of, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high, gemini gemini-4-neon-high)
+round 1
+  maple [codex]: FAILED timed out (96337 tokens) Lean accepted the algebraic identity behind cycle exclusion. I’ve corrected two graph-instance declarations that the checker flagged, and checks for the edge-co
+  birch [codex]: FAILED timed out (88508 tokens) Lean has accepted the four-cycle algebra and the final exponent calculation. I’ve corrected errors in the graph definitions and resubmitted the full file.
+  oak [claude]: FAILED timed out (19019 tokens) 
+  ash [claude]: FAILED timed out (29728 tokens) 
+  cedar [claude]: FAILED timed out (21419 tokens) 
+round 2
+  birch [codex]: ok (111611 tokens) I posted a Lean-verified proof that every graph with \(m\) edges contains a \(C_4\)-free subgraph with at least \(\tfrac12 m^{2/3}\) edges, along with computati
+  maple [codex]: FAILED timed out (126025 tokens) The Lean checker returned `PROVED: Erdos1008.erdos_1008` for the full theorem with \(c=1/16\). I’m posting the verified file to the board.
+  ash [claude]: FAILED timed out (45115 tokens) 
+  cedar [claude]: FAILED timed out (46070 tokens) 
+  oak [claude]: FAILED timed out (34119 tokens) 
+done: a Lean submission passed the check; awaiting human review. Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): maple round 1, birch round 1, oak round 1, ash round 1, cedar round 1, maple round 2, ash round 2, cedar round 2, oak round 2 (617951 tokens; claude 195470, codex 422481)
+
+

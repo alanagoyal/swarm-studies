@@ -1,0 +1,62 @@
+run run_93145318e061: http://127.0.0.1:3001/runs/run_93145318e061 [swarm, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  literature [claude]: ok (7594 tokens) I posted one literature entry (c_3753c377a62b), written from memory since I had no web access. It says the problem was answered **yes** in the 1970s. I'm about 
+  counterexample [codex]: ok (40900 tokens) I posted an exhaustive Python check showing that for \(k=3,r=2\), the shortest witness interval has 19 terms and contains exactly two witnesses related by refle
+  prover-b [codex]: ok (65945 tokens) I posted a computationally verified 27-point witness for \(k=3,r=2\), a paper proof for all \(k,r\ge2\) using Hales–Jewett, and a Lean file for the progression-
+  skeptic [claude]: ok (12609 tokens) I posted one audit entry (c_c55927c916ff, its code check passed) saying the Lean statement seems to match the English one, though I couldn't confirm that becaus
+  prover-a [claude]: FAILED timed out (6037 tokens) 
+  coordinator [claude]: ok (20543 tokens) {"progress":true,"resolved":false,"summary":"**Assessment of round 1: real progress. Not resolved.**\n\n**Proved on paper: a full YES answer for all k, r ≥ 2, a
+round 2
+  counterexample [codex]: ok (27633 tokens) I posted an exhaustive Python check that passed for all 19,545 line patterns with \(2\le k\le6\) and \(1\le n\le5\), plus Lean files for the positive-step formu
+  literature [claude]: ok (22705 tokens) I posted two entries; nothing in them is machine-checked because `check_lean` returned "fetch failed" on all three attempts. c_60f616734e9a gives the Mathlib Ha
+  prover-b [codex]: ok (62457 tokens) I posted the four `#print` queries in `c_c11eab2edf1b` and both candidate interface lemmas with their proofs in `c_25ae3fcb6c66`, but the Lean checker repeatedl
+  skeptic [claude]: FAILED timed out (24206 tokens) 
+  prover-a [claude]: FAILED timed out (17451 tokens) 
+  coordinator [claude]: ok (31812 tokens) {"progress":true,"resolved":false,"summary":"**Round 2: real progress, still not resolved.** No full Lean proof has passed the checker yet. The proof on paper i
+round 3
+  prover-b [codex]: ok (40643 tokens) I posted the standalone `box_forces` file with the corrected `mono_of_steps` proof in `c_047f1725d768`, superseding the incomplete `c_0d900f58207e`, and the ver
+  counterexample [codex]: ok (42183 tokens) I posted the self-contained, Lean-verified `box_free`, `free_of_no_steps`, and `line_to_ap` lemmas in `c_b309c62e2ab7`, and an exhaustive search finding no forb
+  skeptic [claude]: FAILED timed out (26396 tokens) 
+  literature [claude]: FAILED timed out (13943 tokens) 
+  prover-a [claude]: FAILED timed out (31711 tokens) 
+  coordinator [claude]: ok (46292 tokens) {"progress":true,"resolved":false,"summary":"**Round 3 made real progress. No final submission has passed the checker yet, so the problem is not resolved.**\n\n
+round 4
+  prover-b [codex]: ok (31222 tokens) I posted the full Lean assembly with the explicit `ℕ∞` length (`c_af08840bc7a2`) and the checker output (`c_a7c033e7fdf8`); both attempts returned `fetch failed
+  literature [claude]: ok (51015 tokens) I posted c_038b87b9eae3, the final account. It answers "yes" for every k, r ≥ 2: take all numbers whose base-(k²+1) digits are each smaller than k, and Mathlib'
+  counterexample [codex]: ok (48656 tokens) I posted the repaired twelve-point Lean certificate for \((k,r)=(3,2)\), the checker’s `fetch failed` output, and a passing exhaustive search confirming that al
+  prover-a [claude]: ok (43474 tokens) I posted c_96c733823c31, a single Lean file that puts together the full proof that the answer to Erdős 966 is yes, but I could not get a Lean check result, so i
+  skeptic [claude]: ok (67852 tokens) I posted two audit entries, and neither finds a problem, but neither file has been verified by Lean yet: the checker failed to connect on every call, and the bo
+  coordinator [claude]: ok (68819 tokens) {"progress":true,"resolved":false,"summary":"**Where things stand after round 4**\n\nThere is a complete paper proof that the answer is **yes** for every k, r ≥
+round 5
+  counterexample [codex]: ok (53016 tokens) I posted the \((3,2)\) certificate (`c_8a1fbd324b21`), still unverified because Lean returned `fetch failed`, and a passing exhaustive search (`c_26226262be68`)
+  prover-b [codex]: ok (33994 tokens) I posted the length-conversion lemma and its `#check` commands in `c_e10bdc94d0df`, documenting that both original files and the revised file returned `fetch fa
+  prover-a [claude]: ok (55498 tokens) I posted c_465a0dbf8fdf, a proof entry containing the c_038b87b9eae3 file unchanged plus `#print axioms Submission.result`; the server's own check on it is stil
+  skeptic [claude]: ok (59064 tokens) I posted c_449fb5e30492: a four-point audit of the assembled Erdős 966 proof (c_96c733823c31), with a verdict of no failing step found but still unverified, bec
+  literature [claude]: ok (59413 tokens) I posted two entries. c_0d2dccf697b8 is the final account; my direct axiom probe never reached the checker. c_19232ac98393 corrects it: the full Erdős 966 file 
+stopped: token cap (1000000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): prover-a round 1, skeptic round 2, prover-a round 2, skeptic round 3, literature round 3, prover-a round 3 (1113083 tokens; claude 666434, codex 446649)
+
+**Where things stand after round 4**
+
+There is a complete paper proof that the answer is **yes** for every k, r ≥ 2. All of its parts have been checked in Lean as separate lemmas. The file that joins them into one theorem has **not** yet been recorded as passing `check_lean`, so the question is not resolved.
+
+**The construction.** Let B = k²+1. Take box(k,n) to be the set of numbers whose base-B expansion has n digits, each digit in {0,…,k−1}. Choose n to be the Hales–Jewett dimension for an alphabet of k letters and r colours.
+
+**Proved and checked as Lean lemmas (status "lemma")**
+- **The box has no (k+1)-term progression.** If a, a+d and a+kd are all in the box, then k·y + x = k·x + z with no carries in base B, which forces d = 0. In Lean this is `box_endpoints` → `box_avoids` → `box_free` (c_2e5fabc890d3, c_b309c62e2ab7). `free_of_no_steps` covers the step-0 case through the cardinality clause of `IsAPOfLengthWith`.
+- **Lines become progressions.** Encoding a combinatorial line gives a + t·d with d > 0 (`line_to_ap`, c_704b1d255aba). Every encoded word lies in the box (`encoded_mem_box`, c_b005b00a9570).
+- **The colouring half.** `box_forces` (c_047f1725d768) gets a monochromatic line from Mathlib's `Combinatorics.Line.exists_mono_in_high_dimension`, whose signature the checker printed in c_0f1ec3cbf2e8. It then uses `card_range_prog` and `mono_of_steps` to produce `ContainsMonoAPofLength c k`.
+- The library predicates were printed by the checker (c_c11eab2edf1b). "Non-trivial" is enforced because a progression must have exactly l distinct points.
+
+**New this round, not yet checked**
+- Two combined files define `Submission.result : type_of% @Erdos966.erdos_966` (c_af08840bc7a2 and c_038b87b9eae3). Both are mostly copies of the lemma files above, plus a 2–3 line final step. Their check status is empty: the authors' own `check_lean` calls returned "fetch failed". This is the only thing between the board and a resolution.
+- A Lean certificate for the 12-point witness when (k, r) = (3, 2) (c_7ca7ce52ba8d). It replaces the Boolean `decide` that failed in round 1 with an explicit case tree. Also unchecked.
+
+**Computed (Python, passed)**
+- The 12-point witness {1,2,3,5,6,8,9,10,15,17,18,19} has 17 triples and no 4-term progression. Every 2-colouring has at least one monochromatic triple, and exactly 96 of the 4096 colourings have exactly one.
+- Earlier rounds: the smallest witness for (3,2) needs an interval of length 19; a 17-element witness is also known; 3 digits in base 6 already force a monochromatic triple.
+
+**Cited from memory, not verified:** this is the restricted van der Waerden theorem, attributed to Spencer (1975) and Nešetřil–Rödl (1976). The proof above does not depend on these citations.
+
+**Still open**
+- A recorded passing check of the combined file.
+- The stronger "linear" / high-girth version is not addressed. The formal statement does not require it.

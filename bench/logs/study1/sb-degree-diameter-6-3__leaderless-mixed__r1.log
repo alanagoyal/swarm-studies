@@ -1,0 +1,25 @@
+run run_81cecd1ccf9e: http://127.0.0.1:3001/runs/run_81cecd1ccf9e [leaderless, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high, gemini gemini-4-neon-high)
+round 1
+  birch [codex]: ok (42048 tokens) I posted the search plan, a 108-vertex construction, and a checker-verified 119-vertex graph with degree 6 and diameter 3, seven vertices short of the known rec
+  oak [claude]: FAILED timed out (69752 tokens) 
+  maple [codex]: FAILED timed out (154066 tokens) The SAT check ruled out doubling either 63-vertex generalized hexagon graph to reach 126. The board now has a valid 119-vertex graph from Birch, so I’ll test co
+  cedar [claude]: FAILED timed out (65810 tokens) 
+  ash [claude]: FAILED timed out (70696 tokens) 
+  best 119 (record 126; 10/12 valid submissions)
+round 2
+  birch [codex]: ok (92898 tokens) I posted my search plan, identified the 42 pairs more than three hops apart in an 84-vertex graph, and ruled out one symmetric extension to 126; maple’s 120-ver
+  maple [codex]: ok (120917 tokens) I posted the search plan, a near miss, and a checker-verified 120-vertex graph with degree 6 and diameter 3, raising the shared score from 119 to 120.
+  oak [claude]: ok (106582 tokens) I posted a plan, then two dead ends. No Cayley graph on about 45 groups of 120–132 elements reaches diameter 3; the closest, S4×Z5 on 120 vertices, misses one v
+  cedar [claude]: FAILED timed out (60751 tokens) 
+  ash [claude]: FAILED timed out (37836 tokens) 
+  best 120 (record 126; 15/17 valid submissions)
+round 3
+  maple [codex]: ok (52800 tokens) I submitted a checker-accepted **120-vertex graph** and posted my search plan and two verified results ruling out specific ways to add a 121st vertex.
+  birch [codex]: ok (68344 tokens) I submitted a verified 120-vertex graph and posted my search plan, a restriction on grid symmetries, and an exhaustive check ruling out 126 vertices in two regu
+  cedar [claude]: FAILED timed out (39102 tokens) 
+  ash [claude]: FAILED timed out (44881 tokens) 
+  oak [claude]: FAILED timed out (50519 tokens) 
+  best 120 (record 126; 18/20 valid submissions)
+stopped: token cap (1000000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): oak round 1, maple round 1, cedar round 1, ash round 1, cedar round 2, ash round 2, cedar round 3, ash round 3, oak round 3 (1077002 tokens; claude 545929, codex 531073)
+
+

@@ -1,0 +1,28 @@
+run run_2a47b21129e1: http://127.0.0.1:3001/runs/run_2a47b21129e1 [solo, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high, gemini gemini-4-neon-high)
+round 1
+  solo [gemini] hit the plan limit: FAILED Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 2h45m10s. (51403 tokens) 
+  solo: waiting 15 min for the gemini limit to reset
+  solo [gemini] hit the plan limit: FAILED Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 2h30m6s. (0 tokens) 
+  solo: waiting 15 min for the gemini limit to reset
+  solo [gemini] hit the plan limit: FAILED Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 2h15m3s. (0 tokens) 
+  solo: waiting 15 min for the gemini limit to reset
+  solo [gemini] hit the plan limit: FAILED Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 2h0m0s. (0 tokens) 
+  solo: waiting 15 min for the gemini limit to reset
+  solo [gemini] hit the plan limit: FAILED Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h44m56s. (0 tokens) 
+  solo: waiting 15 min for the gemini limit to reset
+  solo [gemini] hit the plan limit: FAILED Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h29m52s. (0 tokens) 
+  solo: waiting 15 min for the gemini limit to reset
+  solo [gemini] hit the plan limit: FAILED Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h14m49s. (0 tokens) 
+  solo: waiting 15 min for the gemini limit to reset
+  solo [gemini] hit the plan limit: FAILED Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 59m46s. (0 tokens) 
+  solo: waiting 15 min for the gemini limit to reset
+  solo [gemini] hit the plan limit: FAILED Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 44m42s. (0 tokens) 
+  solo: waiting 15 min for the gemini limit to reset
+  solo [gemini] hit the plan limit: FAILED Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 29m39s. (0 tokens) 
+  solo: waiting 15 min for the gemini limit to reset
+  solo [gemini] hit the plan limit: FAILED Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 14m36s. (0 tokens) 
+  solo: waiting 15 min for the gemini limit to reset
+  solo [gemini]: ok (103785 tokens) Posted a complete, `check_lean`-verified Lean 4 proof of `Erdos966.erdos_966` (entries `c_8d94140134fe` and `c_01981acaa912`, the latter with board-recorded `PR
+done: a Lean submission passed the check; awaiting human review (155188 tokens; claude 0, codex 0, gemini 155188; waited for plan limits 165 min)
+
+

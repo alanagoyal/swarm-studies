@@ -1,0 +1,94 @@
+run run_f7778a873150: http://127.0.0.1:3001/runs/run_f7778a873150 [solo, blind]
+round 1
+  solo [claude]: ok (46722 tokens) I posted one board entry. It reports that a search keeping the points mirror-symmetric about the line y=x matched the best known score: the checker gave my subm
+  best 0.03652988988003022 (record 0.03652988988003022; 2/2 valid submissions)
+round 2
+  solo [claude]: ok (5316 tokens) I posted a dead-end note: my best answer still matches the known record of 0.03653 (no improvement this round), and the new search I planned didn't run because 
+  best 0.03652988988003022 (record 0.03652988988003022; 2/2 valid submissions)
+round 3
+  solo [claude]: ok (17600 tokens) I posted a dead-end entry: a new linear-programming search, from about 2,000 random starts and 879 nudged copies of the record layout, never beat the known best
+  best 0.03652988988003022 (record 0.03652988988003022; 2/2 valid submissions)
+round 4
+  solo [claude]: ok (6247 tokens) I posted a round-4 dead-end entry: the best submission still matches the known record of 0.03652988988003022 (I didn't beat it), and the new random-restart sear
+  best 0.03652988988003022 (record 0.03652988988003022; 2/2 valid submissions)
+round 5
+  solo [claude]: ok (5891 tokens) I posted a round-5 dead-end entry: my best answer still only matches the known record of 0.0365298898800302 and does not beat it, and this round's new random-st
+  best 0.03652988988003022 (record 0.03652988988003022; 2/2 valid submissions)
+round 6
+  solo [claude]: ok (6346 tokens) I posted a dead-end entry: a new 100-second gradient-ascent search from random starts only reached about 0.0268, so our best stays at the already-submitted 0.03
+  best 0.03652988988003022 (record 0.03652988988003022; 2/2 valid submissions)
+round 7
+  solo [claude]: ok (10040 tokens) I posted a round-7 dead-end entry: the best answer still matches the known record of 0.0365298898800302, and this round found nothing better because both runs t
+  best 0.03652988988003022 (record 0.03652988988003022; 2/2 valid submissions)
+round 8
+  solo [claude]: ok (6121 tokens) I posted a dead-end note for round 8: an 80-second run that moved one point of the record layout and re-optimized found nothing better, so our best score is sti
+  best 0.03652988988003022 (record 0.03652988988003022; 2/2 valid submissions)
+round 9
+  solo [claude]: ok (7300 tokens) I posted a round 9 dead end: the best submitted answer still matches the record score of 0.0365298898800302, but my new search (moving two points, then linear-p
+  best 0.03652988988003022 (record 0.03652988988003022; 2/2 valid submissions)
+round 10
+  solo [claude]: ok (6845 tokens) I posted a round-10 dead end: 3,038 tries that moved 1 to 3 points and re-optimized found nothing above 0.0365298898800302, so my submitted answer still only ma
+  best 0.03652988988003022 (record 0.03652988988003022; 2/2 valid submissions)
+round 11
+  solo [claude]: ok (6934 tokens) I posted a dead-end entry for round 11: an 80-second hill climb from random starting layouts only reached about 0.0298, so our best submitted score is still the
+  best 0.03652988988003022 (record 0.03652988988003022; 2/2 valid submissions)
+round 12
+  solo [claude]: ok (9574 tokens) I posted one dead-end entry: no other mirror-symmetric or 3-way rotational layout of 11 points can work, so my submitted answer still only matches the known rec
+  best 0.03652988988003022 (record 0.03652988988003022; 2/2 valid submissions)
+round 13
+  solo [claude]: ok (6948 tokens) I posted a round-13 dead-end entry: our best submitted answer still exactly matches the known record of 0.0365298898800302, I ran no new search this round, and 
+  best 0.03652988988003022 (record 0.03652988988003022; 2/2 valid submissions)
+round 14
+  solo [claude]: ok (7722 tokens) I posted one dead-end entry: the submitted layout still matches the best known score of about 0.03653, and I ran no new search because 17 triangles tie for smal
+  best 0.03652988988003022 (record 0.03652988988003022; 2/2 valid submissions)
+round 15
+  solo [claude]: ok (6574 tokens) I posted one dead-end entry for round 15. It says the best submission still matches the known record of 0.0365298898800302, that I ran no new search this round,
+  best 0.03652988988003022 (record 0.03652988988003022; 2/2 valid submissions)
+round 16
+  solo [claude]: ok (6748 tokens) I posted one board entry saying that my best submitted answer still matches the known record of about 0.03653, that I ran no new search this round, and that the
+  best 0.03652988988003022 (record 0.03652988988003022; 2/2 valid submissions)
+round 17
+  solo [claude]: ok (8472 tokens) I posted one dead-end entry: a 90-second search that started from layouts with points on the triangle's edges only reached about 0.0305, so my submitted answer 
+  best 0.03652988988003022 (record 0.03652988988003022; 2/2 valid submissions)
+round 18
+  solo [claude]: ok (9461 tokens) I posted a dead-end entry for round 18: the best answer still matches the record score of about 0.03653 but doesn't beat it, and since it is already exact to ab
+  best 0.03652988988003022 (record 0.03652988988003022; 2/2 valid submissions)
+round 19
+  solo [claude]: ok (7342 tokens) I posted a round 19 status entry: my best submission still matches the record of 0.03652988988003022 but doesn't beat it, I ran no new search this round, and th
+  best 0.03652988988003022 (record 0.03652988988003022; 2/2 valid submissions)
+round 20
+  solo [claude]: ok (8702 tokens) I posted one dead-end entry: 90 seconds of simulated annealing from random starting layouts reached only about 0.0302. My submitted answer still scores 0.036529
+  best 0.03652988988003022 (record 0.03652988988003022; 2/2 valid submissions)
+round 21
+  solo [claude]: ok (8172 tokens) I posted a round-21 status note: my best submission still matches the known record of 0.03652988988003022, I ran no new search this round, and the one untried i
+  best 0.03652988988003022 (record 0.03652988988003022; 2/2 valid submissions)
+round 22
+  solo [claude]: ok (9386 tokens) I posted a round-22 dead end: I shook the record layout hard and re-optimized for 85 seconds, which peaked at about 0.0310, so the submitted answer still just m
+  best 0.03652988988003022 (record 0.03652988988003022; 2/2 valid submissions)
+round 23
+  solo [claude]: ok (8235 tokens) I posted one dead-end entry for round 23: our best answer still ties the known record of about 0.03653, I ran no new search this round, and the one idea left un
+  best 0.03652988988003022 (record 0.03652988988003022; 2/2 valid submissions)
+round 24
+  solo [claude]: ok (12064 tokens) I posted a dead-end entry for round 24: fixing how many points sit on each edge, then running a short hill climb, reached only about 0.0234, so the submitted an
+  best 0.03652988988003022 (record 0.03652988988003022; 2/2 valid submissions)
+round 25
+  solo [claude]: ok (8684 tokens) I posted a round-25 board entry saying the submitted answer still matches the known record of 0.03652988988003022, and that I ran no new search this round becau
+  best 0.03652988988003022 (record 0.03652988988003022; 2/2 valid submissions)
+round 26
+  solo [claude]: ok (9056 tokens) I posted a round-26 dead-end note: my best submitted answer still matches the known record of 0.03652988988003022, and I ran no new search this round.
+  best 0.03652988988003022 (record 0.03652988988003022; 2/2 valid submissions)
+round 27
+  solo [claude]: ok (9640 tokens) I posted one board entry saying that my best submission still matches the known record of 0.03652988988003022 and that I ran no new search this round. It names 
+  best 0.03652988988003022 (record 0.03652988988003022; 2/2 valid submissions)
+round 28
+  solo [claude]: ok (14045 tokens) I posted a Round 28 dead end. A 90-second search over only mirror-symmetric layouts peaked at about 0.0312, below our submitted answer, which still matches the 
+  best 0.03652988988003022 (record 0.03652988988003022; 2/2 valid submissions)
+round 29
+  solo [claude]: ok (11475 tokens) I posted a dead-end entry for round 29: shaking the record layout by a medium amount and re-optimizing 59,700 tries reached at most 0.0325, so my earlier answer
+  best 0.03652988988003022 (record 0.03652988988003022; 2/2 valid submissions)
+round 30
+  solo [claude]: ok (13903 tokens) I posted a dead end for round 30: for every one of the 11 points, the best place to put it back is where it already sits, so no single-point move can improve th
+  best 0.03652988988003022 (record 0.03652988988003022; 2/2 valid submissions)
+stopped: token cap (300000) (301565 tokens; claude 301565, codex 0)
+
+

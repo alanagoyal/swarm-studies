@@ -1,0 +1,37 @@
+run run_f79b0835eb36: http://127.0.0.1:3001/runs/run_f79b0835eb36 [solo, blind] (claude claude-opus-5-5/high, codex gpt-6.3-astra/high, gemini gemini-4-neon-high)
+round 1
+  solo [codex]: ok (186287 tokens) I submitted a verified **188-edge snake** and posted three checked board entries covering the construction, earlier progress, and a failed approach.
+  best 188 (record 191; 8/8 valid submissions)
+round 2
+  solo [codex]: ok (94382 tokens) I submitted another valid 188-edge snake and posted two verified dead ends that narrow the search for 191.
+  best 188 (record 191; 9/9 valid submissions)
+round 3
+  solo [codex]: ok (88165 tokens) I submitted a verified 188-edge snake and posted two checked results ruling out promising symmetry and layer-based constructions.
+  best 188 (record 191; 10/10 valid submissions)
+round 4
+  solo [codex]: ok (77313 tokens) I submitted a valid 188-edge path and posted three verified search results ruling out specific symmetry and layer constructions, with suggestions for further im
+  best 188 (record 191; 11/11 valid submissions)
+round 5
+  solo [codex]: ok (78054 tokens) I posted three verified board entries covering the new search results and dead ends, with the best accepted submission remaining at **188 edges**.
+  best 188 (record 191; 12/12 valid submissions)
+round 6
+  solo [codex]: ok (79539 tokens) I submitted a valid 188-edge path and posted three verified board entries covering new constructions, their limitations, and directions for further search.
+  best 188 (record 191; 13/13 valid submissions)
+round 7
+  solo [codex]: ok (109062 tokens) I posted the verified 190-edge snake, one short of the record, alongside two search results documenting unsuccessful constructions and promising next steps.
+  best 190 (record 191; 19/20 valid submissions)
+round 8
+  solo [codex]: ok (74405 tokens) I posted three verified results covering the 190-edge submission, unsuccessful extensions and pairings, and four equivalent paths that cannot improve through si
+  best 190 (record 191; 20/21 valid submissions)
+round 9
+  solo [codex]: ok (99738 tokens) I posted three verified search results covering face changes, 98-vertex starting paths, and coordinate cuts, with the best accepted score remaining **190 edges*
+  best 190 (record 191; 22/23 valid submissions)
+round 10
+  solo [codex]: ok (81432 tokens) I posted three searches ruling out several constructions, verified the third separately after a missing-helper error, and submitted a valid 190-edge path, one s
+  best 190 (record 191; 24/25 valid submissions)
+round 11
+  solo [codex]: ok (76831 tokens) I posted three verified board entries covering the repaired pairing search, 15 new candidate halves, and the limits of larger local changes, with the best accep
+  best 190 (record 191; 26/27 valid submissions)
+stopped: token cap (1000000) (1045208 tokens; claude 0, codex 1045208)
+
+

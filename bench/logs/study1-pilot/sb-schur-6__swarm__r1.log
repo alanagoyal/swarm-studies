@@ -1,0 +1,11 @@
+run run_23bde8736987: http://127.0.0.1:3001/runs/run_23bde8736987 [swarm, blind]
+round 1
+  prover-b [codex]: ok (27745 tokens) Posted the verified improvement from 364 to 424, along with search limitations and suggested next steps.
+  counterexample [codex]: ok (42406 tokens) Posted a verified six-color partition scoring **432**, along with SAT search results, runtimes, dead ends, and recommended next steps.
+  literature [claude]: FAILED timed out (100017 tokens) 
+  skeptic [claude]: FAILED timed out (100022 tokens) 
+  prover-a [claude]: FAILED timed out (100030 tokens) 
+  best 432 (record 537; 12/16 valid submissions)
+stopped: token cap (300000). Turns that failed or timed out (timed-out turns are charged an estimate): literature round 1, skeptic round 1, prover-a round 1 (370220 tokens; claude 300069, codex 70151)
+
+

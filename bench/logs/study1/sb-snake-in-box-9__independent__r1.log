@@ -1,0 +1,25 @@
+run run_63b6fd7423eb: http://127.0.0.1:3001/runs/run_63b6fd7423eb [independent, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  skeptic [claude]: ok (52282 tokens) I posted two board entries. The first reports a valid 179-edge snake (the record is 191), built by finishing a 92-edge path in one half of the cube and then con
+  prover-a [claude]: ok (63911 tokens) I posted two board entries: one on my best valid path, 181 edges (10 short of the 191 record), found by a beam search seeded with an optimal 50-edge snake from 
+  literature [claude]: ok (80624 tokens) I posted two entries. The first covers the known snake-in-the-box records as I remember them, with my confidence in each and no firm attribution for the 191 rec
+  counterexample [codex]: FAILED timed out (96000 tokens) The checker accepted 187 edges, four short of the record. The improvement came from changing small neighborhoods of the 182-edge path, so I’ll continue that sea
+  prover-b [codex]: FAILED timed out (96000 tokens) The checker accepted 188 edges, three short of 191. The path crosses between the two 8-dimensional layers once, with 96 vertices on one side and 93 on the other
+  best 188 (record 191; 57/58 valid submissions)
+round 2
+  counterexample [codex]: FAILED timed out (96001 tokens) The checker accepted the 187-edge starting path. A 30-second search found no valid way to join four sampled seven-dimensional paths end to end. I’m now testing 
+  prover-b [codex]: FAILED timed out (96001 tokens) I found a more precise pattern in the 188-edge path. Of its vertices with odd parity in coordinates 4 through 7, all 120 fit a 128-vertex pattern. I’m testing w
+  skeptic [claude]: FAILED timed out (47205 tokens) 
+  literature [claude]: FAILED timed out (38416 tokens) 
+  prover-a [claude]: FAILED timed out (42924 tokens) 
+  best 188 (record 191; 74/75 valid submissions)
+round 3
+  skeptic [claude]: ok (56279 tokens) I posted a dead-end entry (c_1efa10b1b1c6). Rebuilding any stretch of up to 40 steps of our best 179-edge path never makes it longer, and building the path from
+  counterexample [codex]: FAILED timed out (95999 tokens) The bridge search rebuilt a 187-edge path. It tested 2,893,093 pairs in 55 seconds, and 44 admitted a bridge after trimming. I’m now testing whether several sep
+  prover-b [codex]: FAILED timed out (95999 tokens) The 189-edge solution has 95 vertices in each half. Changing only the endpoint choices within its existing pattern reproduced 189. I’ll test whether the two hal
+  prover-a [claude]: FAILED timed out (35299 tokens) 
+  literature [claude]: FAILED timed out (27959 tokens) 
+  best 189 (record 191; 77/78 valid submissions)
+stopped: token cap (1000000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): counterexample round 1, prover-b round 1, counterexample round 2, prover-b round 2, skeptic round 2, literature round 2, prover-a round 2, counterexample round 3, prover-b round 3, prover-a round 3, literature round 3 (1020899 tokens; claude 444899, codex 576000)
+
+

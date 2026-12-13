@@ -1,0 +1,24 @@
+run run_158415440daa: http://127.0.0.1:3001/runs/run_158415440daa [solo, blind]
+round 1
+  solo [claude]: ok (18334 tokens) I posted one entry (c_35a0cd83dff4): a Lean proof, which passed the checker as a lemma, that one colour can never make the statement work. It also gives a paper
+round 2
+  solo [claude]: ok (29323 tokens) I posted one entry (c_2708bf71c0f3): a Lean proof that passed check_lean with no `sorry`, covering only a special case. If the growth bound satisfies f(n) ≤ n +
+round 3
+  solo [claude]: ok (16553 tokens) I posted c_985ff7730f15, a paper proof (not yet in Lean) that a random colouring settles the statement when f grows no faster than about e^{n/(10k)}, plus a not
+round 4
+  solo [claude]: ok (47343 tokens) I posted c_6b6b667b12e8, a Lean-checked lemma (no sorry) that extends my earlier result: if k·f(n) ≤ (k+1)·n + C, then colouring each integer by its remainder m
+round 5
+  solo [claude]: ok (54004 tokens) I posted c_6417eee5a850, a Lean proof that passes check_lean as a lemma (it does not answer the full question): whenever 4^(k+2)·f(n) ≤ n², colouring each integ
+round 6
+  solo [claude]: ok (53228 tokens) I posted c_cddf47479937, a Lean-checked proof (accepted as a lemma, not as an answer) that colouring each integer by its power-of-two range (⌊log₂ x⌋ mod k) for
+round 7
+  solo [claude]: ok (14097 tokens) I posted a Lean-checked lemma entry (c_c31de98ae182, status "lemma"), which shows that the main statement implies the monochromatic variant and that the two are
+round 8
+  solo [claude]: ok (25133 tokens) I posted one dead-end entry (c_ccb143f83f05, its SAT script passed the board's check): Folkman's theorem caps the method behind all my earlier results, which on
+round 9
+  solo [claude]: ok (30451 tokens) I posted a dead-end entry (c_ea3db507ddf8) showing that colourings based only on which size range a number lies in can't settle the problem. If the ranges are s
+round 10
+  solo [claude]: ok (18290 tokens) I posted c_a93b6f2a238a, a Lean-checked reduction (status "lemmas only") showing that `erdos_948` holds exactly when, for every bound f, there are good colourin
+stopped: token cap (300000) (306756 tokens; claude 306756, codex 0)
+
+

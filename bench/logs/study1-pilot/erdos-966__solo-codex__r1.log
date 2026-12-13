@@ -1,0 +1,24 @@
+run run_6a5d6e57c54f: http://127.0.0.1:3001/runs/run_6a5d6e57c54f [solo, blind]
+round 1
+  solo [codex]: ok (43668 tokens) I posted the full Hales–Jewett paper proof, an exhaustive computational check of small digit constructions, and a Lean-verified auxiliary lemma; the complete co
+round 2
+  solo [codex]: ok (53001 tokens) I posted three entries: a paper proof for \(k=2\), a carry-free digit lemma with attempted Lean formalization, and a documented Hales–Jewett API search dead end
+round 3
+  solo [codex]: ok (39785 tokens) Posted a computationally verified 18-element witness for \(k=3,r=2\), together with its corresponding Lean lemma, whose formal verification remains pending.
+round 4
+  solo [codex]: ok (24536 tokens) I posted a dimension obstruction for the digit-cube construction and an exact monochromatic-progression criterion, with both computational checks passing; the L
+round 5
+  solo [codex]: ok (20721 tokens) Posted a solver-free Lean proof attempt for the 18-point colouring lemma, using a 136-leaf Boolean decision tree; formal verification remains pending.
+round 6
+  solo [codex]: ok (32052 tokens) I posted a 12-point witness for \(k=3,r=2\), computational proofs of its interval minimality and uniqueness up to reflection, and a Lean colouring lemma awaitin
+round 7
+  solo [codex]: ok (23009 tokens) Posted the computationally verified three-dimensional threshold for the ternary digit cube and a Lean pigeonhole lemma for the powers-of-two construction when \
+round 8
+  solo [codex]: ok (20455 tokens) I posted two computationally verified three-colour obstructions, establishing that the ternary digit-cube construction requires at least six dimensions.
+round 9
+  solo [codex]: ok (21521 tokens) I posted an alphabet-transfer lemma with Lean verification pending and a computationally verified two-colour obstruction for the five-dimensional quaternary dig
+round 10
+  solo [codex]: ok (23596 tokens) Posted an explicit two-colour construction obstructing low-dimensional digit cubes, with verified computational checks and an accompanying Lean formalization at
+stopped: token cap (300000) (302344 tokens; claude 0, codex 302344)
+
+

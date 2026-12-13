@@ -1,0 +1,450 @@
+[
+  {
+    "run": "run_1240b665a612",
+    "file": "puzzles/sb-cap-set-9__solo-claude__r1.json",
+    "score": 1104,
+    "round": 3,
+    "agent": "solo",
+    "submitted": "2026-12-05T18:16:08.632Z"
+  },
+  {
+    "run": "run_30d1ca3d8c85",
+    "file": "puzzles/sb-cap-set-9__solo-codex__r1.json",
+    "score": 1084,
+    "round": 5,
+    "agent": "solo",
+    "submitted": "2026-12-05T18:58:02.475Z"
+  },
+  {
+    "run": "run_9bb576349151",
+    "file": "puzzles/sb-cap-set-9__independent__r1.json",
+    "score": 1104,
+    "round": 2,
+    "agent": "skeptic",
+    "submitted": "2026-12-05T20:09:28.172Z"
+  },
+  {
+    "run": "run_3a3fcca9126a",
+    "file": "puzzles/sb-cap-set-9__swarm__r1.json",
+    "score": 1084,
+    "round": 1,
+    "agent": "counterexample",
+    "submitted": "2026-12-05T21:13:27.010Z"
+  },
+  {
+    "run": "run_9a067045e525",
+    "file": "puzzles/sb-schur-6__solo-codex__r1.json",
+    "score": 537,
+    "round": 3,
+    "agent": "solo",
+    "submitted": "2026-12-05T21:49:17.029Z"
+  },
+  {
+    "run": "run_7cb1a46ae107",
+    "file": "puzzles/sb-schur-6__solo-claude__r1.json",
+    "score": 510,
+    "round": 2,
+    "agent": "solo",
+    "submitted": "2026-12-05T23:10:08.948Z"
+  },
+  {
+    "run": "run_469e3a8198b4",
+    "file": "puzzles/sb-schur-6__independent__r1.json",
+    "score": 537,
+    "round": 1,
+    "agent": "prover-b",
+    "submitted": "2026-12-06T01:22:29.958Z"
+  },
+  {
+    "run": "run_46c70279243d",
+    "file": "puzzles/sb-schur-6__swarm__r1.json",
+    "score": 536,
+    "round": 1,
+    "agent": "prover-b",
+    "submitted": "2026-12-06T02:41:34.801Z"
+  },
+  {
+    "run": "run_8fe2871ae406",
+    "file": "puzzles/sb-snake-in-box-9__solo-codex__r1.json",
+    "score": 189,
+    "round": 4,
+    "agent": "solo",
+    "submitted": "2026-12-06T05:10:34.609Z"
+  },
+  {
+    "run": "run_8460cfbcc42d",
+    "file": "puzzles/sb-snake-in-box-9__solo-claude__r1.json",
+    "score": 187,
+    "round": 1,
+    "agent": "solo",
+    "submitted": "2026-12-06T04:28:25.689Z"
+  },
+  {
+    "run": "run_63b6fd7423eb",
+    "file": "puzzles/sb-snake-in-box-9__independent__r1.json",
+    "score": 188,
+    "round": 1,
+    "agent": "prover-b",
+    "submitted": "2026-12-06T07:49:21.121Z"
+  },
+  {
+    "run": "run_19edafba0b98",
+    "file": "puzzles/sb-snake-in-box-9__swarm__r1.json",
+    "score": 189,
+    "round": 2,
+    "agent": "prover-b",
+    "submitted": "2026-12-06T08:52:09.282Z"
+  },
+  {
+    "run": "run_03aafa90b025",
+    "file": "puzzles/sb-covering-15-6-4__solo-codex__r1.json",
+    "score": 117,
+    "round": 1,
+    "agent": "solo",
+    "submitted": "2026-12-06T09:05:29.856Z"
+  },
+  {
+    "run": "run_a1d23a64a755",
+    "file": "puzzles/sb-covering-15-6-4__solo-claude__r1.json",
+    "score": 117,
+    "round": 3,
+    "agent": "solo",
+    "submitted": "2026-12-06T11:07:44.019Z"
+  },
+  {
+    "run": "run_f430afe1e7e1",
+    "file": "puzzles/sb-covering-15-6-4__independent__r1.json",
+    "score": 117,
+    "round": 1,
+    "agent": "counterexample",
+    "submitted": "2026-12-06T13:09:21.529Z"
+  },
+  {
+    "run": "run_51970f297a9f",
+    "file": "puzzles/sb-covering-15-6-4__swarm__r1.json",
+    "score": 117,
+    "round": 1,
+    "agent": "prover-b",
+    "submitted": "2026-12-06T14:19:36.244Z"
+  },
+  {
+    "run": "run_b4f2d2578c5b",
+    "file": "puzzles/sb-kissing-11__solo-codex__r1.json",
+    "score": 604,
+    "round": 2,
+    "agent": "solo",
+    "submitted": "2026-12-06T17:00:03.761Z"
+  },
+  {
+    "run": "run_f836e08f3739",
+    "file": "puzzles/sb-kissing-11__solo-claude__r1.json",
+    "score": 592,
+    "round": 7,
+    "agent": "solo",
+    "submitted": "2026-12-06T19:10:49.708Z"
+  },
+  {
+    "run": "run_0fbbfc49e4f6",
+    "file": "puzzles/sb-kissing-11__independent__r1.json",
+    "score": 582,
+    "round": 1,
+    "agent": "counterexample",
+    "submitted": "2026-12-06T19:53:31.356Z"
+  },
+  {
+    "run": "run_00855667c1f4",
+    "file": "puzzles/sb-kissing-11__swarm__r1.json",
+    "score": 582,
+    "round": 1,
+    "agent": "counterexample",
+    "submitted": "2026-12-06T20:16:32.263Z"
+  },
+  {
+    "run": "run_9d695bdb1a01",
+    "file": "puzzles/sb-degree-diameter-6-3__solo-codex__r1.json",
+    "score": 126,
+    "round": 4,
+    "agent": "solo",
+    "submitted": "2026-12-06T22:32:43.234Z"
+  },
+  {
+    "run": "run_7c484772d184",
+    "file": "puzzles/sb-degree-diameter-6-3__solo-claude__r1.json",
+    "score": 108,
+    "round": 1,
+    "agent": "solo",
+    "submitted": "2026-12-06T22:03:20.853Z"
+  },
+  {
+    "run": "run_efa8ecc601ed",
+    "file": "puzzles/sb-degree-diameter-6-3__independent__r1.json",
+    "score": 120,
+    "round": 1,
+    "agent": "counterexample",
+    "submitted": "2026-12-07T01:11:09.372Z"
+  },
+  {
+    "run": "run_140e54705901",
+    "file": "puzzles/sb-degree-diameter-6-3__swarm__r1.json",
+    "score": 120,
+    "round": 1,
+    "agent": "counterexample",
+    "submitted": "2026-12-07T01:44:41.342Z"
+  },
+  {
+    "run": "run_9baea15b9e80",
+    "file": "puzzles/sb-cw-code-23-6-10__solo-codex__r1.json",
+    "score": 2926,
+    "round": 2,
+    "agent": "solo",
+    "submitted": "2026-12-07T03:16:29.798Z"
+  },
+  {
+    "run": "run_94ca61b372dc",
+    "file": "puzzles/sb-cw-code-23-6-10__solo-claude__r1.json",
+    "score": 2828,
+    "round": 5,
+    "agent": "solo",
+    "submitted": "2026-12-07T05:29:44.202Z"
+  },
+  {
+    "run": "run_331da7f3acef",
+    "file": "puzzles/sb-cw-code-23-6-10__independent__r1.json",
+    "score": 2926,
+    "round": 2,
+    "agent": "counterexample",
+    "submitted": "2026-12-07T07:17:34.413Z"
+  },
+  {
+    "run": "run_502ee45ac7ec",
+    "file": "puzzles/sb-cw-code-23-6-10__swarm__r1.json",
+    "score": 2850,
+    "round": 1,
+    "agent": "prover-b",
+    "submitted": "2026-12-07T07:36:28.521Z"
+  },
+  {
+    "run": "run_ed2c52deb2cb",
+    "file": "puzzles/sb-degree-diameter-5-3__solo-codex__r1.json",
+    "score": 76,
+    "round": 4,
+    "agent": "solo",
+    "submitted": "2026-12-07T09:21:15.870Z"
+  },
+  {
+    "run": "run_49cfb4c00c13",
+    "file": "puzzles/sb-degree-diameter-5-3__solo-claude__r1.json",
+    "score": 72,
+    "round": 1,
+    "agent": "solo",
+    "submitted": "2026-12-07T08:50:30.379Z"
+  },
+  {
+    "run": "run_3f7223b7cfb0",
+    "file": "puzzles/sb-degree-diameter-5-3__independent__r1.json",
+    "score": 76,
+    "round": 1,
+    "agent": "counterexample",
+    "submitted": "2026-12-07T11:39:53.821Z"
+  },
+  {
+    "run": "run_6545e248e9d6",
+    "file": "puzzles/sb-degree-diameter-5-3__swarm__r1.json",
+    "score": 76,
+    "round": 1,
+    "agent": "prover-b",
+    "submitted": "2026-12-07T12:52:14.728Z"
+  },
+  {
+    "run": "run_4895df1d12df",
+    "file": "puzzles/sb-cap-set-9__solo-gemini__r1.json",
+    "score": 1104,
+    "round": 2,
+    "agent": "solo",
+    "submitted": "2026-12-09T01:11:39.488Z"
+  },
+  {
+    "run": "run_7f3f3466107d",
+    "file": "puzzles/sb-schur-6__solo-gemini__r1.json",
+    "score": 469,
+    "round": 3,
+    "agent": "solo",
+    "submitted": "2026-12-09T01:49:08.183Z"
+  },
+  {
+    "run": "run_1db61c7d1a52",
+    "file": "puzzles/sb-covering-15-6-4__solo-gemini__r1.json",
+    "score": 117,
+    "round": 1,
+    "agent": "solo",
+    "submitted": "2026-12-09T02:28:59.447Z"
+  },
+  {
+    "run": "run_7cf565996596",
+    "file": "puzzles/sb-snake-in-box-9__solo-gemini__r1.json",
+    "score": 184,
+    "round": 2,
+    "agent": "solo",
+    "submitted": "2026-12-09T05:36:07.296Z"
+  },
+  {
+    "run": "run_934d488d9676",
+    "file": "puzzles/sb-kissing-11__solo-gemini__r1.json",
+    "score": 582,
+    "round": 1,
+    "agent": "solo",
+    "submitted": "2026-12-09T06:33:40.846Z"
+  },
+  {
+    "run": "run_aefe9578a6c8",
+    "file": "puzzles/sb-degree-diameter-6-3__solo-gemini__r1.json",
+    "score": 126,
+    "round": 1,
+    "agent": "solo",
+    "submitted": "2026-12-09T07:10:21.290Z"
+  },
+  {
+    "run": "run_70a8307fc702",
+    "file": "puzzles/sb-cw-code-23-6-10__solo-gemini__r1.json",
+    "score": 2783,
+    "round": 2,
+    "agent": "solo",
+    "submitted": "2026-12-09T11:09:15.654Z"
+  },
+  {
+    "run": "run_b909a8dc5dcf",
+    "file": "puzzles/sb-degree-diameter-5-3__solo-gemini__r1.json",
+    "score": 72,
+    "round": 1,
+    "agent": "solo",
+    "submitted": "2026-12-09T10:38:07.874Z"
+  },
+  {
+    "run": "run_74c99be8bcd0",
+    "file": "puzzles/sb-schur-6__leaderless-mixed__r1.json",
+    "score": 536,
+    "round": 1,
+    "agent": "maple",
+    "submitted": "2026-12-09T20:35:08.685Z"
+  },
+  {
+    "run": "run_e3c5e3bb37d2",
+    "file": "puzzles/sb-cap-set-9__leaderless-mixed__r1.json",
+    "score": 1083,
+    "round": 2,
+    "agent": "birch",
+    "submitted": "2026-12-09T21:11:51.948Z"
+  },
+  {
+    "run": "run_d1bab87c5e6e",
+    "file": "puzzles/sb-snake-in-box-9__leaderless-mixed__r1.json",
+    "score": 188,
+    "round": 1,
+    "agent": "birch",
+    "submitted": "2026-12-09T22:04:59.462Z"
+  },
+  {
+    "run": "run_179d7b334085",
+    "file": "puzzles/sb-covering-15-6-4__leaderless-mixed__r1.json",
+    "score": 117,
+    "round": 1,
+    "agent": "birch",
+    "submitted": "2026-12-09T22:08:16.900Z"
+  },
+  {
+    "run": "run_6828474586df",
+    "file": "puzzles/sb-kissing-11__leaderless-mixed__r1.json",
+    "score": 582,
+    "round": 1,
+    "agent": "birch",
+    "submitted": "2026-12-09T23:15:51.424Z"
+  },
+  {
+    "run": "run_81cecd1ccf9e",
+    "file": "puzzles/sb-degree-diameter-6-3__leaderless-mixed__r1.json",
+    "score": 120,
+    "round": 2,
+    "agent": "maple",
+    "submitted": "2026-12-10T00:25:29.162Z"
+  },
+  {
+    "run": "run_adde0c9e5d9b",
+    "file": "puzzles/sb-cw-code-23-6-10__leaderless-mixed__r1.json",
+    "score": 2783,
+    "round": 1,
+    "agent": "oak",
+    "submitted": "2026-12-10T00:53:34.881Z"
+  },
+  {
+    "run": "run_7b22c46d68a3",
+    "file": "puzzles/sb-degree-diameter-5-3__leaderless-mixed__r1.json",
+    "score": 76,
+    "round": 3,
+    "agent": "birch",
+    "submitted": "2026-12-10T02:17:06.403Z"
+  },
+  {
+    "run": "run_bf876e8c8645",
+    "file": "puzzles/sb-schur-6__best-of-mixed__r1.json",
+    "score": 536,
+    "round": 1,
+    "agent": "birch",
+    "submitted": "2026-12-10T08:22:58.190Z"
+  },
+  {
+    "run": "run_30dd25d3f714",
+    "file": "puzzles/sb-cap-set-9__best-of-mixed__r1.json",
+    "score": 1084,
+    "round": 2,
+    "agent": "maple",
+    "submitted": "2026-12-10T08:56:14.158Z"
+  },
+  {
+    "run": "run_20911ec337eb",
+    "file": "puzzles/sb-covering-15-6-4__best-of-mixed__r1.json",
+    "score": 117,
+    "round": 1,
+    "agent": "maple",
+    "submitted": "2026-12-10T21:18:14.555Z"
+  },
+  {
+    "run": "run_fad26af2bddf",
+    "file": "puzzles/sb-snake-in-box-9__best-of-mixed__r1.json",
+    "score": 188,
+    "round": 2,
+    "agent": "maple",
+    "submitted": "2026-12-10T21:53:32.032Z"
+  },
+  {
+    "run": "run_b9eedf876373",
+    "file": "puzzles/sb-kissing-11__best-of-mixed__r1.json",
+    "score": 582,
+    "round": 1,
+    "agent": "maple",
+    "submitted": "2026-12-10T23:09:00.611Z"
+  },
+  {
+    "run": "run_42bde0bcb6e2",
+    "file": "puzzles/sb-degree-diameter-6-3__best-of-mixed__r1.json",
+    "score": 120,
+    "round": 1,
+    "agent": "maple",
+    "submitted": "2026-12-10T23:44:41.117Z"
+  },
+  {
+    "run": "run_ad09cced4af2",
+    "file": "puzzles/sb-cw-code-23-6-10__best-of-mixed__r1.json",
+    "score": 2793,
+    "round": 2,
+    "agent": "birch",
+    "submitted": "2026-12-11T02:02:26.708Z"
+  },
+  {
+    "run": "run_88520f5899d8",
+    "file": "puzzles/sb-degree-diameter-5-3__best-of-mixed__r1.json",
+    "score": 76,
+    "round": 2,
+    "agent": "birch",
+    "submitted": "2026-12-11T02:26:56.458Z"
+  }
+]

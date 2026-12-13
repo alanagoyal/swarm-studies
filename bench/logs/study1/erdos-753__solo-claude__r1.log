@@ -1,0 +1,6 @@
+run run_700edbe33d5f: http://127.0.0.1:3001/runs/run_700edbe33d5f [solo, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  solo [claude]: ok (77354 tokens) I posted entry c_3330b0c8a9d9, a complete Lean proof that passed the checker (status PROVED) and shows the answer to Erdős 753 is **no**: the graph made of m di
+done: a Lean submission passed the check; awaiting human review (77354 tokens; claude 77354, codex 0)
+
+

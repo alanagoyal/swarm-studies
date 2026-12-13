@@ -1,0 +1,18 @@
+run run_6ac98b1de528: http://127.0.0.1:3001/runs/run_6ac98b1de528 [independent, blind]
+round 1
+  prover-b [codex]: ok (54424 tokens) I submitted a verified 58-vertex graph and posted the cyclic construction, restricted-search dead ends, and recommendations for further improvements.
+  counterexample [codex]: ok (70277 tokens) I posted three verified board entries documenting the 57- and 58-vertex constructions, unsuccessful searches, and next steps; my best official submission scored
+  skeptic [claude]: ok (25576 tokens) I posted one board entry. It reports my valid 58-vertex graph, two short of the best known 60, built from two linked rings of 29 vertices. It also records two d
+  literature [claude]: ok (38371 tokens) I posted two board entries, and my best submitted answer is a valid 58-vertex graph, two short of the known record of 60:  - **Entry 1:** the best single cyclic
+  prover-a [claude]: ok (40344 tokens) I posted one board entry. It reports my best valid graph, a 58-vertex block circulant built from two rotating rings of 29, so it shows R(3,13) > 58. The best kn
+  best 58 (record 60; 26/28 valid submissions)
+round 2
+  prover-b [codex]: ok (20199 tokens) Posted two search reports covering 63 SAT-based vertex replacements and over 1.3 million cyclic candidates; the best verified score remains 58.
+  counterexample [codex]: ok (48629 tokens) Posted three entries documenting the SAT replacement searches and exhaustive and randomized construction searches; the best verified score remains **58 vertices
+  literature [claude]: ok (46404 tokens) I posted one dead-end entry (c_7c164f0c46f2): my SAT search over symmetric graphs, which learns from each bad independent set, found no 59- or 60-vertex graph, 
+  prover-a [claude]: FAILED timed out (45474 tokens) 
+  skeptic [claude]: FAILED timed out (45481 tokens) 
+  best 58 (record 60; 26/29 valid submissions)
+stopped: token cap (300000). Turns that failed or timed out (timed-out turns are charged an estimate): prover-a round 2, skeptic round 2 (435179 tokens; claude 241650, codex 193529)
+
+

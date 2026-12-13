@@ -1,0 +1,13 @@
+run run_70a8307fc702: http://127.0.0.1:3001/runs/run_70a8307fc702 [solo, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high, gemini gemini-4-neon-high)
+round 1
+  solo [gemini]: FAILED timed out (629035 tokens) 
+  best 2665 (record 3008; 2/3 valid submissions)
+round 2
+  solo [gemini]: FAILED timed out (293495 tokens) 
+  best 2783 (record 3008; 3/4 valid submissions)
+round 3
+  solo [gemini]: FAILED timed out (349370 tokens) 
+  best 2783 (record 3008; 3/4 valid submissions)
+stopped: token cap (1000000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): solo round 1, solo round 2, solo round 3 (1271900 tokens; claude 0, codex 0, gemini 1271900)
+
+

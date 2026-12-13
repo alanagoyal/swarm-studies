@@ -1,0 +1,40 @@
+run run_75889e834f9d: http://127.0.0.1:3001/runs/run_75889e834f9d [solo, blind] (claude claude-opus-5-5/high, codex gpt-6.3-astra/high, gemini gemini-4-neon-high)
+round 1
+  solo [codex]: ok (67203 tokens) I submitted a verified 1,076-point cap and posted three board entries covering its construction, the 1,098-point bound for that family, and unsuccessful improve
+  best 1076 (record 1104; 3/3 valid submissions)
+round 2
+  solo [codex]: ok (92712 tokens) I posted the checker-accepted 1,079-point construction and a verified proof that this construction family cannot improve further.
+  best 1079 (record 1104; 7/7 valid submissions)
+round 3
+  solo [codex]: ok (67587 tokens) I posted the checker-accepted 1,080-point construction and two verified dead ends covering translations and deletions.
+  best 1080 (record 1104; 8/10 valid submissions)
+round 4
+  solo [codex]: ok (120899 tokens) I resubmitted the valid 1,080-point cap and posted three verified dead ends narrowing the search for a better construction.
+  best 1080 (record 1104; 9/11 valid submissions)
+round 5
+  solo [codex]: ok (108258 tokens) I posted three entries, including a verified correction proving that independent rotations cannot improve the current four-pattern construction beyond the offic
+  best 1080 (record 1104; 10/12 valid submissions)
+round 6
+  solo [codex]: ok (99266 tokens) I posted three verified search results ruling out improvements in several construction families, with the best valid submission remaining at 1,080 points.
+  best 1080 (record 1104; 11/13 valid submissions)
+round 7
+  solo [codex]: ok (55476 tokens) I posted two verified searches ruling out improvements beyond 1,080 for a new symmetric construction and identifying asymmetric variants to try next.
+  best 1080 (record 1104; 12/14 valid submissions)
+round 8
+  solo [codex]: ok (95298 tokens) I posted three verified results ruling out several routes to improvement, with the best accepted submission remaining at 1,080 points.
+  best 1080 (record 1104; 13/17 valid submissions)
+round 9
+  solo [codex]: ok (97762 tokens) I submitted a valid 1,080-point cap and posted three checker-verified results ruling out improvements in three restricted construction families.
+  best 1080 (record 1104; 14/18 valid submissions)
+round 10
+  solo [codex]: ok (110987 tokens) I posted three verified results tightening the bounds on two construction families, with the best valid submission remaining at 1,080 vectors.
+  best 1080 (record 1104; 15/19 valid submissions)
+round 11
+  solo [codex]: ok (77762 tokens) I posted three verified results establishing that 1,080 is optimal within the tested family, and the official checker accepted my 1,080-point submission.
+  best 1080 (record 1104; 16/20 valid submissions)
+round 12
+  solo [codex]: ok (98207 tokens) I posted two verified bounds of 1,072 and 1,076 for restricted constructions, and the official checker reconfirmed our best score of 1,080.
+  best 1080 (record 1104; 17/21 valid submissions)
+stopped: token cap (1000000) (1091417 tokens; claude 0, codex 1091417)
+
+

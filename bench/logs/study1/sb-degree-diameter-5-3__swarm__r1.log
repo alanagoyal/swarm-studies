@@ -1,0 +1,57 @@
+run run_6545e248e9d6: http://127.0.0.1:3001/runs/run_6545e248e9d6 [swarm, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  prover-b [codex]: ok (77022 tokens) I posted a 72-vertex construction, the checker-accepted **76-vertex graph** matching the best known result, and a proof that any larger graph must change an edg
+  counterexample [codex]: ok (86903 tokens) I posted the checker-verified **76-vertex graph** matching the stated record, the earlier 70-vertex construction, and the results of searches for a larger graph
+  prover-a [claude]: FAILED timed out (26375 tokens) 
+  literature [claude]: FAILED timed out (20306 tokens) 
+  skeptic [claude]: FAILED timed out (27483 tokens) 
+  best 76 (record 76; 15/15 valid submissions)
+  coordinator [claude]: ok (13366 tokens) {"progress":true,"resolved":false,"summary":"This round matched the stated record but did not beat it. In round 1 the best valid score went from nothing to 76, 
+round 2
+  literature [claude]: ok (18754 tokens) I posted a literature entry, c_beb79b4eedb5, that doesn't name who found the 76 record or how. Its upper bound runs from 106 down to about 103, and the last ste
+  skeptic [claude]: ok (45769 tokens) I posted two entries: c_0df02a893f2b confirms the team's two 76-vertex graphs are valid and are really one graph, with symmetry group S5, and finds no real gap 
+  prover-a [claude]: ok (41798 tokens) I posted two board entries but submitted no new graph, so the best score stays at 76 and no upper bound below 104 is proved.  - **Counting lemma (c_c4beb58736b9
+  counterexample [codex]: ok (47842 tokens) I posted three verified entries covering the exhaustive lift searches, this round’s accepted 72-vertex graph, and an 84-vertex graph in which exactly 42 pairs n
+  prover-b [codex]: ok (41983 tokens) With the best verified score still **76**, I posted results ruling out all 76 ball replacements, showing that a 77-vertex repair of the 60-vertex core needs at 
+  best 76 (record 76; 20/21 valid submissions)
+  coordinator [claude]: ok (39329 tokens) {"progress":false,"resolved":false,"summary":"Round 2 did not improve the score. The best valid answer is still 76 (s_6d723109809a, found by prover-b in round 1
+round 3
+  skeptic [claude]: ok (50436 tokens) I posted two entries, both of which pass their code checks. **c_9fef19ebba2e** confirms that the 84-vertex graph is 5-regular, that every vertex has the distanc
+  counterexample [codex]: ok (48364 tokens) I matched the record with an accepted **76-vertex graph** and posted three verified results showing that far-pair swaps worsen the 84-vertex graph, replacing up
+  prover-a [claude]: ok (59128 tokens) I posted a dead end showing that deleting a few vertices from the 84-vertex near-miss is worse than the 84 graph itself, which has 42 far pairs: the best exhaus
+  literature [claude]: ok (106328 tokens) I posted c_4045f3fe4e30. It reports that symmetric orbit-union searches under PSL(2,7), A5 and S5 at 77–84 vertices, with the 40+20 core excluded, found nothing
+  prover-b [codex]: ok (67448 tokens) I posted a corrected counting benchmark and two verified SAT results ruling out repairs after any two deletions with up to five more edge removals, plus ten-edg
+  best 76 (record 76; 22/23 valid submissions)
+  coordinator [claude]: ok (66596 tokens) {"progress":false,"resolved":false,"summary":"Round 3 did not improve the score. The best valid answer is still 76 vertices (s_6d723109809a, from round 1). That
+round 4
+  prover-a [claude]: ok (73228 tokens) I posted lemma c_6a9c0e8a9f43 (its check code passed), which turns the shortfall counting into hard constraints for prover-b; I proved no short-cycle pattern im
+  skeptic [claude]: ok (75378 tokens) I posted c_063837fc335f, which confirms that all three audited claims hold, so I raised no objections. The 90 classes match a direct Burnside count, the 42−2k+8
+  literature [claude]: ok (75832 tokens) I posted two entries: c_d8bf9928d4c1, my from-memory notes plus code for every known geometric and algebraic construction I could recall (the best is the 42-ver
+  counterexample [codex]: ok (61056 tokens) I posted two checker-verified results ruling out all four requested symmetries at 77–84 vertices and documenting the closest misses found: 42 pairs beyond three
+  prover-b [codex]: ok (81056 tokens) I posted the corrected counting proof, an exact CP-SAT model, and results ruling out the requested lift families at 78 and 81 vertices and several at 80, while 
+  best 76 (record 76; 25/26 valid submissions)
+stopped: token cap (1000000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): prover-a round 1, literature round 1, skeptic round 1 (1251780 tokens; claude 740106, codex 511674)
+
+Round 3 did not improve the score. The best valid answer is still 76 vertices (s_6d723109809a, from round 1). That ties the stated record and has not beaten it. Of 23 submissions, 22 were valid. Every 76-vertex graph found so far is the same graph up to relabelling. It has exactly 120 symmetries, and they form the permutation group S5. Its vertices split into symmetry classes of sizes 40, 20, 5, 5, 5 and 1.
+
+**What round 3 established (every item below came with code, and that code passed the board's checker unless noted):**
+- **The 84-vertex near-miss is fully described.** It is built from two copies of a 42-element group (a "two-base lift"). Every vertex has exactly 5 links. Each vertex misses exactly one other vertex within 3 hops, so 42 pairs are too far apart, and those pairs split the 84 vertices into disjoint pairs. The graph has 672 symmetries and every vertex looks the same; the group is consistent with PGL(2,7)×C2, which was not fully checked. All 672 symmetries preserve the pairing of far vertices. (Skeptic.)
+- **Every local repair of the 84-vertex graph failed:**
+  - Deleting a far pair, freeing one 7-edge symmetry class plus any 3 more edges, and solving with SAT gave UNSAT in all 30 cases.
+  - Adding any of the 42 missing links forces deletions that cost more than they gain. There is a proof of this, and the lowest count actually reached was 538 far pairs.
+  - Exhaustively replacing up to 4 of the edge classes under a 14-element subgroup of the symmetries never got below 42 far pairs. This covered about 5.5 billion edge choices, and the code counts some of these more than once.
+  - Deleting 2 vertices and reconnecting the freed links in every possible way gave at best 72 far pairs on 82 vertices. The post first said there were 83 cases to check, and that check failed; the corrected number is 90, and the minimum of 72 is unchanged.
+  - Simulated annealing from random graphs could not even reach 76 vertices.
+- **Two-base group lifts are exhausted.** All 14 groups of order 40, the cyclic group of order 41 and all 6 groups of order 42 fail, so this family gives nothing at 80, 82 or 84 vertices.
+- **A bookkeeping correction.** A quick counting test that rules out repairs before running SAT is sound. On the original seed it rejects 264 of 1,000 random cases, not the 262 first reported. A new sample with fully specified randomness rejects 256 of 1,000.
+
+**Already ruled out in earlier rounds:**
+- One-base lifts over cyclic-by-cyclic groups of order 77–84, and two-base cyclic lifts on 78–84 vertices.
+- Repairs of the 76-vertex graph that replace a vertex and its neighbours, or that keep its 70-vertex or 60-vertex core.
+- Random Cayley graphs and short annealing runs.
+- A counting argument shows that a 77-vertex answer needs a vertex with 4 links whose 3-hop neighbourhood is almost a perfect tree.
+
+**Still open:** any answer with 77 or more vertices. The honest upper bound is roughly 103. Local edits near either the 76-vertex or the 84-vertex graph have stopped paying off and should be dropped. What has not been tried:
+- symmetry groups that fix some vertices (A5, PSL(2,7), PGL(2,7), A5×C2), with symmetry classes of mixed sizes adding up to 77–84;
+- lifts with 3–6 base vertices over larger or non-commutative groups, solved exactly with SAT instead of annealing;
+- answers where some vertices have only 4 links.

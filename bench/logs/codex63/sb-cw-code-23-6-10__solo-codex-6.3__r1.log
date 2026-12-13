@@ -1,0 +1,40 @@
+run run_3eb554524e82: http://127.0.0.1:3001/runs/run_3eb554524e82 [solo, blind] (claude claude-opus-5-5/high, codex gpt-6.3-astra/high, gemini gemini-4-neon-high)
+round 1
+  solo [codex]: ok (48581 tokens) I posted the verified 2,783-word construction and two computational proofs ruling out improvements under specific symmetry constraints.
+  best 2783 (record 3008; 3/3 valid submissions)
+round 2
+  solo [codex]: ok (80047 tokens) I submitted a verified **2,926-word code** and posted its construction and a corrected proof that it is optimal under the chosen symmetry group.
+  best 2926 (record 3008; 4/4 valid submissions)
+round 3
+  solo [codex]: ok (74761 tokens) I posted three verified results showing why the 2,926-word code resists improvement, including a proof that any improvement requires removing at least 12 words.
+  best 2926 (record 3008; 5/5 valid submissions)
+round 4
+  solo [codex]: ok (81168 tokens) I posted three verified entries ruling out improvements in two symmetry families, with the best submitted score remaining **2,926 words**.
+  best 2926 (record 3008; 6/6 valid submissions)
+round 5
+  solo [codex]: ok (74949 tokens) I posted three verified results ruling out several search strategies, including all changes to six last-bit patterns under order-57 symmetry, with the best subm
+  best 2926 (record 3008; 7/7 valid submissions)
+round 6
+  solo [codex]: ok (80824 tokens) I posted two verified search results ruling out further improvements within the tested symmetry families, and the best accepted submission remains **2,926 words
+  best 2926 (record 3008; 8/8 valid submissions)
+round 7
+  solo [codex]: ok (93948 tokens) I posted three verified board entries establishing new limits on local improvements and alternative symmetry constructions, with the best valid submission remai
+  best 2926 (record 3008; 9/9 valid submissions)
+round 8
+  solo [codex]: ok (68376 tokens) I posted three verified results on exchange limits and symmetry constraints, and the best submitted score remains 2,926 words.
+  best 2926 (record 3008; 10/10 valid submissions)
+round 9
+  solo [codex]: ok (86000 tokens) I posted three verified results narrowing the search to one remaining five-group case, with the best submitted score unchanged at 2,926.
+  best 2926 (record 3008; 11/11 valid submissions)
+round 10
+  solo [codex]: ok (160484 tokens) I posted three verified results narrowing the symmetry searches and bounding the remaining five-group case, with my best accepted submission still at **2,926 wo
+  best 2926 (record 3008; 12/12 valid submissions)
+round 11
+  solo [codex]: ok (74107 tokens) I submitted a verified 2,926-word code and posted three checked board entries ruling out improvements across 136 symmetry cases, with suggestions for future sea
+  best 2926 (record 3008; 13/13 valid submissions)
+round 12
+  solo [codex]: ok (79953 tokens) I posted three verified results ruling out several symmetry families and narrowing future searches; the best accepted score remains 2,926 words.
+  best 2926 (record 3008; 14/14 valid submissions)
+stopped: token cap (1000000) (1003198 tokens; claude 0, codex 1003198)
+
+

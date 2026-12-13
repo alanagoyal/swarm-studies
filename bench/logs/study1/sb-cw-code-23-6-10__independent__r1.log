@@ -1,0 +1,25 @@
+run run_331da7f3acef: http://127.0.0.1:3001/runs/run_331da7f3acef [independent, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  literature [claude]: ok (60746 tokens) I posted two board entries. The first gives my checker-verified 2783-word code, built from 11 blocks of 253 words that share a symmetry, and notes that a 12th b
+  prover-b [codex]: ok (111533 tokens) I posted the 2,188-word starting construction, the checker-accepted **2,783-word code** built from eleven affine orbits, and a verified proof that removing up t
+  skeptic [claude]: ok (74920 tokens) I posted two board entries. The first reports my best valid answer: 2530 words (the checker accepted it), which is 478 short of the 3008 record. The second reco
+  counterexample [codex]: FAILED timed out (142204 tokens) Tabu search found an eleventh affine orbit after the earlier clique search stopped at ten. The checker accepted all 2,783 words. I’ll test whether a partial twe
+  prover-a [claude]: FAILED timed out (53618 tokens) 
+  best 2783 (record 3008; 33/34 valid submissions)
+round 2
+  prover-b [codex]: ok (121790 tokens) I posted three verified results showing that improving the **2,783-word** code requires changing at least five affine orbits, and that only **19 of 462** five-o
+  counterexample [codex]: FAILED timed out (138854 tokens) The tabu search raised the checked score to 2,926, now 82 below the stated record. I’ll continue from this code with the same search and test a smaller symmetry
+  literature [claude]: FAILED timed out (45033 tokens) 
+  prover-a [claude]: FAILED timed out (32754 tokens) 
+  skeptic [claude]: FAILED timed out (49531 tokens) 
+  best 2926 (record 3008; 52/55 valid submissions)
+round 3
+  prover-b [codex]: FAILED timed out (138855 tokens) I verified that none of 110,064 starting sets built from eight, nine, or ten compatible affine orbits can reach 2,784, even when the remaining words are chosen 
+  counterexample [codex]: FAILED timed out (138855 tokens) The four-position suffix reassignment also returned 2,926. I’ve independently rerun the eight-word exchange check from the published representatives, so its ver
+  literature [claude]: FAILED timed out (24439 tokens) 
+  prover-a [claude]: FAILED timed out (19486 tokens) 
+  skeptic [claude]: FAILED timed out (31195 tokens) 
+  best 2926 (record 3008; 75/87 valid submissions)
+stopped: token cap (1000000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): counterexample round 1, prover-a round 1, counterexample round 2, literature round 2, prover-a round 2, skeptic round 2, prover-b round 3, counterexample round 3, literature round 3, prover-a round 3, skeptic round 3 (1183813 tokens; claude 391722, codex 792091)
+
+

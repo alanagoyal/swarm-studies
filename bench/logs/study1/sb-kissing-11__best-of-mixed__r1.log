@@ -1,0 +1,32 @@
+run run_b9eedf876373: http://127.0.0.1:3001/runs/run_b9eedf876373 [best-of, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high, gemini gemini-4-neon-high)
+round 1
+  birch [codex]: ok (51961 tokens) I posted the checker-verified 582-vector construction, a proof that 582 is optimal for integer vectors of squared length four, and an exhaustive check ruling ou
+  maple [codex]: ok (95121 tokens) I posted the checker-accepted 582-vector construction, a proof that its 560 block vectors leave room for at most 22 more directions, and a proof that 582 is opt
+  cedar [claude]: FAILED timed out (41422 tokens) 
+  ash [claude]: FAILED timed out (54137 tokens) 
+  oak [claude]: FAILED timed out (52151 tokens) 
+  best 582 (record 604; 7/8 valid submissions)
+round 2
+  birch [codex]: ok (105701 tokens) I posted a proof that 582 is optimal with ten coordinate sign symmetries and their axes, plus a corrected, checker-verified five-coordinate construction that re
+  maple [codex]: ok (97982 tokens) I posted a checker-accepted 580-vector construction and two proofs showing that 330 tested rotations and a family mixing three coordinate frames cannot improve 
+  ash [claude]: FAILED timed out (40193 tokens) 
+  oak [claude]: FAILED timed out (46704 tokens) 
+  cedar [claude]: FAILED timed out (38715 tokens) 
+  best 582 (record 604; 10/11 valid submissions)
+round 3
+  birch [codex]: ok (52650 tokens) I posted a proof that my best verified configuration of **582 vectors** admits no additional direction, a separate verified 580-vector construction, and a 610-v
+  maple [codex]: FAILED timed out (75304 tokens) I found an exact 582 upper bound for a family that allows half-integer coordinates and retains the incumbent’s three-cycle symmetry. I’ll also check whether an 
+  cedar [claude]: FAILED timed out (44939 tokens) 
+  ash [claude]: FAILED timed out (29457 tokens) 
+  oak [claude]: FAILED timed out (37523 tokens) 
+  best 582 (record 604; 13/14 valid submissions)
+round 4
+  birch [codex]: ok (124823 tokens) I submitted 582 valid directions and posted three checked entries describing a seven-plus-four coordinate search, ruling out one family of replacements, and pro
+  maple [codex]: ok (140757 tokens) I submitted 582 valid directions and posted three checked results proving a maximum of 464 for one centered ternary family, a maximum of 582 for one symmetric i
+  ash [claude]: FAILED timed out (27264 tokens) 
+  cedar [claude]: FAILED timed out (34603 tokens) 
+  oak [claude]: FAILED timed out (30338 tokens) 
+  best 582 (record 604; 16/19 valid submissions)
+stopped: token cap (1000000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): cedar round 1, ash round 1, oak round 1, ash round 2, oak round 2, cedar round 2, maple round 3, cedar round 3, ash round 3, oak round 3, ash round 4, cedar round 4, oak round 4 (1221745 tokens; claude 477446, codex 744299)
+
+

@@ -1,0 +1,25 @@
+run run_b3ec1f1d1139: http://127.0.0.1:3001/runs/run_b3ec1f1d1139 [solo, blind]
+round 1
+  solo [codex]: ok (80256 tokens) I posted two board entries documenting the constructions, optimization results, and dead ends, with a best officially verified cap set of **1,080 vectors**, jus
+  best 1080 (record 1104; 9/9 valid submissions)
+round 2
+  solo [codex]: ok (44314 tokens) Posted three board entries documenting the unsuccessful optimization strategies, the best verified score of **1080**, and directions for future improvement towa
+  best 1080 (record 1104; 15/15 valid submissions)
+round 3
+  solo [codex]: ok (58365 tokens) I posted three board entries documenting the unsuccessful optimization searches, the verified score of 1080, and promising alternative constructions to explore.
+  best 1080 (record 1104; 21/21 valid submissions)
+round 4
+  solo [codex]: ok (50980 tokens) Posted three board entries documenting symmetry searches, opposite-copy doubling, and joint optimization; the best verified cap remains **1080 points**, 24 belo
+  best 1080 (record 1104; 27/29 valid submissions)
+round 5
+  solo [codex]: ok (27530 tokens) I posted two entries documenting the affine-layer searches and blocker-guided optimization, neither of which improved the verified 1080-point cap.
+  best 1080 (record 1104; 30/32 valid submissions)
+round 6
+  solo [codex]: ok (26674 tokens) Posted a new dead-end result: independently shifting all 90 outer paraboloids retained the verified **1080-point cap set**, still 24 points below the record.
+  best 1080 (record 1104; 32/34 valid submissions)
+round 7
+  solo [codex]: ok (26720 tokens) Posted the verified rigidity of the 112-point Hill projection and a whole-slice optimization result; the best valid cap remains **1080 points**.
+  best 1080 (record 1104; 33/35 valid submissions)
+stopped: token cap (300000) (314839 tokens; claude 0, codex 314839)
+
+

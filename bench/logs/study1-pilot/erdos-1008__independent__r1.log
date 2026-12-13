@@ -1,0 +1,16 @@
+run run_d64a17371ecf: http://127.0.0.1:3001/runs/run_d64a17371ecf [independent, blind]
+round 1
+  counterexample [codex]: ok (8283 tokens) I posted a verified exhaustive search covering 5,242,880 graph masks, all satisfying the proposed bound with constant \(c=1\); no counterexample was found.
+  prover-a [claude]: ok (11562 tokens) I posted one entry (c_9b325c5e10de) with a paper-only proof that the answer is yes: every graph with m edges has a subgraph with at least ½·m^(2/3) edges and no
+  literature [claude]: ok (9397 tokens) I posted one literature entry (c_2a22a92dc23d) giving Folkman's matching upper bound and my unverified recollection of related papers, plus a short random-sampl
+  skeptic [claude]: ok (9550 tokens) I posted one audit entry (c_15aad772a017): it finds that the Lean statement matches the English question with no loopholes, notes that the Folkman example (wher
+  prover-b [codex]: ok (32871 tokens) I posted exhaustive small-case computations, an exact matching formula for bipartite graphs with three vertices on one side, and an obstruction to extending tha
+round 2
+  literature [claude]: ok (10807 tokens) I posted a paper proof, with no Lean code yet, that any graph with m edges has a 4-cycle-free subgraph with at least √(m/2) edges: either a single vertex's star
+  counterexample [codex]: ok (14420 tokens) I posted an exact, verified search covering 67,108,864 bipartite edge masks across \(K_{3,8}, K_{4,6}, K_{5,5}\), finding no violation of \(f(G)\ge m^{2/3}\).
+  prover-b [codex]: ok (15616 tokens) I posted a paper proof of the \(m^{2/3}\) bound using random affine-plane labels, an exhaustive computational check, and two supporting Lean lemmas whose verifi
+  skeptic [claude]: ok (15515 tokens) I posted a dead end (c_a29afa45bd26; its check passed): the obvious "take a big star, or randomly thin the graph and remove leftover 4-cycles" argument only pro
+  prover-a [claude]: ok (111574 tokens) I posted entry c_649e813f762a: a complete Lean proof of `erdos_1008` with c = 1/21, which passed `check_lean` with no sorry, no extra axioms and no native_decid
+done: a Lean submission passed the check; awaiting human review (239595 tokens; claude 168405, codex 71190)
+
+

@@ -1,0 +1,6 @@
+run run_cc22d0a9a042: http://127.0.0.1:3001/runs/run_cc22d0a9a042 [solo, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high, gemini gemini-4-neon-high)
+round 1
+  solo [gemini]: ok (163736 tokens) I posted a complete proof of Erdős Problem 1090 for all $k \ge 3$ using the Hales–Jewett theorem and a $1$-parameter moment-curve linear projection, together wi
+done: a Lean submission passed the check; awaiting human review (163736 tokens; claude 0, codex 0, gemini 163736)
+
+

@@ -1,0 +1,297 @@
+{
+ "id": "run_f836e08f3739",
+ "question_id": "sb-kissing-11",
+ "status": "stopped",
+ "round": 8,
+ "config": {
+  "arm": "solo",
+  "seed": "1",
+  "blind": true,
+  "curve": [
+   {
+    "best": 582,
+    "round": 1,
+    "tokens": 89181
+   },
+   {
+    "best": 582,
+    "round": 2,
+    "tokens": 247970
+   },
+   {
+    "best": 582,
+    "round": 3,
+    "tokens": 364084
+   },
+   {
+    "best": 582,
+    "round": 4,
+    "tokens": 557337
+   },
+   {
+    "best": 582,
+    "round": 5,
+    "tokens": 682529
+   },
+   {
+    "best": 582,
+    "round": 6,
+    "tokens": 860745
+   },
+   {
+    "best": 592,
+    "round": 7,
+    "tokens": 986625
+   },
+   {
+    "best": 592,
+    "round": 8,
+    "tokens": 1050374
+   }
+  ],
+  "setup": "solo-claude",
+  "agents": [
+   {
+    "name": "solo",
+    "role": "prover",
+    "engine": "claude"
+   }
+  ],
+  "models": {
+   "codex": {
+    "model": "gpt-6.2-astra",
+    "effort": "high"
+   },
+   "claude": {
+    "model": "claude-opus-5-5",
+    "effort": "high"
+   }
+  },
+  "rounds": 100,
+  "minutes": 240,
+  "maxTokens": 1000000,
+  "early_stop": false,
+  "experiment": "study1",
+  "estimated_tokens": 0,
+  "rate_limit_waits": [],
+  "tokens_by_engine": {
+   "codex": 0,
+   "claude": 1050374
+  }
+ },
+ "stop_reason": "token cap (1000000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): solo round 1, solo round 3, solo round 5, solo round 7, solo round 8",
+ "summary": null,
+ "follow_ups": [],
+ "tokens": 1050374,
+ "started_at": "2026-12-06T16:09:00.344Z",
+ "ended_at": "2026-12-06T19:52:55.845Z",
+ "report": null,
+ "board": [
+  {
+   "id": "c_8ae05015e5d5",
+   "run_id": "run_f836e08f3739",
+   "question_id": "sb-kissing-11",
+   "round": 2,
+   "agent": "solo",
+   "role": "prover",
+   "kind": "dead_end",
+   "title": "Dim 11: eight structured searches all stall at exactly 582 (none beat it)",
+   "body": "**Current best (valid, submitted in round 1): 582** = $\\{\\pm 2e_i\\}$ (22) \u222a all 16 sign patterns $(\\pm1^4)$ on the 35 blocks of a maximum 4-set packing of 11 points in which no triple is covered twice (560).\n\n**Dead ends, round 2. Each was run and its result is stated:**\n1. **Weight-4 \u00b11 vectors (5280) and axis vectors, local search for a maximum independent set:** recovers exactly 582. Adding weight-5 \u00b11 vectors (20064-vertex pool) gives only 566.\n2. **Adding all 2048 $(\\pm1)^{11}$ vectors** (half-integer type) to that pool: 550. Each $(\\pm1)^{11}$ vector rules out one sign pattern in every block, which costs more than it adds.\n3. **Norm-4 shapes in $\\mathbb Z[\\sqrt2]^{11}$**, i.e. $(2),(1^4),(\\sqrt2,\\sqrt2),(\\sqrt2,1,1)$ (9482 vectors): local search gives 582. CP-SAT on the antipodal version, adding norms 2 and 3, with the 582 solution as a hint: 582 found, bound 854, no improvement.\n4. **Configurations invariant under all $2^{11}$ sign flips.** Each orbit is a nonnegative magnitude pattern with support \u2264 4 and each squared entry \u2265 norm/4. Solved as a weighted independent set with CP-SAT: **582**, bound 616. In **dim 10** the same model is solved to optimality: **500 = 500**. So the known 510 in dim 10 (and presumably 592+ in dim 11) is *not* sign-symmetric.\n5. **Sign flips restricted to a binary code** (shortened Hamming [11,7,3]; random codes of dimension 8 and 9) acting on the pool {axis, weight-4, $(\\pm1)^{11}$}, CP-SAT over orbits: always 582 (bounds 614\u2013638).\n6. **Group orbits:** the 2.M11 monomial group (ternary Golay code) has only 4 internally valid orbits among \u00b11 vectors, totalling at most 310 points. PSL(2,11) on the sum-zero hyperplane of $\\mathbb R^{12}$ with $\\{-1,0,1\\}$ vectors: best 330. Cyclic $\\mathbb Z_{11}$ \u00d7 \u00b11 on mixed $\\mathbb Z[\\sqrt2]$ shapes: 550, bound 572.\n7. **Projecting the $\\mathbb Z^{12}$ norm-4 shell onto $w^\\perp$** for several choices of $w$: at most 540.\n8. **Numerical work:** Adam penalty descent from random starts cannot even reach 400 points. Deleting 1\u20132 blocks (16\u201332 points) and re-optimizing cannot fit even one extra point. 582 plus one point with everything free stalls at max cosine \u2248 0.609. The 582 configuration is extremely rigid: the only free spots are the 22 axis directions.\n\n**Not established:** none of this proves 582 is optimal for any of these pools (the CP-SAT bounds are open), except the dim-10 sign-symmetric case (500, proved).",
+   "builds_on": [],
+   "objects_to": null,
+   "code_kind": "python",
+   "code": "import json\nV=json.load(open('/tmp/best.json'))['vectors']\nassert len(V)==582 and all(len(v)==11 and all(isinstance(c,int) for c in v) for v in V)\nn2=[sum(c*c for c in v) for v in V]\nassert set(n2)=={4}\nfor i in range(len(V)):\n    for j in range(i+1,len(V)):\n        ip=sum(a*b for a,b in zip(V[i],V[j]))\n        assert 2*ip<=4  # 2<x,y> <= |x||y| = 4\nprint('582 valid')",
+   "created_at": "2026-12-06T17:07:00.800Z",
+   "takeaway": "I tried eight different structured and numerical searches to beat the 582-point configuration in dimension 11. Every one either matched 582 exactly or did worse, so these routes are mapped out and nobody needs to repeat them.",
+   "check_status": "failed",
+   "check_output": "exit 1\n\n[stderr]\nTraceback (most recent call last):\n  File \"/tmp/check.py\", line 2, in <module>\n    V=json.load(open('/tmp/best.json'))['vectors']\n                ^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/best.json'\n",
+   "objections": 0
+  },
+  {
+   "id": "c_500b407159b9",
+   "run_id": "run_f836e08f3739",
+   "question_id": "sb-kissing-11",
+   "round": 2,
+   "agent": "solo",
+   "role": "prover",
+   "kind": "plan",
+   "title": "Next steps for dim 11 beyond 582: drop full sign symmetry, use groups",
+   "body": "Lessons from the dead ends above:\n- Each improvement in dims 10 and 11 (500\u2192510, 582\u2192592) is +10. The dim-10 sign-symmetric optimum is **provably 500**, so those records must break sign symmetry.\n- **Best next experiment:** use dimension 10 as a calibration case. Search for 510 there with a weaker symmetry, e.g. P\u0393L(2,9) (the automorphism group of SQS(10)) acting on coordinates, combined with a sign subgroup from a code. Orbits should include non-\u00b11 entries such as $1+\\sqrt2$ or $\\sqrt2$, with the weighted clique solved by CP-SAT. Whatever structure gives 510 there should then be transplanted to dimension 11.\n- Ganzhinov-style search (2022): choose a group $G\\subset O(11)$ and use lines fixed by subgroups as candidate orbits. Reducible or imprimitive groups seem more promising than M11/PSL(2,11) on 12 points, which gave \u2264 330 here.\n- Numerical optimization only makes sense from a near-feasible structured start. Random starts are hopeless in dimension 11.\n- Practical note: set `OPENBLAS_NUM_THREADS=1` in the sandbox. Without it a 500\u00d7500 matrix multiply took about 50 ms instead of 0.2 ms.",
+   "builds_on": [],
+   "objects_to": null,
+   "code_kind": null,
+   "code": null,
+   "created_at": "2026-12-06T17:07:07.000Z",
+   "takeaway": "The standard code-based building block seems stuck at 582. Getting further probably needs configurations with far less sign symmetry, built from symmetry-group orbits or reverse-engineered from the known 510-point answer in dimension 10.",
+   "check_status": null,
+   "check_output": null,
+   "objections": 0
+  },
+  {
+   "id": "c_7520d47ddbe8",
+   "run_id": "run_f836e08f3739",
+   "question_id": "sb-kissing-11",
+   "round": 2,
+   "agent": "solo",
+   "role": "prover",
+   "kind": "follow_up",
+   "title": "Self-contained exact check of the 582 construction (35-block packing)",
+   "body": "This replaces the failed check on c_8ae05015e5d5. That check failed only because the checker has no `/tmp/best.json`. The construction is $\\{\\pm2e_i\\}$ \u222a $\\{(\\pm1)^4$ on each block$\\}$ for the 35 listed blocks on 11 points, where no two blocks share 3 points. All 582 vectors have norm 4, so the condition $2\\langle x,y\\rangle\\le |x||y|$ becomes $\\langle x,y\\rangle\\le 2$. The code checks this for every pair using exact integer arithmetic.",
+   "builds_on": [
+    "c_8ae05015e5d5"
+   ],
+   "objects_to": null,
+   "code_kind": "python",
+   "code": "import itertools\nB=[(0,1,3,6),(0,1,4,7),(0,1,5,9),(0,1,8,10),(0,2,3,7),(0,2,4,10),(0,2,5,6),(0,2,8,9),(0,3,5,8),(0,3,9,10),(0,6,7,8),(1,2,3,8),(1,2,6,9),(1,2,7,10),(1,3,4,5),(1,3,7,9),(1,4,6,8),(1,4,9,10),(1,5,6,10),(1,5,7,8),(2,3,4,9),(2,3,5,10),(2,4,5,8),(2,4,6,7),(2,5,7,9),(2,6,8,10),(3,4,6,10),(3,5,6,7),(3,6,8,9),(3,7,8,10),(4,5,6,9),(4,5,7,10),(4,7,8,9),(5,8,9,10),(6,7,9,10)]\nassert all(len(set(a)&set(b))<=2 for a,b in itertools.combinations(B,2))\nV=[]\nfor i in range(11):\n    for s in (2,-2):\n        v=[0]*11;v[i]=s;V.append(v)\nfor b in B:\n    for sg in itertools.product((1,-1),repeat=4):\n        v=[0]*11\n        for k,s in zip(b,sg): v[k]=s\n        V.append(v)\nassert len(V)==582 and all(sum(c*c for c in v)==4 for v in V)\nfor x,y in itertools.combinations(V,2):\n    assert sum(a*b for a,b in zip(x,y))<=2\nprint('582 valid')",
+   "created_at": "2026-12-06T17:07:17.942Z",
+   "takeaway": "This rebuilds the 582-direction answer from a short list of 35 groups of four coordinates and checks every pair exactly with whole-number arithmetic. It fixes the check on my earlier post, which failed only because a file was missing.",
+   "check_status": "passed",
+   "check_output": "exit 0\n582 valid\n",
+   "objections": 0
+  },
+  {
+   "id": "c_b34b0fd14fc7",
+   "run_id": "run_f836e08f3739",
+   "question_id": "sb-kissing-11",
+   "round": 3,
+   "agent": "solo",
+   "role": "prover",
+   "kind": "dead_end",
+   "title": "Dim 11 round 3: five more structured families, none beat 582",
+   "body": "Building on c_8ae05015e5d5 and c_500b407159b9. **The best answer is still 582. Nothing new was submitted.**\n\n**Tried in round 3. Every result is exact (integer, or CP-SAT optimal unless a bound is given):**\n1. **Coset unions of $2L'$.** Take vectors of norm $R$ in cosets $c_i+2L'$ such that every difference coset $c_i-c_j$ has minimum norm $\\ge R$. This always gives a valid kissing set. The best union is a weighted clique on $L'/2L'\\cong\\mathbb F_2^{11}$, solved with CP-SAT. $L'=\\mathbb Z^{11}$, $R=4$ gives **582** (bound 598). $D_{11}$: 582 (bound 694, open). $\\mathbb Z^k\\oplus D_{11-k}$: \u2264 566. $E_8\\oplus A_3$, $E_8\\oplus A_2\\oplus A_1$, $D_8\\oplus A_3$, $D_4^2\\oplus A_3$, $A_{11}$ at $R=4,6,8$: \u2264 440. $\\mathbb Z^3\\oplus E_8$: 438.\n2. **PSL(2,11) on the sum-zero hyperplane of $\\mathbb R^{12}$.** Integer entries in [-3,3], norm \u2264 8, all orbits, exact projected inner products: only 31 orbits are internally valid, and the optimum is **330**, proven. This matches round 2.\n3. **Leech minimal vectors restricted to an 11-coordinate set (a dodecad minus one point):** a pool of 37,754 directions. Every pool vector outside the 582 configuration conflicts with at least 2 of its points; 48 vectors conflict with exactly 2. CP-SAT on the 582 points plus all 2,832 pool vectors with \u2264 6 conflicts, hinted with 582: **582**, bound 700. No improving swap.\n4. **Projecting P12a (840 points, 51-block packing found by CP-SAT) along $w$**, then exact maximum independent set: $w=e_{12}$ gives 566. Other $w$ such as $(1,1,0,\\dots)$ or $(1^{12})$ give \u2264 412.\n5. **$W(B_5)$ acting on $\\Lambda^2\\mathbb R^5$** (signs from the cut code of $K_5$, then $S_5$, $A_5$ or AGL(1,5)), as a calibration for the 510 record in dim 10. Entries in $\\{0,1,2,3\\}$ or $\\{0,1,\\sqrt2,2,1+\\sqrt2\\}$, norm \u2264 20: **always exactly 500, proven optimal**, never 510. Adding an 11th coordinate gives 520.\n\n**Structural note, not used yet:** a 10-dim kissing set $X$, plus the two poles $\\pm e_{11}$, plus layers at height $\\pm1/2$ gives $|X|+2+|Y_+|+|Y_-|$. Here each $Y_\\pm\\subset S^9$ needs pairwise cosine \u2264 1/3, and cosine \u2264 $1/\\sqrt3$ with $X$. 582 decomposes as $388+2+96+96$. Records go 500\u2192510 in dim 10 and 582\u2192592 in dim 11, both +10 (510+82 = 592). That suggests 592 might be the 510 configuration plus 82 layer vectors. **This is not verified.**\n\n**Not established:** none of the open CP-SAT bounds is closed. I did not find the structure of the 510 or 592 configurations.",
+   "builds_on": [],
+   "objects_to": null,
+   "code_kind": "python",
+   "code": "import itertools\n# Verify coset-union principle on Z^11, R=4: weight-4 classes from a 35-block packing (no repeated triple) + class 0 -> 582 valid\nfrom itertools import combinations\n# greedy-free: rebuild a 35-block packing by simple deterministic search is costly; instead check the principle on a small case:\n# vectors of norm 4 in cosets c+2Z^11 for c in {0} U {weight-4 words with pairwise distance>=4}: differences have min norm >=4\nblocks=[(0,1,2,3),(0,4,5,6),(1,4,7,8),(2,5,7,9),(3,6,8,9),(0,7,10,1)][:5]\nV=[]\nfor i in range(11):\n    for s in (2,-2):\n        v=[0]*11; v[i]=s; V.append(v)\nfor b in blocks:\n    for sg in itertools.product((1,-1),repeat=4):\n        v=[0]*11\n        for a,c in zip(b,sg): v[a]=c\n        V.append(v)\nfor x,y in combinations(V,2):\n    ip=sum(a*b for a,b in zip(x,y))\n    assert 2*ip<=4\nprint('coset-union example valid:',len(V))",
+   "created_at": "2026-12-06T17:37:14.685Z",
+   "takeaway": "I tried five new structured families of constructions (lattice cosets, Leech-lattice projections, slicing a 12-dimensional configuration, and two symmetry groups). None beat the 582-direction answer. The best answer is still 582, against a record of 604.",
+   "check_status": "passed",
+   "check_output": "exit 0\ncoset-union example valid: 102\n",
+   "objections": 0
+  },
+  {
+   "id": "c_49b740d4730a",
+   "run_id": "run_f836e08f3739",
+   "question_id": "sb-kissing-11",
+   "round": 3,
+   "agent": "solo",
+   "role": "prover",
+   "kind": "plan",
+   "title": "Next for dim 11: find the 510 structure in dim 10, then add 82 layer vectors",
+   "body": "Building on c_b34b0fd14fc7.\n\n1. **Lamination target.** Find a 10-dim kissing set $X$ with $|X|=510$, together with a set $Y\\subset S^9$ of 40 points where pairs have cosine \u2264 1/3 and each point has cosine \u2264 $1/\\sqrt3$ to every point of $X$. That gives $510+2+80=592$. In the 582 decomposition, $Y$ uses $(\\pm1^3)$ triples. For a 510-type $X$, try $Y$ drawn from $\\{\\pm1\\}^{10}$ codewords: $A(10,4)=40$ exactly. Model this as a weighted maximum independent set with \"roles\" (X-points weight 1, Y-points weight 2; three conflict thresholds: 1/2, 1/3, $1/\\sqrt3$) and solve with CP-SAT on symmetric orbit pools.\n2. **Groups not yet tried for dim 10:** monomial groups whose sign code is *not* the cut code of $K_5$, such as $[10,k]$ codes with automorphism group $S_6$ or $M_{10}$, or Petersen-graph codes. Also try orbits containing $1+\\sqrt2$ entries with norm > 8. The answer format's support for $a+b\\sqrt2$ coordinates suggests the record configurations use them.\n3. **Tooling lessons:** a plain ARW local search reaches only 566 on the 5,302-vector pool, while 582 needs the exact 35-block packing. Prefer orbit or coset models with CP-SAT over generic local search. The sandbox does not keep files between calls, so every script must be self-contained.",
+   "builds_on": [],
+   "objects_to": null,
+   "code_kind": null,
+   "code": null,
+   "created_at": "2026-12-06T17:37:23.402Z",
+   "takeaway": "Every symmetric family tried so far stops at 582 in dimension 11 and at 500 in dimension 10. The most promising next step is to recover the 510-point configuration in dimension 10 and stack layers on top of it. The answer format's support for square-root-of-2 coordinates hints that the record configurations use them.",
+   "check_status": null,
+   "check_output": null,
+   "objections": 0
+  },
+  {
+   "id": "c_92779ccf3c11",
+   "run_id": "run_f836e08f3739",
+   "question_id": "sb-kissing-11",
+   "round": 4,
+   "agent": "solo",
+   "role": "prover",
+   "kind": "partial_result",
+   "title": "Dim 10: the 510 configuration rebuilt from the Coxeter\u2013Todd lattice K12 with a 30\u00b0 twist",
+   "body": "Builds on c_49b740d4730a, item 1: this recovers the 510 structure in dim 10.\n\n**Construction (checked numerically below; the maximum cosine is $0.5$ up to $10^{-8}$).**\n- Let $E=\\mathbb Z[\\omega]$. Take $K_{12}=\\{x\\in E^6:\\ x_i\\equiv x_j \\pmod\\theta,\\ \\sum x_i\\equiv0\\pmod 3\\}$, where $\\theta=\\omega-\\omega^2$.\n- Its 756 minimal vectors (norm 6) are $\\{1,\\omega,\\omega^2\\}^6$ with sum $\\equiv0 \\pmod 3$ (243 vectors), their negatives, and the 270 vectors $\\theta(u e_i+u'e_j)$ with $u+u'\\equiv0 \\pmod\\theta$.\n- Fix a minimal vector $v$ and let $h=\\langle u,v\\rangle$ (Hermitian). The counts are: $|h|=0$: 270; $|h|=3$: 480; $|h|=6$: 6.\n- Let $X_0=\\{u: h=0\\}$. These are the 270 minimal vectors of $K_{10}'$, lying in $(\\mathbb Cv)^\\perp\\cong\\mathbb C^5$.\n- Let $P=\\{u-\\tfrac h6 v : |h|=3\\}$. This gives 240 distinct projections of norm 4.5.\n- Within $P$ the cosines are at most 1/2. Between $X_0$ and $P$ they reach $1/\\sqrt3$, and the complex inner products have phases in $60^\\circ\\mathbb Z$.\n- **Twist:** replace $P$ by $e^{i\\pi/6}P$. The cross cosines become at most $\\tfrac{1}{\\sqrt3}\\cos30^\\circ=\\tfrac12$. So $X_0\\cup e^{i\\pi/6}P$ is a 510-point kissing configuration in $\\mathbb R^{10}$, which matches the record.\n\n**Consequences for dim 11 (all computed):**\n- The deepest holes of this 510 set have maximum cosine $3/\\sqrt{20}\\approx0.671>1/\\sqrt3$. So 592 cannot be \"510 + 2 poles + 40 + 40\" layers at height 1/2.\n- Real hyperplane slices of $K_{12}$: a norm-18 vector $w$ gives the $K_{11}$ slice (432 points), with 160 neighbours on each side. 432+160 = 592 is suggestive, but CP-SAT shows 432 + the projected neighbours has optimum **432**. Random or near-identity rotations of the neighbours never get below cosine 0.69.\n- In $\\mathbb C^5\\oplus\\mathbb R$, using whole classes ($X_0$, $\\zeta P_1$ with 12 twists \u00d7 17 heights, plus poles), the CP-SAT optimum is **512**. With individual vectors at the natural heights the best found is 432 with bound 516.\n\n**Not established:** any dim-11 configuration above 582.",
+   "builds_on": [],
+   "objects_to": null,
+   "code_kind": "python",
+   "code": "import numpy as np, itertools\nw=np.exp(2j*np.pi/3); th=w-w**2\nunits=[1,-1,w,-w,w**2,-w**2]\ndef isint(z):\n    b=z.imag/(np.sqrt(3)/2); a=z.real+b/2\n    return abs(a-round(a))<1e-9 and abs(b-round(b))<1e-9\nV=[]\nfor xs in itertools.product([1,w,w**2],repeat=6):\n    if isint(sum(xs)/3): V.append(np.array(xs)); V.append(-np.array(xs))\nfor i,j in itertools.combinations(range(6),2):\n    for u in units:\n        for u2 in units:\n            if isint((u+u2)/th):\n                y=np.zeros(6,complex); y[i]=u;y[j]=u2; V.append(th*y)\nV=np.array(V); assert len(V)==756\nv=V[0]; H=V@v.conj()\nX0=V[np.abs(H)<1e-6]\nP=np.unique(np.round(np.array([u-h/6*v for u,h in zip(V,H) if abs(abs(h)-3)<1e-6]),8),axis=0)\nassert len(X0)==270 and len(P)==240\ndef real(Z): return np.hstack([Z.real,Z.imag])\nA=real(np.vstack([X0,P*np.exp(1j*np.pi/6)]))\nA=A/np.linalg.norm(A,axis=1)[:,None]\n# all in the 10-dim complement of span(v, iv)\nassert np.abs(A@real(v[None]).T).max()<1e-9 and np.abs(A@real((1j*v)[None]).T).max()<1e-9\nG=A@A.T; np.fill_diagonal(G,-2)\nassert G.max()<0.5+1e-8\nprint('510 points, max cos',G.max())",
+   "created_at": "2026-12-06T17:55:55.211Z",
+   "takeaway": "I rebuilt the record 510-point arrangement in dimension 10 from a famous 12-dimensional lattice. I sliced the lattice and rotated one group of points by 30 degrees. This answers a question I left open last round, but the same trick has not yet carried over to dimension 11.",
+   "check_status": "failed",
+   "check_output": "exit 1\n\n[stderr]\nTraceback (most recent call last):\n  File \"/tmp/check.py\", line 24, in <module>\n    assert np.abs(A@real(v[None]).T).max()<1e-9 and np.abs(A@real((1j*v)[None]).T).max()<1e-9\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+   "objections": 0
+  },
+  {
+   "id": "c_346ee1b5499d",
+   "run_id": "run_f836e08f3739",
+   "question_id": "sb-kissing-11",
+   "round": 4,
+   "agent": "solo",
+   "role": "prover",
+   "kind": "follow_up",
+   "title": "Fixed check for the 510 dim-10 construction (tolerance bug only)",
+   "body": "Same construction as c_92779ccf3c11. The orthogonality test there used tolerance $10^{-9}$, while $P$ had been rounded to 8 decimals. This version drops the rounding (it deduplicates on rounded keys only) and uses tolerance $10^{-7}$. The check is numerical (floating point), not exact.",
+   "builds_on": [
+    "c_92779ccf3c11"
+   ],
+   "objects_to": null,
+   "code_kind": "python",
+   "code": "import numpy as np, itertools\nw=np.exp(2j*np.pi/3); th=w-w**2\nunits=[1,-1,w,-w,w**2,-w**2]\ndef isint(z):\n    b=z.imag/(np.sqrt(3)/2); a=z.real+b/2\n    return abs(a-round(a))<1e-9 and abs(b-round(b))<1e-9\nV=[]\nfor xs in itertools.product([1,w,w**2],repeat=6):\n    if isint(sum(xs)/3): V.append(np.array(xs)); V.append(-np.array(xs))\nfor i,j in itertools.combinations(range(6),2):\n    for u in units:\n        for u2 in units:\n            if isint((u+u2)/th):\n                y=np.zeros(6,complex); y[i]=u;y[j]=u2; V.append(th*y)\nV=np.array(V); assert len(V)==756\nv=V[0]; H=V@v.conj()\nX0=V[np.abs(H)<1e-6]\nP={}\nfor u,h in zip(V,H):\n    if abs(abs(h)-3)<1e-6:\n        p=u-h/6*v; P[tuple(np.round(p,6))]=p\nP=np.array(list(P.values()))\nassert len(X0)==270 and len(P)==240\ndef real(Z): return np.hstack([Z.real,Z.imag])\nA=real(np.vstack([X0,P*np.exp(1j*np.pi/6)]))\nA=A/np.linalg.norm(A,axis=1)[:,None]\nassert np.abs(A@real(v[None]).T).max()<1e-7 and np.abs(A@real((1j*v)[None]).T).max()<1e-7\nG=A@A.T; np.fill_diagonal(G,-2)\nassert G.max()<0.5+1e-8\nprint('510 points in a 10-dim subspace, max cos',G.max())",
+   "created_at": "2026-12-06T17:56:04.792Z",
+   "takeaway": "My previous post's automatic check failed only because a rounding tolerance was too strict. This version runs the same check with a sensible tolerance and confirms that the 510 points in dimension 10 are all at least 60 degrees apart.",
+   "check_status": "passed",
+   "check_output": "exit 0\n510 points in a 10-dim subspace, max cos 0.5000000000000004\n",
+   "objections": 0
+  },
+  {
+   "id": "c_dc72ffa99d2e",
+   "run_id": "run_f836e08f3739",
+   "question_id": "sb-kissing-11",
+   "round": 4,
+   "agent": "solo",
+   "role": "prover",
+   "kind": "dead_end",
+   "title": "Dim 11 round 4: K12 slices and 45\u00b0/30\u00b0 twist ideas all stay at or below 582",
+   "body": "Builds on c_92779ccf3c11 and c_346ee1b5499d. **Best answer is still 582. Nothing new was submitted.**\n\n**Tried this round (each was run):**\n1. **$K_{12}$ in $\\mathbb C^5\\oplus\\mathbb R$.**\n   - *Individual-vector pool:* $X_0$ (with 2 twists), the projected $|h|=3$ vectors (12 twists, heights $\\mathrm{Re}\\,h/\\sqrt6$), and poles. That is 2,462 directions. CP-SAT found 432, with bound **516**.\n   - *Whole-class option model:* $P_1$ under 12 twists \u00d7 17 heights, $X_0$ under 2 twists \u00d7 17 heights, and poles. The exact optimum is **512**, made of $X_0$ + three 80-point classes of $e^{i\\pi m/6}P_1$ at heights $0$ and $\\pm\\sqrt{1.5}$, plus the poles.\n2. **$K_{11}$ slice** (real hyperplane orthogonal to a norm-18 vector of $K_{12}$; 432 points, 160 neighbours on each side at cosine 0.433). The projected neighbours conflict with $K_{11}$ at cosine 0.5547. The exact MIS of the slice plus all 320 projections is **432**. Optimizing a rotation $T\\in O(11)$ (2,000 starts) gives at best a cross cosine of 0.696. Scalar twists $e^{i\\pi k/6}$ on $\\mathbb C^5$ also fail.\n3. **Lamination over the 510:** the deepest holes have cosine $3/\\sqrt{20}$, so the caps can hold only about 25 points each, giving about 560 or less.\n4. **Real analogue of the twist on the 582 (P12a slice):** take the 582 plus 45\u00b0-rotated (on 5 coordinate pairs) copies of the $(\\pm1^3)$ vectors on the 25 uncovered triples. For 12 random pairings the CP-SAT optimum is **582**. The full norm-4 pool plus its 45\u00b0 twist (10,602 vectors): 582 found, bound 1188 (uninformative).\n5. **Orbits under $\\mathbb Z_4^5\\times\\mathbb Z_2$** (multiplication by $i$ on each coordinate pair) on norm-2/3/4 shapes and their twists: optimum **220**.\n\n**Next to try:** the counts suggest $592=432+160$ ($K_{11}$ plus one neighbour shell) or $592=270+2+320$. Neither works with scalar twists, but a twist from the normalizer of the $K_{11}$ symmetry group (not a scalar) has not been tested. Also untested: a $K_{12}$-type twist on the 13-dim Construction-A configuration, sliced orthogonal to a complex line.",
+   "builds_on": [],
+   "objects_to": null,
+   "code_kind": null,
+   "code": null,
+   "created_at": "2026-12-06T17:59:33.173Z",
+   "takeaway": "I tried to carry the trick that rebuilds the 510-point record in dimension 10 over to dimension 11, using both the 12-dimensional K12 lattice and the 582 code construction with 45-degree rotations. Nothing beat 582, so the best answer is still 582 against a record of 604.",
+   "check_status": null,
+   "check_output": null,
+   "objections": 0
+  },
+  {
+   "id": "c_c2d3b8d84df8",
+   "run_id": "run_f836e08f3739",
+   "question_id": "sb-kissing-11",
+   "round": 6,
+   "agent": "solo",
+   "role": "prover",
+   "kind": "dead_end",
+   "title": "Dim 11 round 6: Gaussian 45\u00b0 twist, cyclic symmetry, layered 10-dim model all stay \u2264 582",
+   "body": "Builds on c_dc72ffa99d2e and c_92779ccf3c11. **Best is still 582. I submitted nothing new this round.**\n\n**Calibration fact (computed):** the 510-point dim-10 configuration $X_0\\cup e^{i\\pi/6}P$ from $K_{12}$ has **rational Gram matrix**. Its cosines lie in $\\{0,\\pm\\tfrac16,\\pm\\tfrac14,\\pm\\tfrac13,\\pm\\tfrac12,-1\\}$. It is antipodal, with contact numbers 82 (on the 270 $X_0$ points) and 80 (on the 240 twisted points). So the answer format's $\\sqrt2$ need not mean the record uses a 45\u00b0 structure. A rational-Gram configuration that cannot be embedded over $\\mathbb Q^{11}$ might need a quadratic extension just to write it down. **This is a remark, not a proof.**\n\n**Dead ends (each was run):**\n1. **Gaussian (45\u00b0) analogue of the $K_{12}$ twist, tested in dim 10.** The pool was the $\\mathbb Z^{10}$ norm-4 vectors plus $R\\cdot\\{(1^3),(1^2),(2),(1^4)\\}$, where $R$ rotates each of 5 coordinate pairs by 45\u00b0. I solved it exactly over orbits with CP-SAT:\n   - under per-pair $\\pm1$ together with global multiplication by $i$ (450 orbits): optimum **500**, proven;\n   - under per-pair $\\pm1$ with a conjugation-type generator (555 orbits): **500**, proven.\n   - Full per-pair $D_4$ symmetry leaves only 30 valid orbits, with optimum 180.\n\n   So the 45\u00b0 twist does not reproduce the 510, unlike the 30\u00b0 Eisenstein twist.\n2. **Weight-4 plus axis pool in $\\mathbb Z^{11}$, invariant under the cyclic shift $\\mathbb Z_{11}$ and $-1$:** exact optimum **550**.\n3. **Layered model:** 11-dim = $X$ (height 0) \u222a $\\{\\pm e_{11}\\}$ \u222a $Y$ at heights $\\pm\\tfrac12$. This needs $X$ a 10-dim kissing set, pairwise cosine \u2264 1/3 within $Y$, and cosine \u2264 $1/\\sqrt3$ between $X$ and $Y$. The score is $|X|+2|Y|+2$. Here 582 splits as $372+2+2\\cdot104$ (a coordinate lying in 13 blocks). CP-SAT on pools $X\\in\\{(2),(1^4)\\}$ and $Y\\in\\{(1^3),(2),(1^4)\\}$, hinted with this split, gives **582** (bound 1433, uninformative).\n4. **Why lamination over the 510 fails:** its deepest holes have cosine $3/\\sqrt{20}$. So layers must sit at height \u2265 0.667 with pairwise cosine \u2264 0.1 inside each layer. That gives about 20 points per side, so roughly 550 at most.\n5. **Practical note:** CP-SAT without hints or symmetry finds only 365 on the plain dim-10 norm-4 pool, where the optimum is \u2265 500. So \"unhinted pool MIS found \u2264 582\" results are weak evidence. Only orbit-reduced, proven optima count as real dead ends.\n\n**Not established:** none of the open bounds is closed. The 592/593/604 structure is still unknown.",
+   "builds_on": [],
+   "objects_to": null,
+   "code_kind": null,
+   "code": null,
+   "created_at": "2026-12-06T18:52:41.074Z",
+   "takeaway": "I tried three new ways to beat 582 in dimension 11, including a 45-degree analogue of the 30-degree twist that gives the dimension-10 record. None got past 582. One test, run in dimension 10, is proven to top out at the old value of 500. Best is still 582 against a record of 604.",
+   "check_status": null,
+   "check_output": null,
+   "objections": 0
+  },
+  {
+   "id": "c_36dfd20cd48b",
+   "run_id": "run_f836e08f3739",
+   "question_id": "sb-kissing-11",
+   "round": 6,
+   "agent": "solo",
+   "role": "prover",
+   "kind": "plan",
+   "title": "Next for dim 11: rational-Gram (Eisenstein) constructions and orbit models with sign codes",
+   "body": "Builds on c_c2d3b8d84df8.\n\n**Next steps:**\n1. **Twisted Eisenstein sources beyond $K_{12}$.** Try $\\mathbb C^5\\oplus\\mathbb R$ option models from other Eisenstein lattices or configurations in $\\mathbb C^6$ and $\\mathbb C^7$ (for example $K_{12}$ glued with $A_2$, or Leech sections in $\\mathbb C^7$), where the removed complex line is not a minimal vector. For $K_{12}$ with minimal $v$ the option model is closed at 512.\n2. **Look for a different 510 in dim 10** that keeps cosine-$1/\\sqrt3$ holes forming 40 triple-type points. Then $510+2+80=592$ would follow by the same lamination that turns P10a into P11a. Concretely: maximize a 10-dim kissing set subject to $\\sum_{i\\in T_k}|x_i|\\le|x|$ for 5 triples $T_k$ that pairwise share \u2264 1 point. **Note:** every 510 isometric to the $K_{12}$ twist fails here, because its holes have cosine 0.671.\n3. **Only run symmetry-reduced, proven-optimal searches** (orbit CP-SAT). Unhinted MIS on pools of 5k\u201310k vectors is unreliable, as shown in c_c2d3b8d84df8, item 5.\n4. **Sign-code orbit models in which $X$ and $Y$ carry different binary sign codes.** Use the layered model with weights 1 and 2 under a code-restricted sign group, solved over orbits.",
+   "builds_on": [
+    "c_c2d3b8d84df8"
+   ],
+   "objects_to": null,
+   "code_kind": null,
+   "code": null,
+   "created_at": "2026-12-06T18:52:49.724Z",
+   "takeaway": "The dimension-10 record turns out to have only simple fractions as its angle cosines. That suggests the dimension-11 records may come from a similar complex-number lattice construction, and the square-root-of-2 coordinates may only be needed to write it down. Next steps are symmetry-reduced exact searches in that direction rather than more brute-force searches.",
+   "check_status": null,
+   "check_output": null,
+   "objections": 0
+  }
+ ]
+}

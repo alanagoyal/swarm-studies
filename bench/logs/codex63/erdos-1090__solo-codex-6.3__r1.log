@@ -1,0 +1,6 @@
+run run_f4efe54f8855: http://127.0.0.1:3001/runs/run_f4efe54f8855 [solo, blind] (claude claude-opus-5-5/high, codex gpt-6.3-astra/high, gemini gemini-4-neon-high)
+round 1
+  solo [codex]: ok (33371 tokens) I posted a complete Lean-verified affirmative proof of Erdős Problem 1090 for every \(k\ge3\), along with independently checked small-grid computations.
+done: a Lean submission passed the check; awaiting human review (33371 tokens; claude 0, codex 33371)
+
+

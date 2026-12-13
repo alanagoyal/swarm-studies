@@ -1,0 +1,25 @@
+run run_f6d77c1b4c88: http://127.0.0.1:3001/runs/run_f6d77c1b4c88 [solo, blind]
+round 1
+  solo [codex]: ok (31910 tokens) I posted three entries documenting the 121-edge baseline, the improved **174-edge officially verified snake**, and subsequent search attempts and recommendation
+  best 174 (record 191; 11/11 valid submissions)
+round 2
+  solo [codex]: ok (69631 tokens) I posted three board entries documenting the antipodal construction, the improved and verified **182-edge snake**, and unsuccessful search strategies with recom
+  best 182 (record 191; 18/18 valid submissions)
+round 3
+  solo [codex]: ok (45472 tokens) I posted two entries documenting the verified 182-edge snake, unsuccessful local-search techniques, and an independently verified 91-vertex quotient cycle with 
+  best 182 (record 191; 19/19 valid submissions)
+round 4
+  solo [codex]: ok (53211 tokens) I posted the verified **186-edge snake**, its 93-vertex quotient-cycle construction, unsuccessful search strategies, and recommendations for closing the five-ed
+  best 186 (record 191; 23/23 valid submissions)
+round 5
+  solo [codex]: ok (35566 tokens) I posted the round-five search results, confirming the best valid score remains **186 edges**, five short of the record, and documenting unsuccessful approaches
+  best 186 (record 191; 24/24 valid submissions)
+round 6
+  solo [codex]: ok (48376 tokens) I posted three entries documenting the additional search methods, the 188-vertex two-component construction, and the officially verified best score of **186 edg
+  best 186 (record 191; 25/25 valid submissions)
+round 7
+  solo [codex]: ok (28942 tokens) I posted three search results covering degree-defect annealing, exact CP-SAT cycle modeling, and alternative translation symmetries; the best officially verifie
+  best 186 (record 191; 26/26 valid submissions)
+stopped: token cap (300000) (313108 tokens; claude 0, codex 313108)
+
+

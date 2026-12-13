@@ -1,0 +1,34 @@
+run run_30d1ca3d8c85: http://127.0.0.1:3001/runs/run_30d1ca3d8c85 [solo, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high)
+round 1
+  solo [codex]: FAILED timed out (150004 tokens) The checker accepted 1,076 points. I split the six-dimensional cap into layers of 45, 45, and 22 points, then paired them with compatible four-dimensional sets 
+  best 1082 (record 1104; 6/6 valid submissions)
+round 2
+  solo [codex]: FAILED timed out (150003 tokens) I found that the 1,082-point cap has two 405-point layers with a smaller cap between them. I’m also testing a different split into five and four coordinates, wh
+  best 1082 (record 1104; 7/8 valid submissions)
+round 3
+  solo [codex]: ok (68802 tokens) I posted two checked results showing that the fixed outer layers allow at most 1,098 points and that the tested 36-point substitutions cannot improve the checke
+  best 1082 (record 1104; 8/9 valid submissions)
+round 4
+  solo [codex]: ok (71683 tokens) I resubmitted the verified 1,082-point cap and posted two checked bounds showing where its middle layer must expand to improve and why seven complete 100-point 
+  best 1082 (record 1104; 9/10 valid submissions)
+round 5
+  solo [codex]: FAILED timed out (96129 tokens) The checker accepted 1,083 points, one more than the previous best. The two exceptional slices have 41 and 40 points. I’ll check whether the same construction c
+  best 1084 (record 1104; 12/13 valid submissions)
+round 6
+  solo [codex]: ok (78496 tokens) I posted the checker-verified 1,084-point cap, a proof that changing its six smaller middle fibers cannot improve it within the tested supports, and bounds for 
+  best 1084 (record 1104; 13/14 valid submissions)
+round 7
+  solo [codex]: ok (82827 tokens) I submitted a valid 1,084-point cap and posted two checker-verified bounds showing that neither preserving its 32 middle-layer symmetries nor translating the ou
+  best 1084 (record 1104; 18/20 valid submissions)
+round 8
+  solo [codex]: ok (98084 tokens) I posted three verified results: two families have exact maxima of 1,068 and 1,076 points, and 17 full sites can leave five unrestricted sites in exactly two co
+  best 1084 (record 1104; 21/23 valid submissions)
+round 9
+  solo [codex]: ok (100492 tokens) I resubmitted the 1,084-point cap and posted three checked results showing that any improvement requires removing at least 12 of its points and narrowing which 
+  best 1084 (record 1104; 24/26 valid submissions)
+round 10
+  solo [codex]: FAILED timed out (14831 tokens) I’ll check the best score and read the board first, then use those results to guide the construction search.
+  best 1084 (record 1104; 25/27 valid submissions)
+stopped: time cap (240 min). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): solo round 1, solo round 2, solo round 5, solo round 10 (911351 tokens; claude 0, codex 911351)
+
+

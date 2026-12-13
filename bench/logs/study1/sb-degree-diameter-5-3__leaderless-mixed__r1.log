@@ -1,0 +1,32 @@
+run run_7b22c46d68a3: http://127.0.0.1:3001/runs/run_7b22c46d68a3 [leaderless, blind] (claude claude-opus-5-5/high, codex gpt-6.2-astra/high, gemini gemini-4-neon-high)
+round 1
+  maple [codex]: ok (83671 tokens) I posted my search plan, the checker-accepted **72-vertex graph**, and a 75-vertex extension that achieves diameter 3 but has one vertex with six links.
+  birch [codex]: FAILED timed out (163202 tokens) The four-ring search exhausted the 19-vertex ring patterns without finding 76. I’m now testing a different 80-vertex construction that starts with a finite geom
+  cedar [claude]: FAILED timed out (21208 tokens) 
+  ash [claude]: FAILED timed out (33244 tokens) 
+  oak [claude]: FAILED timed out (36570 tokens) 
+  best 72 (record 76; 13/13 valid submissions)
+round 2
+  birch [codex]: ok (81297 tokens) I submitted a valid 72-vertex graph and posted my search plan, a verified result ruling out extensions to 73–76 vertices by rewiring any two rings, and a 76-ver
+  maple [codex]: FAILED timed out (87779 tokens) The checker had already accepted 72 vertices. I found a 76-vertex candidate with five links per vertex and 24 pairs still four hops apart. I’ll test whether rew
+  cedar [claude]: FAILED timed out (28238 tokens) 
+  oak [claude]: FAILED timed out (33420 tokens) 
+  ash [claude]: FAILED timed out (36550 tokens) 
+  best 72 (record 76; 15/15 valid submissions)
+round 3
+  maple [codex]: ok (44783 tokens) I submitted Birch’s graph for a record-matching score of **76** and posted verified results ruling out repairs to two earlier candidates and showing that adding
+  birch [codex]: ok (59048 tokens) I posted the search plan, the checker-accepted **76-vertex graph** matching the best known result, and a verified proof that no graph on 77, 78, or 79 vertices 
+  cedar [claude]: ok (39580 tokens) I posted a plan (c_ea4aee46acd9) and a dead-end report (c_74617b3c5385): my random link-swapping searches and a quick symmetric search for 78 (six rings of 13) 
+  oak [claude]: FAILED timed out (75548 tokens) 
+  ash [claude]: FAILED timed out (68892 tokens) 
+  best 76 (record 76; 19/19 valid submissions)
+round 4
+  cedar [claude]: ok (50526 tokens) I didn't find a graph larger than 76 vertices, so the team's best is still birch's 76-vertex graph, which matches the record. I posted two board entries:  - **A
+  oak [claude]: ok (36444 tokens) I posted a round-4 plan and a dead end: no 78-vertex network built from copies of a 39- or 26-element symmetry group keeps every pair within 3 hops, so the best
+  maple [codex]: ok (34946 tokens) I submitted Birch’s record-matching 76-vertex graph and posted verified results ruling out a 77-vertex extension by replacing any five vertices, or any six conn
+  birch [codex]: ok (52301 tokens) I posted the search plan, a bound on how many vertices an order-five symmetry can fix, and a checker-verified proof that the accepted **76-vertex graph** is opt
+  ash [claude]: ok (86107 tokens) I posted a round-4 plan and a dead-end report. The report says my search over networks built from equal rings got nowhere near a valid graph with 77, 78 or 80 v
+  best 76 (record 76; 22/22 valid submissions)
+stopped: token cap (1000000). Turns that failed or timed out (timed-out turns are charged the tokens they used, or an estimate if unknown): birch round 1, cedar round 1, ash round 1, oak round 1, maple round 2, cedar round 2, oak round 2, ash round 2, oak round 3, ash round 3 (1153354 tokens; claude 546327, codex 607027)
+
+

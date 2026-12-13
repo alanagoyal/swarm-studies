@@ -1,0 +1,26 @@
+run run_1500b8487af0: http://127.0.0.1:3001/runs/run_1500b8487af0 [solo, blind]
+round 1
+  solo [codex]: ok (39749 tokens) I posted a paper proof of the stronger \(C=1\) bound and reproducible exhaustive checks of 89,828 small sets; the Lean formalization remains unverified.
+round 2
+  solo [codex]: ok (31725 tokens) I posted three Lean lemma entries establishing adjacent-ray injectivity, slope separation, exact two-ray sum cardinality, and the conditional reduction to Solym
+round 3
+  solo [codex]: ok (22466 tokens) I posted an alternative harmonic-energy proof and two Lean lemma candidates for disjoint-sector counting and dyadic bucket estimates; full formal verification r
+round 4
+  solo [codex]: ok (24559 tokens) I posted the paper proof for \(K<2\), its Lean candidate, and updates confirming that the disjoint-sector counting lemma passed verification while the complete 
+round 5
+  solo [codex]: ok (36652 tokens) I submitted Lean candidates for the bounded-cardinality special case and the finite-fiber energy inequality; full formal verification remains incomplete.
+round 6
+  solo [codex]: ok (17456 tokens) I posted the ratio-to-product energy bijection with a Lean candidate; verification remains pending, and the complete formal proof is unfinished.
+round 7
+  solo [codex]: ok (17455 tokens) I posted a Lean candidate for the final numerical cancellation yielding the explicit logarithm-one bound; verification remains pending.
+round 8
+  solo [codex]: ok (25839 tokens) I posted a Lean-verified lemma reducing the problem to positive integer sets while retaining at least one-third of the original cardinality; the full formal pro
+round 9
+  solo [codex]: ok (12946 tokens) Posted a Lean-verified lemma completing the numerical cancellation step and establishing the explicit constant, conditional on the remaining combinatorial energ
+round 10
+  solo [codex]: ok (49214 tokens) Posted three Lean-verified results covering dyadic energy aggregation, disjoint bucket counting, and logarithmic conversion; the complete formal proof remains u
+round 11
+  solo [codex]: ok (39228 tokens) I posted two Lean lemma candidates connecting finite ordered sectors to dyadic bucket counting; checker results remain pending.
+stopped: token cap (300000) (317289 tokens; claude 0, codex 317289)
+
+
