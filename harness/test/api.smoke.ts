@@ -1,0 +1,21 @@
+// Against a running server: API_URL=... node test/api.smoke.ts. Creates one run, marked stopped at the end.
+process.loadEnvFile(".env.local");
+import assert from "node:assert/strict";
+const API = process.env.API_URL ?? "http://127.0.0.1:3001", key = `Bearer ${process.env.SWARM_KEY}`;
+const go = async (m: string, p: string, body?: unknown, auth = key) => { const r = await fetch(API + p, { method: m, headers: { authorization: auth, "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined }); return { s: r.status, j: (await r.json()) as any }; };
+assert.equal((await go("POST", "/api/runs", { question_id: "erdos-1003", config: {} }, "Bearer nope")).s, 401);
+assert.equal((await go("POST", "/api/sandbox", { kind: "python", code: "1", question_id: "x" }, "")).s, 401);
+assert.equal((await go("POST", "/api/runs", { question_id: "missing", config: {} })).s, 404);
+const { j: { id } } = await go("POST", "/api/runs", { question_id: "erdos-1003", config: { smoke: true, agents: [] } });
+const base = { round: 1, agent: "smoke", role: "test", title: "t", body: "b" };
+assert.equal((await go("POST", `/api/runs/${id}/contributions`, { ...base, kind: "objection" })).s, 400);
+assert.equal((await go("POST", `/api/runs/${id}/contributions`, { ...base, kind: "claim", builds_on: ["c_x"] })).s, 400);
+const ok = await go("POST", `/api/runs/${id}/contributions`, { ...base, kind: "claim", code_kind: "python", code: "from sympy import totient\nassert totient(1)==totient(2)\nprint('ok')" });
+assert.equal(ok.s, 201); assert.equal(ok.j.check.status, "passed", JSON.stringify(ok.j));
+const bad = await go("POST", `/api/runs/${id}/contributions`, { ...base, kind: "claim", code_kind: "python", code: "assert False" });
+assert.equal(bad.j.check.status, "failed");
+assert.equal((await go("POST", `/api/runs/${id}/contributions`, { ...base, kind: "objection", objects_to: ok.j.id })).s, 201);
+assert.equal((await go("GET", `/api/runs/${id}`)).j.board.find((c: any) => c.id === ok.j.id).objections, 1);
+await go("PATCH", `/api/runs/${id}`, { status: "stopped", stop_reason: "smoke test" });
+assert.equal((await go("POST", `/api/runs/${id}/contributions`, { ...base, kind: "claim" })).s, 409);
+console.log("api smoke ok", id);

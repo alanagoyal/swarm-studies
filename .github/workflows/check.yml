@@ -1,0 +1,35 @@
+name: Check benchmark
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: harness/package-lock.json
+      - name: Verify archived evidence
+        run: |
+          node bench/verify.ts
+          python3 bench/analysis/comparisons.py | diff -u bench/results/comparisons.md -
+          python3 bench/analysis/speed.py | diff -u bench/results/speed-study1.md -
+          python3 bench/analysis/sameness.py | diff -u bench/results/sameness-study1.md -
+      - name: Build and test the harness
+        working-directory: harness
+        run: |
+          npm ci
+          npm run init-local
+          npm test
+          npm run typecheck
+          npm run build
+          npm start &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --fail --retry 10 --retry-connrefused --retry-delay 1 --silent --show-error http://127.0.0.1:3001/ > /dev/null
+          npm run smoke
