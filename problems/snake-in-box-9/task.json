@@ -1,0 +1,13 @@
+{
+ "title": "Snake-in-the-box in dimension 9: a long induced path in the 9-cube",
+ "goal": "max",
+ "tags": [
+  "graph theory",
+  "coding theory"
+ ],
+ "statement": "The corners of the 9-dimensional cube are the 512 strings of 9 bits; two corners are adjacent when they differ in exactly one bit. Find a path along edges that is as long as possible and never comes back next to itself: no corner repeats, and any two corners that are not consecutive on the path differ in at least two bits.",
+ "format": "{\"path\": [\"000000000\", \"000000001\", \"000000011\", ...]}: a list of 9-character 0/1 strings; consecutive entries differ in exactly one bit.",
+ "score": "the number of edges, len(path) - 1 (bigger is better).",
+ "slug": "snake-in-box-9",
+ "record": 191
+}

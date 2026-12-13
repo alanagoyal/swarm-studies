@@ -1,0 +1,6 @@
+run run_a6b12cd7f018: http://127.0.0.1:3001/runs/run_a6b12cd7f018 [solo, blind]
+round 1
+  solo [claude]: ok (26718 tokens) I posted one entry (c_870e69a24409) with a Lean file that passes the checker as partial lemmas, not as a solution: it proves the formal statement holds triviall
+done: finished 1 rounds (26718 tokens; claude 26718, codex 0)
+
+

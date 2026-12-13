@@ -1,0 +1,11 @@
+{
+  "goal": "max",
+  "record": 191,
+  "holder": "Paul Orland, Lucas Fagan, Michele Tarquini, Davide Passaro, Maksymilian Manko, Elli Heyes, Angus Gruen, Giorgi Butbaia, Justin Tan, Sergei Gukov (Caltech et al.)",
+  "year": 2026,
+  "source_url": "https://arxiv.org/abs/2607.15270",
+  "confirmed_on": "2026-12-02",
+  "quote": "We find a length-191 snake in dimension $n=9$, the lowest dimension where the maximum is unknown, improving the previous record of 190 that had stood for 14 years.",
+  "construction_url": "https://github.com/Math-AI-Caltech/Snake-in-the-Box (record_snakes.csv.zip, rows with n=9)",
+  "notes": "arXiv:2607.15270 v1 posted 2026-07-16 (titled 'A Census of New Snake-in-the-Box Records'), v3 2026-09-30 (current title 'New Snake-in-the-Box Records via Snakepit Surgery and Learned Construction'); preprint. Previous record 190, Wynn 2012 (arXiv:1201.1647). Independently listed at https://minortriad.com/snake/ (dimension 9 snake 191, citing this paper) and on Wikipedia. The dataset has 131 inequivalent 191-snakes; all 131 pass check.py with score 191, as does minortriad's sn9 sequence. No tight upper bound for n=9 is known; the maximum is open."
+}

@@ -1,0 +1,13 @@
+{
+ "title": "Shannon capacity of the 7-cycle: many 5-digit words over 0-6 that can't be confused",
+ "goal": "max",
+ "tags": [
+  "information theory",
+  "graph theory"
+ ],
+ "statement": "Choose as many 5-digit words over the alphabet {0,1,...,6} as possible such that no two chosen words are confusable. Two different words are confusable when, in every one of the 5 positions, their digits are equal or differ by 1 modulo 7 (so 0 and 6 count as adjacent). Equivalently: an independent set in the 5th strong power of the 7-cycle C7.",
+ "format": "{\"words\": [\"02020\", \"02112\", ...]}: each word a string of exactly 5 digits from 0-6; no duplicates.",
+ "score": "the number of words (bigger is better).",
+ "slug": "shannon-c7-5",
+ "record": 367
+}

@@ -1,0 +1,16 @@
+{
+  "goal": "min",
+  "record": 117,
+  "lower_bound": 93,
+  "holder": "Claus Friis",
+  "year": 2003,
+  "source_url": "https://zenodo.org/records/24119701",
+  "also_checked": [
+    "https://dmgordon.org/covering-designs/",
+    "https://coveringrepository.com/download_archive_vkt.aspx"
+  ],
+  "confirmed_on": "2026-12-02",
+  "quote": "\"C(15,6,4)\": {\"size\": 117, \"low_bd\": 93, \"imps\": [[\"117\", \"\", \"Claus Friis\", \"2003-09-14 00:00:00\"], [\"118\", \"Covering constructed by Bluskov and Hamalainen\", \"\", \"1997-01-24 00:00:00\"], [\"134\", \"\", \"JCD article\", \"1996-11-14 17:08:00\"]]}",
+  "quote_coveringrepository": "15\t06\t04\t04\t\t117",
+  "notes": "La Jolla Covering Repository frozen archive (Zenodo v1.2.1, 2026-11-10), coverdata.json; the live LJCR site was shut down in Aug 2026. coveringrepository.com (v,k,t) archive downloaded 2026-12-02 still lists 117. Method of the 117-block record is not stated."
+}

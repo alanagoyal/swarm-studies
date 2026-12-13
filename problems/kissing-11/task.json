@@ -1,0 +1,14 @@
+{
+ "title": "Kissing number in dimension 11: many directions at least 60 degrees apart",
+ "goal": "max",
+ "tags": [
+  "geometry",
+  "sphere packing",
+  "coding theory"
+ ],
+ "statement": "Give as many nonzero vectors in R^11 as possible such that every two of them make an angle of at least 60 degrees, i.e. 2<x,y> <= |x||y| for every pair. Equivalently: place as many unit balls as possible touching one central unit ball in 11 dimensions without overlapping. Vectors may have different lengths; only directions matter. All checks are exact.",
+ "format": "{\"vectors\": [[6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [[3, 1], \"0.5\", 0, ...], ...]}: each vector has exactly 11 coordinates; each coordinate is an integer, a decimal string (at most 40 digits, no exponent), or a pair [p, q] meaning p + q*sqrt(2). At most 900 vectors.",
+ "score": "the number of vectors (bigger is better).",
+ "slug": "kissing-11",
+ "record": 604
+}

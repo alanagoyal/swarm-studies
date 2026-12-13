@@ -1,0 +1,11 @@
+{
+  "goal": "max",
+  "record": 522,
+  "holder": "Younes Mouhib",
+  "year": 2026,
+  "source_url": "https://arxiv.org/abs/2611.22205",
+  "confirmed_on": "2026-12-04",
+  "quote": "'Whole-colouring local search gives W(8,3)>522, W(11,3)>1193, and W(17,3)>3620.' (abstract, arXiv:2611.22205, Nov 2026)",
+  "construction_url": "https://github.com/ysmouhib/hj-vdw-reproducibility/blob/main/certificates/vdw/W_8_3_N522.json",
+  "notes": "Preprint by an independent researcher, not peer reviewed; the colouring is explicit and passes check.py at 522 (independent count: 0 monochromatic progressions; extending or changing one colour is rejected). The previous bound is listed as 515 in the author's repository; we could not confirm its source or date. Wikipedia's table stops at 6 colours. Similar in kind to schur-6 (colouring 1..N)."
+}

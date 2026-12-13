@@ -1,0 +1,12 @@
+{
+ "title": "Covering design C(15,6,4): fewest 6-sets covering every 4-set of 15 points",
+ "goal": "min",
+ "tags": [
+  "combinatorial designs"
+ ],
+ "statement": "Find as few 6-element subsets (blocks) of {1, ..., 15} as possible such that every 4-element subset of {1, ..., 15} is contained in at least one block. (Lottery view: the fewest 6-number tickets guaranteeing that any 4 of your 15 numbers appear together on some ticket.)",
+ "format": "{\"v\": 15, \"k\": 6, \"t\": 4, \"blocks\": [[1, 2, 3, 4, 5, 6], ...]}: no other keys; each block 6 distinct integers from 1 to 15; no repeated blocks; all 1,365 four-subsets covered.",
+ "score": "the number of blocks (smaller is better).",
+ "slug": "covering-15-6-4",
+ "record": 117
+}

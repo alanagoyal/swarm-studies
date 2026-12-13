@@ -1,0 +1,17 @@
+{
+  "goal": "min",
+  "record": 0.38085563469614386,
+  "record_exact": "4542105949866361627122242015634775/11926056846947182209280983756177408",
+  "holder": "F. Malko (AAMR search, AI-assisted), refining W. Kirschenman's 18,816-cell construction",
+  "year": 2026,
+  "source_url": "https://doi.org/10.5281/zenodo.24758699",
+  "confirmed_on": "2026-12-02",
+  "quote": "We give a rational step function which bounds the Erdős minimum overlap constant above by $0.380855634696143889$. The construction refines Kirschenman's $18\\,816$-cell density on a grid of $37\\,632$ cells.",
+  "status": "Zenodo deposit and open pull request teorth/optimizationproblems#520, both 2026-12-02; not yet merged into Tao's table. Construction reproduced exactly by our checker.",
+  "curated_table_best": {
+    "value": "0.3808556354252174*",
+    "holder": "Sonny [Son2026c], 2026-11-30",
+    "source_url": "https://teorth.github.io/optimizationproblems/constants/1b.html"
+  },
+  "record_published": "0.380855634696143889 (rounded up)"
+}

@@ -1,0 +1,6 @@
+run run_eb3a8cca2ff7: http://127.0.0.1:3001/runs/run_eb3a8cca2ff7 [solo, blind]
+round 1
+  solo [claude]: ok (19919 tokens) I posted two entries; neither proves the theorem, for any s.  - **Lean lemma (c_ae0e7b6fe9f1):** I checked how the Lean statement defines the Ramsey number and 
+done: finished 1 rounds (19919 tokens; claude 19919, codex 0)
+
+

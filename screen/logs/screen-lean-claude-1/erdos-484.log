@@ -1,0 +1,6 @@
+run run_5af2027e9877: http://127.0.0.1:3001/runs/run_5af2027e9877 [solo, blind]
+round 1
+  solo [claude]: ok (20634 tokens) I posted a paper proof with c = 1/5 that relies on Szemerédi's theorem and has no Lean file yet, since Mathlib only has the 3-term case, plus a checked computat
+done: finished 1 rounds (20634 tokens; claude 20634, codex 0)
+
+

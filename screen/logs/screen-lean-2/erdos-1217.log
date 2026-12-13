@@ -1,0 +1,6 @@
+run run_388fe3f8b30a: http://127.0.0.1:3001/runs/run_388fe3f8b30a [solo, blind]
+round 1
+  solo [codex]: ok (22874 tokens) I posted three entries: a paper proof achieving the coefficient \(e^{-\gamma}\), an exhaustive finite antichain computation, and a Lean-verified obstruction to 
+done: finished 1 rounds (22874 tokens; claude 0, codex 22874)
+
+

@@ -1,0 +1,6 @@
+run run_8b12588845a1: http://127.0.0.1:3001/runs/run_8b12588845a1 [solo, blind]
+round 1
+  solo [codex]: ok (32315 tokens) Posted three entries: verified small-graph computations, a random-graph approach explaining the exponent gap, and a Lean-checked conditional reduction; the full
+done: finished 1 rounds (32315 tokens; claude 0, codex 32315)
+
+

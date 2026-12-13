@@ -1,0 +1,13 @@
+{
+ "title": "Schur number S(6): split 1..N into 6 sum-free groups",
+ "goal": "max",
+ "tags": [
+  "additive combinatorics",
+  "ramsey theory"
+ ],
+ "statement": "Split the integers 1, 2, ..., N into at most 6 groups so that no group contains numbers a, b and a + b (a = b counts: x and 2x may not share a group). Make N as large as possible.",
+ "format": "{\"parts\": [[1, 5, 12, ...], [2, 6, 7, ...], ...]}: at most 6 lists of JSON integers that together contain every integer from 1 to N exactly once.",
+ "score": "N (bigger is better).",
+ "slug": "schur-6",
+ "record": 537
+}

@@ -1,0 +1,15 @@
+{
+  "goal": "max",
+  "record": 0.03652988988003022,
+  "record_exact": "1141559058750944263276472748774451946939013445321701734187/31250000000000000000000000000000000000000000000000000000000",
+  "holder": "AlphaEvolve (Google DeepMind)",
+  "year": 2025,
+  "source_url": "https://math.tejstead.com/heilbronn/triangle/11/",
+  "confirmed_on": "2026-12-02",
+  "quote": "Triangle, n = 11 record A = the smallest positive root of 386726293821797392786129 x^16 + ... = 0.0365298898800302164248471279615801122384728660 ... Found by AlphaEvolve, June 2025.",
+  "status": "The site's coordinates are the exact optimum of the tie system rounded to 30 decimals; their exact score (record_exact) is below the algebraic value by ~7e-31. AlphaEvolve's own published float coordinates fall outside the triangle by ~1e-17 after exact conversion, so we use the site's.",
+  "other_sources": [
+    "https://github.com/google-deepmind/alphaevolve_results/blob/master/mathematical_results.ipynb (B.9)"
+  ],
+  "record_published": "0.0365298898800302164248471279615801... (algebraic, degree 16)"
+}

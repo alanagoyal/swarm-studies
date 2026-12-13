@@ -1,0 +1,11 @@
+{
+  "goal": "max",
+  "record": 126,
+  "holder": "Ryosuke Mizuno (found with Claude Code and ChatGPT), and independently by Dharunish Yugeswardeenoo",
+  "year": 2026,
+  "source_url": "https://web.mat.upc.edu/francesc.comellas/delta-d/table_degree_diameter.html",
+  "confirmed_on": "2026-12-04",
+  "quote": "Comellas degree-diameter table, 'Last changed: December 2, 2026': row \u0394=6, D=3 lists 126. Description page desc_g/desc_g3.html: 'regular voltage cover of a 14-vertex multigraph with voltage group Z3 \u00d7 Z3'.",
+  "construction_url": "https://web.mat.upc.edu/francesc.comellas/delta-d/desc_g/adjacencies/adjD3/deg6_diam3_n126.txt",
+  "notes": "Previous records: 111 (Exoo 2010, stood 16 years), 119 (Rajiv, Sep 2026), 120 (de Messieres, Oct 2026), 126 (Nov 2026). Moore upper bound 187. Adjacency list converted to our edge format (378 edges); passes check.py at 126. Negative controls (one edge removed; an extra vertex) rejected."
+}

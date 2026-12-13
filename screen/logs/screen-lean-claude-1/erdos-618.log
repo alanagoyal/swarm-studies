@@ -1,0 +1,6 @@
+run run_117b273e4cd7: http://127.0.0.1:3001/runs/run_117b273e4cd7 [solo, blind]
+round 1
+  solo [claude]: ok (40000 tokens) I posted one entry (c_c8134d02031b): a paper proof, not checked in Lean, that the answer is yes, with the bound h₂(G) = O((Δ+2)·n^{3/2}), which is o(n²) when th
+done: finished 1 rounds (40000 tokens; claude 40000, codex 0)
+
+

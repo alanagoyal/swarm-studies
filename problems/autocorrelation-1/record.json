@@ -1,0 +1,17 @@
+{
+  "goal": "min",
+  "record": 1.502664613363157,
+  "record_exact": "39104493905150013064544528629760/26023434342829914681000605772801",
+  "holder": "M. van Horn (GPU L-BFGS refinement of Kirschenman's 262,144-step function), AI-assisted",
+  "year": 2026,
+  "source_url": "https://github.com/teorth/optimizationproblems/pull/496",
+  "confirmed_on": "2026-12-02",
+  "quote": "Improves the upper bound on the Sidon set autocorrelation constant C_1a from `1.502664613439360` ([Kir2026], `N = 262,144`) to `1.502664613363157*` (`N = 2,097,152`, `-7.6203e-11`).",
+  "status": "Open pull request opened 2026-12-01, not yet merged; data at https://github.com/mvanhorn/beat-alphaevolve/tree/cef354d1d59d6bb0b7e818ec2726830d3134aca8/c1a_n2097152 (SHA-256 of the .gz matches the PR). Construction reproduced exactly by our checker.",
+  "curated_table_best": {
+    "value": "1.502664613439360",
+    "holder": "W. Kirschenman [Kir2026] (Lean-checked)",
+    "source_url": "https://teorth.github.io/optimizationproblems/constants/1a.html"
+  },
+  "record_published": "1.502664613363157 (rounded up)"
+}

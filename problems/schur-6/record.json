@@ -1,0 +1,11 @@
+{
+  "goal": "max",
+  "record": 537,
+  "holder": "Zhiyang Chen, Ligeng Zhu, Fan Long",
+  "year": 2026,
+  "source_url": "https://arxiv.org/abs/2610.31362",
+  "confirmed_on": "2026-12-02",
+  "quote": "We give an explicit partition of $\\{1,\\ldots,537\\}$ into six sum-free sets, establishing $S(6)\\ge 537$. This improves the lower bound 536 of Fredricksen and Sweet (2000).",
+  "construction_url": "https://github.com/jeffchen006/Schur-Number-6/blob/main/certificate.col",
+  "notes": "Preprint (arXiv v1, 22 Oct 2026), not yet peer reviewed, but the partition is explicit and passes check.py; it also matches the partition printed in the paper. OEIS A030126 (offset convention: a(n) = S(n) + 1) was updated Oct 23 2026: 'a(6) >= 538'. Previous record 536, Fredricksen & Sweet, Electron. J. Combin. 7 (2000) #R32."
+}

@@ -1,0 +1,6 @@
+run run_488417fbd38d: http://127.0.0.1:3001/runs/run_488417fbd38d [solo, blind]
+round 1
+  solo [codex]: ok (39664 tokens) I posted a full informal probabilistic proof, an exhaustive computation for graphs with up to six vertices, and two Lean-verified auxiliary lemmas; the asymptot
+done: finished 1 rounds (39664 tokens; claude 0, codex 39664)
+
+

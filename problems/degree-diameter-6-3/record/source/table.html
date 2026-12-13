@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<HTML><HEAD><TITLE>Degree-Diameter Table for Graphs</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=UTF-8">  
+<!-- <base href="https://web.mat.upc.edu/francesc.comellas/old-files/delta-d/"> --> 
+</HEAD>
+<BODY>
+<font size="4" >
+<HR SIZE=3>
+<H2>The (Degree, Diameter) Problem for Graphs</H2>
+<BR>
+
+    <HR SIZE=6>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- A shortcut URL for this web page  is:  <A href="http://comellas.eu" > http://comellas.eu</A>.-->
+ My home page at UPC (Universitat Polit&egrave;cnica de Catalunya) is <A 
+  href="https://web.mat.upc.edu/francesc.comellas/" target="_blank">
+Francesc Comellas</A>
+<BR>
+     A  <I>snapshot</I> of the full contents of this page, as of January 28, 2026 - including subdirectories, graph descriptions, adjacency lists, figures, and other files?can be downloaded from   "Table of Large Degree/Diameter Graphs", Mendeley Data (2026) -120 MB -<A 
+  href="https://data.mendeley.com/datasets/d75dzbjd4k/" target="_blank" > doi: 10.17632/d75dzbjd4k. </A>. 
+  See also "Table of large graphs with given degree and diameter". <A 
+  href="https://doi.org/10.48550/arXiv.2406.18994" target="_blank">  doi: 10.48550/arXiv.2406.18994v2</A> [Co26].
+  
+<BR>
+    This web page, along with all associated pages and files, is AI-free (except for some SageMath scripts that were created with the help of ChatGPT).
+<HR SIZE=6>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<P>A graph, <I>G=(V,E)</I>, consists of a non empty finite set <I>V</I> of 
+elements called <I>vertices</I> and a set <I>E</I> of pairs of elements of 
+
+<I>V</I> called <I>edges</I>. The number of vertices <I>N=|G|=|V| </I>is the 
+<I>order</I> of the graph. If <I>(x,y)</I> is an edge of <I>E</I>, we say that 
+<I>x</I> and <I>y</I> (or <I>y</I> and <I>x</I>) are <I>adjacent</I> and this is 
+usually written <I>x --&gt; y</I>. It is also said that <I>x</I> and <I>y</I> 
+
+are the <I>endvertices</I> of the edge <I>(x,y)</I>. The <I>degree</I> of a 
+vertex &delta;<I>(x)</I> is the number of vertices adjacent to <I>x</I>. The 
+<I>degree</I> of <I>G</I> is &Delta;=<I>max</I>_{x &isin; V} 
+&delta;<I>(x)</I>. A graph is regular of degree &Delta;  or 
+&Delta; <I>- regular</I> if the degree of all vertices equal &Delta;. 
+The <I>distance</I> between two vertices <I>x</I> 
+
+and <I>y</I>, <I>d(x,y)</I> , is the number of edges of a shortest path between 
+<I>x</I> and <I>y</I> , and its maximum value over all pair of vertices, 
+<I>D=max_{x, y &isin; V}d(x,y)</I> , is the <I>diameter</I> of the graph. A 
+
+(&Delta;,<I>D</I>) graph</I> is a graph with 
+maximum degree &Delta;  and diameter at most <I>D</I>. 
+The order of a graph with degree &Delta;, 
+&Delta;  &gt; 2), of diameter <I>D</I> is easily seen to 
+be bounded by </P>
+
+<!-- <P><IMG height=40 src=moore.gif width=416> </P>  -->
+
+<P> 1 +  &Delta; + &Delta; (&Delta;-1) + ...+ &Delta; (&Delta;-1) <sup>D-1 </sup>  =
+<sup>(&Delta; (&Delta;-1)<sup>D</sup>  -2) </sup> / <sub>(&Delta;-2)</sub> = N(&Delta;, D)
+</P>
+
+<P>Hoffman and Singleton introduced the concept of Moore graphs, after Edward Forrest Moore, 
+as graphs attaining this value, known as <I>Moore bound</I>.
+They also showed that, for <I>D</I> 
+&ge; <I>2</I> and &Delta; &ge; <I> 3</I>, Moore graphs exist 
+for  <I>D=2</I> and &Delta; <I>=3,7</I> , and 
+(perhaps) 57, see [HoSi60]. In this context, it is of great interest to find graphs 
+which for a given maximum diameter and maximum degree have a number of vertices as close 
+as possible to the Moore bound. </P>
+
+<P>The following table give the <I>state of the art</I> regarding the 
+<I>LARGEST KNOWN (</I>&Delta;<I> ,D)-GRAPHS.</I> Entries in <b>boldface</b> are optimal.  Entries with &lowast; are Cayley graphs or a former entry is a Cayley graph (click for details).</p>
+
+<p> Click a position to view more information about that entry, such as graph construction details, the Moore bound, author, references, and more. Entries with a border include a SageMath script to compute their relevant properties. Adjacency lists are available for download for most graphs with small order (fewer than 20,000). 
+</p>
+
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+
+
+<HR SIZE=2>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<FONT size=+2>
+<CENTER>LARGEST KNOWN (&Delta;,D)-GRAPHS</CENTER>
+</FONT>
+
+<CENTER>
+<p style="margin: 0.5em 0; line-height: 0.7;">
+  <span style="color: red; font-size: 20px; font-weight: bold;">&#9888; Warning:</span>
+  <span style="color: black; font-size: 22px;">  Table values will be updated as they arrive (it may take a few days).</span></p>
+<p style="margin: 0.5em 0; line-height: 0.7;">
+  <span style="color: black; font-size: 18px;">  Details for the new updates will be available via each entry link around the 15th of each month.</span></p>
+
+<p style="margin: 0.5em 0; line-height: 2.0;">
+  <span style="color: black; font-size: 18px;"> 
+ Click on the value to get information about the graph (author, reference, adjacency list, etc.)</span></p>
+</CENTER>
+<br>
+
+
+
+
+<CENTER>
+
+  <FONT size="4" face="Lucida Bright">
+<TABLE border=0> 
+<style>
+  td a {
+    text-decoration: none;
+    color: inherit;
+  }
+</style>
+
+  <TBODY>
+
+  <TR align=right>
+    <TH align=left>&Delta; &nbsp; \ D&nbsp;</TH>
+    <TH>2</TH>
+    <TH>3</TH>
+    <TH>4</TH>
+    <TH>5</TH>
+
+    <TH>6</TH>
+    <TH>7</TH>
+    <TH>8</TH>
+    <TH>9</TH>
+    <TH>10</TH>
+</TR>
+
+  <TR align=right>
+     <TH align=left>3</TH>
+    <TD style="border: 1px solid black;" bgColor=#FADBD8><B><A href="desc_g/desc_g2.html#32" target="_blank">10</A> </B></TD>
+    <TD style="border: 1px solid black;" bgColor=#FADBD8> <B><A href="desc_g/desc_g3.html#33" target="_blank">20</A> </B></TD>
+    <TD style="border: 1px solid black;" bgColor=#D7BDE2> <B><A href="desc_g/desc_g4.html#34" target="_blank">38</A> </B></TD>
+    <TD style="border: 1px solid black;" bgColor=#D7BDE2><A href="desc_g/desc_g5.html#35" target="_blank">70</A> </TD>
+    <TD style="border: 1px solid black;" bgColor=#FFFF8F><A href="desc_g/desc_g6.html#36" target="_blank">132</A> </TD>
+    <TD style="border: 1px solid black;" bgColor=#C7DACD><A href="desc_g/desc_g7.html#37" target="_blank">208</A> </TD>
+    <TD style="border: 1px solid black;" bgColor=#CEFF00><A href="desc_g/desc_g8.html#38" target="_blank">360</A> </TD> 
+    <TD style="border: 1px solid black;" bgColor= #FFFF8F><A href="desc_g/desc_g9.html#39" target="_blank">600</A> </TD>
+    <TD style="border: 1px solid black;" bgColor= #FF8899><A href="desc_g/desc_g10.html#310" target="_blank">1 250</A></TD>
+  </TR>
+
+
+ <tr align=right>
+    <th align=left>4</th>
+    <td style="border: 1px solid black;" bgColor=#FADBD8> <a href="desc_g/desc_g2.html#42" target="_blank"> <B>15</B> </a> </td>
+    <td style="border: 1px solid black;" bgColor=#D4AC0D> <a href="desc_g/desc_g3.html#43" target="_blank"> 41</a></td>
+    <td style="border: 1px solid black;" bgColor=#7FC9D8> <a href="desc_g/desc_g4.html#44" target="_blank"> 104</a></td>
+    <td style="border: 1px solid black;" ><a href="desc_g/desc_g5.html#45" target="_blank">364</a></td>
+     <td style="border: 1px solid black;"  bgColor=#7FC9D8><a href="desc_g/desc_g6.html#46" target="_blank">760</a></td>
+    <td style="border: 1px solid black;" bgColor=#99EF99><a href="desc_g/desc_g7.html#47" target="_blank">1 344</a></td>
+     <td style="border: 1px solid black;" bgColor=#99EF99><a href="desc_g/desc_g8.html#48" target="_blank">3 300</a></td>
+   <td style="border: 1px solid black;"  bgColor=#99EF99> <a href="desc_g/desc_g9.html#49" target="_blank">8 001</a></td>
+     <TD  bgColor=#99EF99><a href="desc_g/desc_g10.html#410" target="_blank">19 701</a></td>
+</tr>
+
+  <TR align=right>
+    <TH align=left>5</TH>
+    <TD style="border: 1px solid black;" bgColor=#FADBD8><B><A href="desc_g/desc_g2.html#52" target="_blank">24</A> </B></TD>
+    <TD style="border: 1px solid black;" bgColor=#F7E7C4><A href="desc_g/desc_g3.html#53" target="_blank">76</A> </TD>
+    <TD style="border: 1px solid black;" bgColor=#FF9933><A href="desc_g/desc_g4.html#54" target="_blank">252</A> </TD>
+     <TD style="border: 1px solid black;" bgColor=#C7DACD><A href="desc_g/desc_g5.html#55" target="_blank">&lowast; 660</A> </TD>
+    <TD style="border: 1px solid black;" bgColor=#99EF99> <A href="desc_g/desc_g6.html#56" target="_blank"> 2 860</A> </TD>
+    <TD style="border: 1px solid black;" bgColor=#7FC9D8><A href="desc_g/desc_g7.html#57" target="_blank">6 000</A> </TD>
+    <TD  bgColor=#99EF99><A href="desc_g/desc_g8.html#58" target="_blank">18 898</A> </TD>
+    <TD  bgColor=#7FC9D8><A href="desc_g/desc_g9.html#59" target="_blank">&lowast; 60 686</A> </TD>
+    <TD bgColor=#7FC9D8><A href="desc_g/desc_g10.html#510" target="_blank">202 550</A> </TD>
+</TR>
+
+  <TR align=right>
+    <TH align=left>6</TH>
+    <TD style="border: 1px solid black;" ><A href="desc_g/desc_g2.html#62" target="_blank"><B>&lowast;  32</b></A> </TD>
+     <TD style="border: 1px solid black;" bgColor=#C7DACD><A href="desc_g/desc_g3.html#63" target="_blank"> 126</A> </TD>
+    <TD style="border: 1px solid black;" bgColor=#FF9933><A href="desc_g/desc_g4.html#64" target="_blank">441</A> </TD>
+     <TD style="border: 1px solid black;" bgColor=#FF9933><A href="desc_g/desc_g5.html#65" target="_blank">&lowast;  1 518</A> </TD>
+       <TD style="border: 1px solid black;" bgColor=#99EF99> <A href="desc_g/desc_g6.html#66" target="_blank"> 8 802 </A> </TD>
+    <TD  bgColor=#D8C9A8><A href="desc_g/desc_g7.html#67" target="_blank">&lowast;  20 400</A>  </TD>
+    <TD bgColor=#99EF99><A href="desc_g/desc_g8.html#68" target="_blank">&lowast; 80 190</A> </TD>
+     <TD style="border: 1px solid black;" bgColor=#F0C0FD><A href="desc_g/desc_g9.html#69" target="_blank">&lowast;  331 387</A> </TD>
+    <TD   bgColor=#99EF99><A href="desc_g/desc_g10.html#610" target="_blank">&lowast; 1 407 672</A> </TD>
+</TR>
+
+  <TR align=right>
+    <TH align=left>7</TH>
+    <TD  style="border: 1px solid black;" bgColor=#FADBD8 ><B><A href="desc_g/desc_g2.html#72" target="_blank">50</A></B></TD>
+    <TD style="border: 1px solid black;" bgColor=#99EF99><A href="desc_g/desc_g3.html#73" target="_blank">&lowast; 176</A> </TD>
+    <TD style="border: 1px solid black;" bgColor=#F7E7C4><A href="desc_g/desc_g4.html#74" target="_blank">&lowast;  684</A> </TD>
+      <TD style="border: 1px solid black;" bgColor=#99EF99><A href="desc_g/desc_g5.html#75" target="_blank">&lowast;  2 810</A></TD>
+    <TD bgColor=#7FC9D8><A href="desc_g/desc_g6.html#76" target="_blank">&lowast;  12 654</A> </TD>
+    <TD   bgColor=#FF9933><A href="desc_g/desc_g7.html#77" target="_blank">&lowast; 56 952</A>  </TD>
+     <TD  bgColor=#99EF99><A href="desc_g/desc_g8.html#78" target="_blank">&lowast; 267 512</A> </TD>
+     <TD  bgColor=#99EF99><A  href="desc_g/desc_g9.html#79" target="_blank">&lowast; 1 336 852</A>  </TD>
+    <TD bgColor=#99EF99><A  href="desc_g/desc_g10.html#710" target="_blank">&lowast; 6 645 690</A> </TD>
+</TR>
+
+  <TR align=right>
+    <TH align=left>8</TH>
+    <TD style="border: 1px solid black;"><A href="desc_g/desc_g2.html#82" target="_blank">57</A>  </TD> 
+    <TD style="border: 1px solid black;" bgColor="#C0ECFD"  ><A href="desc_g/desc_g3.html#83" target="_blank">&lowast;  253</A> </TD>    
+    <TD style="border: 1px solid black;" bgColor=#FFCC80 ><A  href="desc_g/desc_g4.html#84" target="_blank">&lowast;  1 100</A>  </TD>
+      <TD style="border: 1px solid black;" bgColor=#99EF99><A  href="desc_g/desc_g5.html#85" target="_blank">&lowast;  5 445</A> </TD>
+     <TD  bgColor=#99EF99><A  href="desc_g/desc_g6.html#86" target="_blank">40 637</A> </TD>
+     <TD  bgColor=#99EF99><A  href="desc_g/desc_g7.html#87" target="_blank">&lowast;  139 867</A> </TD>
+      <TD  bgColor=#7FC9D8><A  href="desc_g/desc_g8.html#88" target="_blank">&lowast;  802 890</A>  </TD>
+    <TD bgColor=#7FC9D8><A  href="desc_g/desc_g9.html#89" target="_blank">&lowast; 4 601 361</A> </TD>
+    <TD   bgColor=#99EF99><A  href="desc_g/desc_g10.html#810" target="_blank">&lowast; 27 019 307</A> </TD>
+</TR>
+
+  <TR align=right>
+    <TH align=left>9</TH>
+     <TD style="border: 1px solid black;" ><A  href="desc_g/desc_g2.html#92" target="_blank">74</A> </TD>
+      <TD style="border: 1px solid black;" ><A  href="desc_g/desc_g3.html#93" target="_blank">585</A> </TD>
+    <TD style="border: 1px solid black;"  bgColor=#99EF99><A  href="desc_g/desc_g4.html#94" target="_blank" target="_blank">&lowast; 1 781</A> </TD>
+    <TD style="border: 1px solid black;" bgColor= #7FC9D8><A  href="desc_g/desc_g5.html#95" target="_blank">&lowast; 9 020</A>   </TD>
+    <TD  bgColor=#99EF99><A  href="desc_g/desc_g6.html#96" target="_blank"> 77 418</A>  </TD>
+     <TD bgColor= #7FC9D8><A  href="desc_g/desc_g7.html#97" target="_blank">&lowast; 309 510</A> </TD>
+    <TD  bgColor=#99EF99><A  href="desc_g/desc_g8.html#98" target="_blank">&lowast; 1 961 496</A> </TD>
+    <TD bgColor=#99EF99><A  href="desc_g/desc_g9.html#99" target="_blank">&lowast; 13 456 702</A> </TD>
+    <TD bgColor=#99EF99><A  href="desc_g/desc_g10.html#910" target="_blank">&lowast; 89 658 816</A> </TD>
+</TR>
+
+  <TR align=right>
+    <TH align=left>10</TH>
+     <TD  style="border: 1px solid black;"> <A  href="desc_g/desc_g2.html#102" target="_blank">91</A> </TD>
+     <TD style="border: 1px solid black;"> <A  href="desc_g/desc_g3.html#103" target="_blank">650</A> </TD>
+    <TD style="border: 1px solid black;" bgColor=#00FFFF><A  href="desc_g/desc_g4.html#104" target="_blank" target="_blank">&lowast; 2 632</A> </TD>
+     <TD style="border: 1px solid black;" bgColor=#FF9933><A  href="desc_g/desc_g5.html#105" target="_blank"> &lowast; 33 397</A> </TD>
+    <TD  bgColor=#99EF99><A  href="desc_g/desc_g6.html#106" target="_blank">137 234</A>  </TD>
+   <TD  bgColor=#99EF99><A  href="desc_g/desc_g7.html#107" target="_blank">&lowast; 625 464</A>  </TD>
+    <TD bgColor=#99EF99><A  href="desc_g/desc_g8.html#108" target="_blank">&lowast; 4 574 934</A> </TD>
+    <TD   bgColor=#7FC9D8><A  href="desc_g/desc_g9.html#109" target="_blank">&lowast; 34 913 494</A> </TD>
+    <TD   bgColor=#99EF99><A  href="desc_g/desc_g10.html#1010" target="_blank"> &lowast; 265 782 337</A> </TD>
+</TR>
+
+  <TR align=right>
+    <TH align=left>11</TH>
+    <TD style="border: 1px solid black;" bgColor=#C7DACD><A  href="desc_g/desc_g2.html#112" target="_blank">108</A> </TD>
+    <TD style="border: 1px solid black;"><A  href="desc_g/desc_g3.html#113" target="_blank">715</A> </TD>
+      <TD style="border: 1px solid black;" bgColor=#00FFFF><A  href="desc_g/desc_g4.html#114" target="_blank">3 690</A> </TD>
+       <TD style="border: 1px solid black;" bgColor=#99EF99><A  href="desc_g/desc_g5.html#115" target="_blank"> &lowast; 37 631</A> </TD> 
+     <TD  bgColor=#FF9933><A href="desc_g/desc_g6.html#116" target="_blank">193 673</A> </TD>
+     <TD bgColor=#7FC9D8><A  href="desc_g/desc_g7.html#117" target="_blank">&lowast; 1 197 748</A> </TD>
+    <TD bgColor=#99EF99><A  href="desc_g/desc_g8.html#118" target="_blank">&lowast; 9 804 378</A> </TD>
+    <TD bgColor=#99EF99><A  href="desc_g/desc_g10.html#119" target="_blank">&lowast; 81 997 216</A> </TD>
+    <TD bgColor=#99EF99><A  href="desc_g/desc_g11.html#1110" target="_blank">&lowast; 697 429 356</A> 
+    </TD>
+ </TR>
+
+  <TR align=right>
+    <TH align=left>12</TH>
+     <TD style="border: 1px solid black;" ><A  href="desc_g/desc_g2.html#122" target="_blank">133</A> </TD>
+    <TD style="border: 1px solid black;" bgColor=#99EF99><A  href="desc_g/desc_g3.html#123" target="_blank">810</A> </TD>   
+     <TD style="border: 1px solid black;" bgColor= #7FC9D8><A  href="desc_g/desc_g4.html#124" target="_blank">6 156</A> </TD>
+     <TD style="border: 1px solid black;" bgColor=#99EF99><A  href="desc_g/desc_g5.html#125" target="_blank">&lowast; 42 352</A> </TD>
+     <TD  bgColor=#99EF99><A  href="desc_g/desc_g6.html#126" target="_blank">364 272</A> </TD>
+     <TD  bgColor=#99EF99><A  href="desc_g/desc_g7.html#127" target="_blank">&lowast; 2 219 399</A> </TD>
+     <TD  bgColor=#99EF99><A  href="desc_g/desc_g8.html#128" target="_blank">&lowast; 20 117 979</A> </TD>
+    <TD   bgColor=#99EF99 <A  href="desc_g/desc_g9.html#129" target="_blank">&lowast; 179 431 143</A> </TD>
+    <TD   bgColor=#99EF99><A  href="desc_g/desc_g10.html#1210" target="_blank">&lowast; 1 693 260 247</A> </TD>
+</TR>
+
+  <TR align=right>
+    <TH align=left>13</TH>
+    <TD style="border: 1px solid black;"  bgColor="#ff99ff"><A  href="desc_g/desc_g2.html#132" target="_blank">162</A> </TD>
+     <TD style="border: 1px solid black;" bgColor=#99EF99><A  href="desc_g/desc_g3.html#133" target="_blank">975</A> </TD>
+    <TD style="border: 1px solid black;" bgColor=#99EF99><A href="desc_g/desc_g4.html#134" target="_blank">7 290</A> </TD>
+    <TD  bgColor=#C7DACD><A  href="desc_g/desc_g5.html#135" target="_blank">&lowast;  88 452</A> </TD>
+     <TD  bgColor=#99EF99><A  href="desc_g/desc_g6.html#136" target="_blank">538 740</A> </TD>
+    <TD bgColor=#99EF99><A  href="desc_g/desc_g7.html#137" target="_blank">&lowast; 3 719 898</A> </TD>
+     <TD bgColor=#99EF99><A  href="desc_g/desc_g8.html#138" target="_blank">&lowast; 36 479 250</A> </TD>
+    <TD bgColor=#99EF99><A  href="desc_g/desc_g9.html#139" target="_blank">&lowast; 362 847 996</A> </TD>
+    <TD bgColor=#99EF99><A  href="desc_g/desc_g10.html#1310" target="_blank">&lowast; 3 789 512 750</A></TD></TR>
+
+  <TR align=right>
+    <TH align=left>14</TH>
+    <TD style="border: 1px solid black;" ><A  href="desc_g/desc_g2.html#142" target="_blank">183</A> </TD>
+      <TD style="border: 1px solid black;" bgColor=#99EF99><A  href="desc_g/desc_g3.html#143" target="_blank">&lowast;  1 218</A> </TD>
+      <TD style="border: 1px solid black;" bgColor=#7FC9D8><A  href="desc_g/desc_g4.html#144" target="_blank">9 720</A> </TD>
+       <TD bgColor=#99EF99><A  href="desc_g/desc_g5.html#145" target="_blank">&lowast;  95 790</A> </TD>
+     <TD  bgColor=#99EF99><A  href="desc_g/desc_g6.html#146" target="_blank">825 086</A> </TD>
+     <TD bgColor=#99EF99><A  href="desc_g/desc_g7.html#147" target="_blank">&lowast; 6 333 203</A> </TD>
+    <TD   bgColor=#99EF99><A  href="desc_g/desc_g8.html#148" target="_blank">&lowast; 65 587 703</A> </TD>
+    <TD   bgColor=#99EF99><A  href="desc_g/desc_g9.html#149" target="_blank">&lowast; 709 728 527</A>  </TD>
+    <TD  bgColor=#99EF99><A  href="desc_g/desc_g10.html#1410" target="_blank">&lowast; 8 052 194 837</A> 
+    </TD>
+</TR>
+
+  <TR align=right>
+    <TH align=left>15</TH>
+    <TD style="border: 1px solid black;" bgColor=#99EF99><A  href="desc_g/desc_g2.html#152" target="_blank">190</A>  </TD>
+    <TD style="border: 1px solid black;" bgColor= #FF9933 ><A  href="desc_g/desc_g3.html#153" target="_blank">1 890</A> </TD>   
+       <TD style="border: 1px solid black;" bgColor=#99EF99><A  href="desc_g/desc_g4.html#154" target="_blank">15 552</A>  </TD>
+       <TD   bgColor=#FF9933><A  href="desc_g/desc_g5.html#155" target="_blank">&lowast; 118 098</A> </TD>
+     <TD  bgColor=#99EF99><A href="desc_g/desc_g6.html#156" target="_blank">1 428 361</A> </TD>
+    <TD bgColor=#99EF99><A  href="desc_g/desc_g7.html#157" target="_blank">&lowast; 9 804 378</A></TD>
+    <TD   bgColor=#99EF99><A  href="desc_g/desc_g8.html#158" target="_blank">&lowast; 110 182 818</A> </TD>
+   <TD bgColor=#99EF99><A  href="desc_g/desc_g9.html#159" target="_blank">&lowast; 1 315 254 800</A> </TD>
+    <TD bgColor=#99EF99><A  href="desc_g/desc_g10.html#1510" target="_blank">&lowast; 16 021 711 174</A></TD>
+</TR>
+
+
+  <TR align=right>
+    <TH align=left>16</TH>
+    <TD style="border: 1px solid black;" bgColor=#FF9933><A     href="desc_g/desc_g2.html#162" target="_blank">&lowast; 216</A>  </TD>
+    <TD style="border: 1px solid black;" bgColor=#FF9933><A  href="desc_g/desc_g3.html#163" target="_blank">2 304</A>  </TD>
+      <TD style="border: 1px solid black;" bgColor= #99EF99><A href="desc_g/desc_g4.html#164" target="_blank">16 848</A> </TD>
+    <TD bgColor= #C5AEB1><A  href="desc_g/desc_g5.html#165" target="_blank">172 032</A>  </TD>
+     <TD  bgColor=#99EF99><A href="desc_g/desc_g6.html#166" target="_blank">1 793 786</A>  </TD>
+    <TD bgColor=#99EF99 ><A  href="desc_g/desc_g7.html#167" target="_blank">&lowast; 15 234 375 </A> </TD> 
+    <TD   bgColor=#99EF99><A  href="desc_g/desc_g8.html#168" target="_blank">&lowast; 185 488 215</A>  </TD>
+   <TD   bgColor=#99EF99><A  href="desc_g/desc_g9.html#169" target="_blank">&lowast; 2 345 620 783</A> </TD>
+     <TD   bgColor=#99EF99><A  href="desc_g/desc_g10.html#1610" target="_blank">&lowast;  30 204 056 429</A>
+    </TD></TR>   </TBODY></TABLE> </FONT>  </CENTER></CENTER>
+
+<br>
+<HR SIZE=4>
+
+
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+
+
+
+
+<!-- Z  is  &Zopf;  -->
+<style>
+    /* Remove default list styling */
+    ul {
+      list-style-type: none;
+      margin: 20px;
+      padding: 0;
+    }
+
+    /* Optional: Add some styling to the list items */
+    li {
+      margin-bottom: 10px;
+    }
+  </style>
+
+
+Updates after 1980.    
+    
+<!--  https://htmlcolorcodes.com/  
+    https://www.toptal.com/designers/htmlarrows/symbols/  -->
+<UL>
+
+<LI> <span style="display: inline-block; width: 20px; height: 20px; background-color:  #C7DACD; margin: 0 5px;">&nbsp;&#9900;&nbsp;</span>
+  Ryosuke Mizuno, sage teal: Dec. 3, 2026 (11,2); Nov 11, 2026  (3,7), (5,5), (6,3), (7,3), (13,5) ;July 25, 2026 (12,5), (16,5). [Mi26]
+
+<LI> <span style="display: inline-block; width: 20px; height: 20px; background-color: #99EF99; margin: 0 5px;">&nbsp;&#9900;&nbsp;</span>
+      Dharunish Yugeswardeenoo, soft mint: Dec. 3, 2026   (7,9), (9,9), (10,8), (11,8), (12,8), (15,7); Nov. 2026 (6,8), (6,10), (7,8), (11,6), (14,5), (16,5),(5,6), (8,6), (10,6),  (12,6), (14,6),  (15,5),  (9,4), (10,4), (11,4),  (14,3),  (4,8), (4,9), (4,10), (5,8), (8,5), (12,7), (13,7), (13,8), (14,7), (16,7);   Nov. 12,  2026  (11,5), (12,5),  (13,4), (16,4), (16,5), (16,10), (6,3), (7,3), (8,7), (8,10),  (10,7),  (11,9), (12,9), (12,10), (13,3), (14,8), (14,10), (15,10),(16,10) ; Oct. 2026  (7,10), (9,8), (9,10),  (10,10), (11,10), (13,9), (13,10), (14,9), (15,4),  (15,8), (15,9), (16,8), (16,9) ;  (13,6), (14,4), (15,6), (16,6),  (8,8), (8,9), (9,7);  (4,6)  (4,7),   (10,9), (12,7),  (9,5),  (7,6),  (11,7), (15,4), (5,7), (5,8), (5,9), (6,6), (7,5), (9,6), (12,3),  (13,5), (13,6),  (15,2);  Sept.  2026  (11,2), (15,2), (16,2), (12,3), (13,3), (11,4), (12,4), (13,4), (6,6), (5,6),(6,6),(15,5);  Aug.  2026 (4,9), (5,6), (6,6),  (13,5), (8,7),(10,5),(11,4),(11,5),(12,3),(13,5),(16,3).  [Yu26]
+
+<LI> <span style="display: inline-block; width: 20px; height: 20px; background-color:  #FF9933; margin: 0 5px;">&nbsp;&#9900;&nbsp;</span>
+  Rishabh Rajiv, saffron: Dec. 3, 2026 (15,3), (16,3), (15,5), (11,6); Oct. 30, 2026  (8,10), (10,4), (12,10), (14,3), (14,8), (15,10), (16,5); Sept.  2026 (5,6), (5,7), (7,3), (8,6), (8,7), (8,8), (8,9), (9,6), (9,8), (9,9), (10,6), (10, 7), (10,8), (11,5), (11,7), (11,8),  (12,5), (12,7), (12,8), (13,4), (13,5), (13,6), (13,7), (13,8),  (14,4),  (15,4),  (15, 6), (15,7), (16,6), (16,2), (6,3), (5,4), (6,4), (20,4), (8,5), (13,5), (14,5), (7,7), (8,7), (9,7), (10,7), (11,7),(12,7), (6,8), (8,8), (9,8), (7,9),(6,10), (10,5), (11,5), (12,5);  August 24, 2026  (6,5), (6,8), (6,10), (7,7), (7,8), (8,7), (8,8), (10,5), (10,7), (12,7), (13,5), (14,3); July 4, 2026 (14,3). [Ra26]
+ 
+<LI> <span style="display: inline-block; width: 20px; height: 20px; background-color: #C5AEB1; margin: 0 5px;">&nbsp;&#9900;&nbsp;</span>
+Katsutoshi Hashimoto, burnished lilac, December 2, 2026 (16,5). [Ha26]
+
+<LI> <span style="display: inline-block; width: 20px; height: 20px; background-color: #00FFFF ; margin: 0 5px;">&nbsp;&#9900;&nbsp;</span> 
+      Francesc Comellas,  cyan: Dec. 1, 2026 (11,4) ;Nov. 2026 (10,4), (9,4), (11,4), (13,3), (14,3);  Oct. 2026  (4,6),  (13,4), (14,3), (14,4), (15,4);   Sept.  24, 2026, (8,6);  April 2026, (6,7).
+
+<LI> <span style="display: inline-block; width: 20px; height: 20px; background-color: #F7E7C4 ; margin: 0 5px;">&nbsp;&#9900;&nbsp;</span> 
+Michel de Messieres,  soft vanilla: November 27, 2026 (5,3); October 20, 2026  (13,3); October 3-6, 2026 (5,7), (6,3), (7,4), (13,3), (14,3), (14,4). October 3-6, 2026 (5,7), (6,3), (7,4), (13,3), (14,3), (14,4). [deM26]
+
+<LI> <span style="display: inline-block; width: 20px; height: 20px; background-color: #9FB2D0; margin: 0 5px;">&nbsp;&#9900;&nbsp;</span>
+      Sami Badaoui, dusty blue: November 26 (14,5), (15,5); October 22 (14,5), (15,5);  August 19, 2026 (15,5): August 16, 2026 (14,5). 
+     
+<LI> <span style="display: inline-block; width: 20px; height: 20px; background-color:  #C7DACD; margin: 0 5px;">&nbsp;&#9900;&nbsp;</span>
+  Ryosuke Mizuno, sage teal: Nov. 2026  (3,7), (5,5), (6,3), (13,5);  September 25, 2026 (12,4), (14,5), (15,3) (15,5), (16,3) ; July 25, 2026 (12,5), (16,5). [Mi26]
+
+<LI> <span style="display: inline-block; width: 20px; height: 20px; background-color: #DCCAC9; margin: 0 5px;">&nbsp;&#9900;&nbsp;</span>
+  Samir Taghiyev, rose gray:  November 10 2026  (12,7),(16,10).   [Ta26]
+ 
+<LI> <span style="display: inline-block; width: 20px; height: 20px; background-color: #7FC9D8; margin: 0 5px;">&nbsp;&#9900;&nbsp;</span>
+      Nishant Bhakar, deep aqua:  October 26, 2026 (8,7), (8,8), (8,9), (9,7), (10,7), (10,8), (10,9), (11,4), (11,7), (12,4), (12,9), (13,4), (14,4) ;October 2026 (3,7), (4,4), (4,6), (4,9), (4,10), (5,6), (5,7), (5,8), (5,9), (5,10), (6,8), (6,10), (7,6), (7,8), (7,9), (7,10), (8,10), (9,5),  (9,8), (9,9), (9,10), (10,10),  (11,8), (11,9), (11,10), (12,7), (12,8), (12,10), (13,7), (13,8), (13,9), (13,10), (14,8), (14,9), (14,10), (15,7), (15,8), (15,9), (15,10), (16,7), (16,8), (16,9), (16,10); October 9, 2026  (3,7), (4,6) ;August 27, 2026 (4,4). [Bh26]
+
+<LI> <span style="display: inline-block; width: 20px; height: 20px; background-color: #CECC5E; margin: 0 5px;">&nbsp;&#9900;&nbsp;</span>
+    Mike McCormick ??, mustard:  October 20, 2026 (13,6), (15,3), (15,4), (15,6) . 
+
+<LI> <span style="display: inline-block; width: 20px; height: 20px; background-color: #D3D3D3; margin: 0 5px;">&nbsp;&#9900;&nbsp;</span>
+     ?? ??, lightgray:  October 19, 2026 (14,3). 
+
+<LI> <span style="display: inline-block; width: 20px; height: 20px; background-color: #C9BDCA ; margin: 0 5px;">&nbsp;&#9900;&nbsp;</span> 
+Chenxudong,  muted lavender:  September 28, 2026 (9,10), (11,8), (13,8), (15,8), (13,9).
+      
+<LI> <span style="display: inline-block; width: 20px; height: 20px; background-color: #fed600; margin: 0 5px;">&nbsp;&#9900;&nbsp;</span>
+James Amarel, Nathan DeBardeleben, Michael Grosskopf, Vanessa Job, Earl Lawrence, Laura Monroe, Rahul Somasundaram;   golden noon: Sept. 18, 2026  (12,4), (16,4).
+
+<LI> <span style="display: inline-block; width: 20px; height: 20px; background-color: #D8C9A8; margin: 0 5px;">&nbsp;&#9900;&nbsp;</span>
+      Rithwik Gupta, light camel: September 8,  2026 (5,5), (6,6), (6,7).
+
+<LI> <span style="display: inline-block; width: 20px; height: 20px; background-color: #CDCDCD; margin: 0 5px;">&nbsp;&#9900;&nbsp;</span>
+      Petrit Isufi, light grey:  August 13-27, 2026 (5,6), (6,6), (12,4), (15,4), (16,4), (11,4), (13,4), (14,4), (12,4), (15,2), (15,3). 
+  
+<LI> <span style="display: inline-block; width: 20px; height: 20px; background-color: #B5F3FF; margin: 0 5px;">&nbsp;&#9900;&nbsp;</span>
+      Gavin Uberti, light cyan: August 21, 2026 (4,4). 
+
+<LI> <span style="display: inline-block; width: 20px; height: 20px; background-color: #4AD8F6; margin: 0 5px;">&nbsp;&#9900;&nbsp;</span>
+      Mark Marosi, cyan blue: August 18, 2026:  (14,3) (9,5),(11,5),(13,5),(14,5).
+
+<LI> <span style="display: inline-block; width: 20px; height: 20px; background-color:  #E7ECEC; margin: 0 5px;">&nbsp;&#9900;&nbsp;</span>
+  Jitendra Prajapati, light cloud: August 9, 2026 (4,6).
+
+<LI> <span style="display: inline-block; width: 20px; height: 20px; background-color:  #C0CCFD; margin: 0 5px;">&nbsp;&#9900;&nbsp;</span>
+  Niklas Wupperfeld, lilac blue: August 6, 2026 (11,5), (13,5), (14,5),(15,5)
+
+<LI> <span style="display: inline-block; width: 20px; height: 20px; background-color:  #ff8899; margin: 0 5px;">&nbsp;&#9900;&nbsp;</span>
+   Marston Conder, salmon: January 18, 2026 (5,5).
+
+<LI> <span style="display: inline-block; width: 20px; height: 20px; background-color: #00FFFF ; margin: 0 5px;">&nbsp;&#9900;&nbsp;</span> 
+      Francesc Comellas,  cyan:   Jan-June 2024,  (3,5), (6,8), (7,6), (7,7), (8,5), (9,4), (10,4), (10,5), (11,5), (12,5), (13,5), (14,5), (15,5). See [Co25, Co26, Co26b]. By clicking on entry (8,3) = 253, you can find a zip file containing the programs used to obtain these results. The C program is the same as the one that found this particular entry in 1994, with minor output modifications. 
+
+<LI> <span style="display: inline-block; width: 20px; height: 20px; background-color: #CFDFEF; margin: 0 5px;">&nbsp;&#9900;&nbsp;</span> 
+      Vlad Pelekhaty, cloud: August 6, 2021 (13,3). Modification of the entry described in [Go06] by adding new vertices.
+      
+<LI> <span style="display: inline-block; width: 20px; height: 20px; background-color: #CEFF00; margin: 0 5px;">&nbsp;&#9900;&nbsp;</span> 
+      Jianxiang Chen, chartreuse, 2018-10-16 (3,8).
+      
+<LI> <span style="display: inline-block; width: 20px; height: 20px; background-color: #D0C792; margin: 0 5px;">&nbsp;&#9900;&nbsp;</span>
+      Marcel Abas, silver gold: 2017 (16,2). Cayley graph. See [Ab17].
+     
+<LI> <span style="display: inline-block; width: 20px; height: 20px; background-color: #CDCDCD; margin: 0 5px;">&nbsp;&#9900;&nbsp;</span>
+      Eduardo Canale, light grey: August 22, 2012 (15,2). 
+     
+<LI> <span style="display: inline-block; width: 20px; height: 20px; background-color: #F0C0FD; margin: 0 5px;">&nbsp;&#9900;&nbsp;</span>
+      Alexis Rodriguez/Eduardo Canale, soft orchid: June 30, 2012 (9,5); August 20, 2012 (6,9); November 16, 2012 (9,8). See [Ro13].
+
+ <LI> <span style="display: inline-block; width: 20px; height: 20px; background-color: #FFFF8F ; margin: 0 5px;">&nbsp;&#9900;&nbsp;</span>    
+ Geoffrey Exoo, canary yellow: May 21, 2010 (5,4); May 19, 2010 (4,4),(6,3); January 28, 2008 (3,7), (3,9); May 13, 2006 (11,2); November 1, 2005 (7,3);  <A href="https://isu.indstate.edu/~gexoo/DD/index.html"> G.E. link </A> [Ex01]
+
+
+<LI> <span style="display: inline-block; width: 20px; height: 20px; background-color: #00FF00; margin: 0 5px;">&nbsp;&#9900;&nbsp;</span> 
+   Jos&eacute; G&oacute;mez, lime: September 10, 2006; (12,3),(14,3) [Go06]
+  
+  
+<LI> <span style="display: inline-block; width: 20px; height: 20px; background-color: #40E0D0; margin: 0 5px;">&nbsp;&#9900;&nbsp;</span> 
+   Jos&eacute; G&oacute;mez, turquoise: June 2005; (8,6),(10,6) [Go05]
+
+  
+ <LI> <span style="display: inline-block; width: 20px; height: 20px; background-color:  #ff8899; margin: 0 5px;">&nbsp;&#9900;&nbsp;</span>
+   Marston Conder, salmon: August 17, 2006 (3,10) [Co06,CoMa13].
+  
+   <LI>  <span style="display: inline-block; width: 20px; height: 20px; background-color: #FFCC80; margin: 0 5px;">&nbsp;&#9900;&nbsp;</span>
+     Eyal Loz, orange: August and November 2006: (5,5), (6,4), (6,5), (8,4) and most values for degrees 4-16 and diameters 7-10. 
+See [Lo06, LoSi08].
+
+ 
+  <LI> <span style="display: inline-block; width: 20px; height: 20px; background-color: #00CC99; margin: 0 5px;">&nbsp;&#9900;&nbsp;</span>
+  Guillermo Pineda-Villavicencio, Jos&eacute; G&oacute;mez, Mirka Miller, Hebert P&eacute;rez-Ros&eacute;s, green:  
+  July 27, 2006 (5,6), (6,6),  (9,6),  (12,6), (14,6) [PiGoMiPe09].
+ 
+  <LI> <span style="display: inline-block; width: 20px; height: 20px; background-color: #FFFF8F ; margin: 0 5px;">&nbsp;&#9900;&nbsp;</span>    
+  Geoffrey Exoo, canary yellow:   May 22, 1998 (3,7), (3,8), (4,4), (5,3), (5,5), (6,3), (6,4), (7,3), (16,2). 
+  <A 
+  href="https://web.archive.org/web/19980717033033/http://maite71.upc.es/grup_de_grafs/table_g.html" target="_blank"> (table as in July 1998)</A>, from archive.org. Published [Ex01].
+
+ <LI> <span style="display: inline-block; width: 20px; height: 20px; background-color: #ff99ff   ; margin: 0 5px;">&nbsp;&#9900;&nbsp;</span> 
+ Brendan D. McKay, Mirka Miller, J. &Scaron;ir&aacute;&ncaron;; pink: Mar 12, 1997 (13,2)   [McMiSi98]. 
+
+ <LI> <span style="display: inline-block; width: 20px; height: 20px; background-color:  #89CFF0   ; margin: 0 5px;">&nbsp;&#9900;&nbsp;</span>
+ Michael Sampels;  light blue:  July 29, 1997   (7,4), (8,3) [Sa97,Sa98].
+
+ <LI> <span style="display: inline-block; width: 20px; height: 20px; background-color: #C0ECFD  ; margin: 0 5px;">&nbsp;&#9900;&nbsp;</span>
+    Francesc Comellas, Margarida Mitjana:  celeste 1994 (8,3).
+
+ <LI> <span style="display: inline-block; width: 20px; height: 20px; background-color:  #95B0EC   ; margin: 0 5px;">&nbsp;&#9900;&nbsp;</span>  
+    Michael J. Dinneen, Paul R. Hafner; dark cyan:  (7,5), see [DiHa94].
+    
+ <LI> <span style="display: inline-block; width: 20px; height: 20px; background-color: #7FFFD4 ; margin: 0 5px;">&nbsp;&#9900;&nbsp;</span>
+    Francesc Comellas, Jos&eacute; G&oacute;mez;  aquamarine 1992 (4,6) [CoGo92].
+
+ <LI> <span style="display: inline-block; width: 20px; height: 20px; background-color: #D4AC0D; margin: 0 5px;">&nbsp;&#9900;&nbsp;</span>
+    James Allwright;  gold 1992 (4,6) [Al92].
+    
+<LI> <span style="display: inline-block; width: 20px; height: 20px; background-color: #A3E4D7; margin: 0 5px;">&nbsp;&#9900;&nbsp;</span>
+    Jos&eacute; G&oacute;mez,  Miquel &Agrave;ngel Fiol and Oriol Serra;  olive medium 1989  (14,7), (16,7) [GoFiSe93].   
+ 
+ <LI> <span style="display: inline-block; width: 20px; height: 20px; background-color: #D4EFDF ; margin: 0 5px;">&nbsp;&#9900;&nbsp;</span>
+    Jos&eacute; G&oacute;mez,  Miquel &Agrave;ngel  Fiol;  olive light 1985  (11,4), (13,4), (14,4), (15,4), (16,4) [GoFi85].
+
+ <LI> <span style="display: inline-block; width: 20px; height: 20px; background-color: #FFFFFF ; margin: 0 5px;">&nbsp;&#9900;&nbsp;</span>
+    Charles Delorme, G. Farhi; white 1982,  1984  (8,2), (9,2), (9.3), (10,2), (10,3), (11,3), (12,2), (12,4), (14,2), 
+    (14,2), (15,3), (16,3), (16,5)  [DeFa84, De85].
+
+ <LI> <span style="display: inline-block; width: 20px; height: 20px; background-color: #D7BDE2  ; margin: 0 5px;">&nbsp;&#9900;&nbsp;</span>
+    Christoph von Conta, Ignacio Alegre,  Miquel &Agrave;ngel Fiol, Jos&eacute; Lu&iacute;s Andr&eacute;s Yebra; light plum, 1982-1986  (3,4), (3,5) published [vonCo83, AlFiYe86].
+
+ </UL>
+
+<BR>
+
+<p  style="background-color: LemonChiffon ; font-size: large; display: inline-block;">
+ View the June 2025 version of this table, from before AI use became widespread, <A 
+href="https://web.mat.upc.edu/francesc.comellas/old-files/delta-d/taula_delta_d.html" target="_blank"> by clicking here.</A> 
+</p>
+<DT>View <A 
+  href="http://web.archive.org/web/*/http://maite71.upc.es/grup_de_grafs/table_g.html" target="_blank"> snapshots
+  of this table</A> at different moments after 1995 thanks to the internet archive project.</DT>
+<DT> Slides of my talk on the history of the degree-diameter problem for undirected graphs: <A 
+  href="https://web.mat.upc.edu/francesc.comellas/delta-d/papers/MM2024-60years.pdf" target="_blank"> <I>Revisiting the Degree-Diameter Problem: A Six-Decade Perspective</I>
+  </A></DT>
+
+
+<BR>
+
+<DT>Please, send new results to: 
+<FONT size=+1><TT>francesc.comellas@upc.edu</TT> </FONT>(<A 
+  href="https://web.mat.upc.edu/francesc.comellas/">
+     Francesc Comellas</A>, who maintains this WWW  table). <BR>
+<DT>See also the <A 
+href=" http://combinatoricswiki.org/wiki/The_Degree_Diameter_Problem_for_General_Graphs" target="_blank">Combinatorics 
+Wiki web site </A> </DT>
+
+<BR>
+
+
+<HR SIZE=4>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+
+<!-- https://www.siam.org/Portals/0/Journal%20PDFs/serials.pdf  -->
+
+<P><B><FONT size=+1>&emsp;  References </FONT></B> </P>
+<UL>
+
+
+  <LI><b>[Ab17]</b> M. Abas. 
+  Large networks of diameter two based on Cayley graphs.  
+  CSOC 2017: Cybernetics and Mathematics Applications in Intelligent Systems pp 225–233.
+  <a href="https://link.springer.com/chapter/10.1007/978-3-319-57264-2_23" target="_blank"> DOI 10.1007/978-3-319-57264-2 </a> 
+
+ <LI> <b>[AlFiYe86]</b> I. Alegre, M.A. Fiol and , J.L.A Yebra.  
+  Some large graphs with given degree and diameter.
+    <A href="https://doi.org/10.1002/jgt.3190100211" target="_blank"><i>J. Graph Theory</I>,<B>10</B> (1986), pp.219-224.</A> 
+
+   <LI> <b>[Al82]</b> J. Allwright.  
+    New (&Delta;, D) graphs discovered by heuristic search.
+    <A href="https://www.sciencedirect.com/science/article/pii/0166218X9290120Y?via%3Dihub" target="_blank"><I> Discrete Appl. Math. </I>, <B> 37/38</b> (1992), pp. 3-8.</A>
+  
+  <LI> <b>[Bh26]</b> N. Bhakar.  Degree-Diameter Graphs (2026).<A 
+  href="https://github.com/f4t4nt/degree-diameter-graphs" target="_blank">  github.com/f4t4nt/degree-diameter-graphs</A>
+ 
+  <LI> <b>[BeDeQu92]</b> J.-C. Bermond, C. Delorme and J.J. Quisquater. 
+  Table of large  (&Delta;,D)-graphs. 
+  <A 
+  href="https://www.sciencedirect.com/science/article/pii/0166218X9290160C" target="_blank"><I> Discrete Appl. Math.</I>, 
+  <B>37/38</B> (1992), 575-577. </A>
+ 
+  <LI> <b>[Bi74]</b> N. Biggs; 
+  <I>Algebraic Graph Theory</I>, Cambridge Math. Library ISBN 
+  0-521-45897-8 pbk, (1974, 1993 2nd edition). 
+ 
+   <LI> <b>[Co25]</b> F. Comellas.  New results on the degree-diameter problem for undirected graphs. 	Electron. J. Graph Theory Appl. </em> <b>13 (1)</b> (2025), 211-215. <A href="https://doi.org/10.5614/ejgta.2025.13.1.14">  doi:10.5614/ejgta.2025.13.1.14</a>.
+
+<LI> <b>[Co26]</b> F. Comellas.  Table of large graphs with given degree and diameter. arXiv:2406.18994 [math.CO]. <A 
+  href="https://doi.org/10.48550/arXiv.2406.18994" target="_blank">  doi: 10.48550/arXiv.2406.18994v2</A>
+
+  <LI> <b>[Co26b]</b> F. Comellas.  Table of Large Degree/Diameter Graphs, Mendeley Data, V11 (2026), <A 
+  href="https://data.mendeley.com/datasets/d75dzbjd4k/" target="_blank">  doi: 10.17632/d75dzbjd4k</A>
+ 
+    <LI> <b>[CoGo92]</b> F. Comellas, J. G&oacute;mez, New large graphs 
+  with given degree and diameter.  <I>Graph Theory, Combinatorics and 
+  Algorithms, vol 1</I>, Yousef Alavi and Allen Schwenk (Eds.), John Wiley &amp; 
+  Sons, Inc.; New York (1995) pp. 221-233. ISBN 0-471-30437-9. Proc. of the 
+  Seventh Quadrennial International Conference on the Theory and Applications of 
+  Graphs, Kalamazoo, MI, USA, June 1992<A 
+  href="https://mat-web.upc.edu/people/francesc.comellas/old-files//nlarge/CoGo95-7Kal.pdf" target="_blank"> (link to the offprint)</A>. <A 
+  href="https://doi.org/10.48550/arXiv.math/9411218" target="_blank"> DOI:10.48550/arXiv.math/9411218</A>. 
+ 
+ 
+  <LI> <b>[Co06]</b> Marston Conder   <m.conder@auckland.ac.nz>  
+   <A 
+  href="http://www.math.auckland.ac.nz/~conder/symmcubic2048list.txt" target="_blank"> Cubic symmetric graphs on up to 2048 vertices </A>
+
+ <LI> <b>[Co19]</b> Marston Conder   <m.conder@auckland.ac.nz>  
+  <A  href=" http://combinatoricswiki.org/wiki/Description_of_optimal_Cayley_graphs_found_by_Marston_Conder#Diameter_3_.28Moore_bound_.3D_302.29" target="_blank"> Optimal Cayley graphs found by Marston Conder</A>
+
+ <LI> <b>[CoMa13]</b> M. Conder, J. Ma. Arc-transitive abelian regular covers of cubic graphs. <A 
+  href="http://dx.doi.org/10.1016/j.jalgebra.2013.02.035" target="_blank"> <i> J. Algebra, </i> 387 (2013) 215-242.</A>
+  
+  <LI> <b>[vonCo83]</b> C. von Conta.  Torus and other networks as communication  networks with up to some hundred points. <A 
+  href=" https://ieeexplore.ieee.org/document/1676297" target="_blank">
+   <i>IEEE Trans Comp</I>,<B>c-32</B> (1983), pp. 657-666.</A> 
+ 
+<LI> <b>[De85]</b> C. Delorme. 
+    Grands graphes de degr&eacute; et diam&egrave;tre donn&eacute;s.
+    <A 
+  href="https://www.sciencedirect.com/science/article/pii/S0195669885800433" target="_blank"><em>European J. Combin.</em> <b>6</b> (1985), pp. 291-302. </A>
+  
+ <LI>  <b>[De85b]</b> C. Delorme.  
+  Large bipartite graphs with given degree and diameter. 
+  <A 
+  href="https://doi.org/10.1002/jgt.3190090304" target="_blank"><i> J. Graph Theory,</i> 9 (1985) 325–334. </A>
+  
+ <LI> <b>[DeFa84]</b> C. Delorme, G. Farhi. Large graphs with given degree and diameter.   <A 
+  href="https://ieeexplore.ieee.org/document/1676504" target="_blank"> <em>IEEE Trans, Comput.</em> <b>c-33</b> (1984), pp. 857-860.</A>
+
+ <LI> <b>[deM26]</b>  M. de Messieres,  Large graphs for the degree--diameter problem: n(5,7) &#x2265;  5894, n(6,3) &#x2265; 120, n(7,4) &#x2265; 684,   n(7,5) &#x2265; 2758, n(13,3) &#x2265; 952, n(14,3) &#x2265; 1094, n(14,4) &#x2265; 8303.  <A HREF= " https://doi.org/10.5281/zenodo.23511264" target="_blank"> https://doi.org/10.5281/zenodo.23511264 </A>;  Large graphs for the degree--diameter problem: n(5,7) &#x2265;  5894, n(6,3) &#x2265; 120,  n(7,4) &#x2265; 684,   n(7,5) &#x2265; 2758,  n(13,3) &#x2265; 868, n(14,3) &#x2265; 1094, n(14,4) &#x2265; 8303.  <A HREF= "https://doi.org/10.5281/zenodo.23176213" target="_blank">https://doi.org/10.5281/zenodo.23176213 </A>,  October 2026;  A 5-regular graph of diameter 3 on 76 vertices with automorphism group S5: n(5,3) &#x2265; 76. <A HREF= "https://doi.org/10.5281/zenodo.24591010" target="_blank">https://doi.org/10.5281/zenodo.24591010 </A>,  November 2026
+
+ <LI> <b>[DiHa94]</b> M.J. Dinneen &amp; P. Hafner. New results for the 
+  degree/diameter problem.<A 
+  href="https://doi.org/10.1002/net.3230240702" target="_blank"> <I>Networks</I>, <B>24</B> (1994) 359-367. </A>     <A 
+  href="https://arxiv.org/pdf/math/9504214.pdf" target="_blank"> (arXiv preprint) </A>
+
+ <LI> <b>[Ex01]</b> G. Exoo. A family of 
+  graphs and the degree/diameter problem.&nbsp; <A href="https://doi.org/10.1002/jgt.1007" target="_blank">   <I>J. Graph Theory</I><B> 37</B> 
+  (2001), 118-124.</A>  <A href="https://isu.indstate.edu/~gexoo/DD/index.html" target="_blank"> Link to graph data </A>
+  <!-- Communicated May, 19-22,&nbsp; July, 1 1998 -->
+   
+  <LI> <b>[GoFi85]</b> J. G&oacute;mez, M.A. Fiol. Dense compound graphs,
+  <A 
+  href="https://web.mat.upc.edu/francesc.comellas/old-files/delta-d/papers/GoFi85-Ars_Comb_20A_211-237.pdf" target="_blank"> <em>Ars Combinatoria</em>, <b> 20-A </b> (1985), pp. 211-237. </A>
+  
+ <LI> <b>[GoFiSe93]</b> J. G&oacute;mez, M.A. Fiol and O. Serra, 
+     On large  (&Delta;, D) graphs,
+   <A 
+  href="https://doi.org/10.1016/0012-365X(93)90368-4" target="_blank"><em>Discrete Mathematics</em>, <b>114</b> (1993), pp. 235. </A>
+    
+    <LI><b>[Go05]</b> J. G&oacute;mez. 
+    On large (&Delta;,6)-graphs. <A 
+  href="https://doi.org/10.1002/net.20075" target="_blank"> <em>Networks</em> <b>46</b> (2005), pp. 82-87.</A>
+   
+  
+    <LI> <b>[Go06]</b> J. G&oacute;mez. 
+    Some new large (&Delta;,3) graphs.
+    <A 
+  href="https://doi.org/10.1002/net.20254" target="_blank"> <em>Networks</em> <b>53</b> (2009), pp. 1-5.</A>
+ 
+   <!--
+   <LI> <b>[Gu00]</b>    X. Guarch (supervisor: F. Comellas), Contruction of dense interconnection 
+  networks and cages using simulated annealing, <A 
+  href="https://mat-web.upc.edu/people/francesc.comellas/old-files/algevol-pdf/XGuarch-PFC.pdf" target="_blank">PFC </A>(equiv. 
+  Master Thesis), ETSETB, Universitat Politecnica de Catalunya, January 12, 2000 
+  (in Catalan). -->
+ <!-- Jean-Jacques Quisquater.  Communicated the same value February 27, 1998, but no details were given). -->
+ 
+  <LI> <b>[Ha94]</b> <A href="http://www.math.auckland.ac.nz/~hafner/" target="_blank">P.R. Hafner</A> (<A 
+  href="mailto:hafner@math.auckland.ac.nz" target="_blank">hafner@math.auckland.ac.nz</A> ); <A 
+  href="https://web.archive.org/web/20260317181855/https://www.cs.auckland.ac.nz/research/groups/CDMTCS/researchreports/004cayley.pdf" target="_blank">Large 
+  Cayley graphs and digraphs with small degree and diameter. </A>Report 
+  CDMTCS-005, June 1995. Wieb Bosma and Alf van der Poorten (eds) Computational 
+  Algebra and Number Theory Mathematics and Its Applications 325; Kluwer 
+  Academic Publishers Dordrecht/Boston/London (1995), pp. 291--302; ISBN 
+  0-7923-3501-5 
+  
+  
+    <LI> <b>[Ha26]</b> K. Hashimoto. 
+Generalized Route-Chart Lifts, Algebraic Universality Obstructions, and Infinite Families for the Degree-Diameter Problem.  <A HREF= " https://doi.org/10.5281/zenodo.24732729" target="_blank"> https://doi.org/10.5281/zenodo.24732729 </A>. Zenodo, December 2026.
+<A   href="https://github.com/ramuza0113-sketch/route-chart-ddp-lean4" target="_blank">  github.com/ramuza0113-sketch/route-chart-ddp-lean4</A>; <A HREF= "  https://doi.org/10.5281/zenodo.24732795" target="_blank"> https://doi.org/10.5281/zenodo.24732795 </A>. Zenodo, December 2026.
+ 
+
+    <LI> <b>[HoSi60]</b> 
+    A. J. Hoffman, R. R. Singleton. On Moore graphs with diameters two and three.
+     <A 
+  href="https://people.orie.cornell.edu/dpw/orie6334/HoffmanS60.pdf" target="_blank"><em>I.B.M. Jour.</em> <b>4</b> (1960), pp. 497-504.</A>
+
+  <LI> <b>[Lo06]</b> Eyal Loz <a href="http://hdl.handle.net/2292/52008" target="_blank">PhD Thesis</a>. Communicated July & August 2006. See  <a href="https://web.archive.org/web/20091014041644/http://www.eyal.com.au/wiki/The_Degree/Diameter_Problem" target="_blank"> http://www.eyal.com.au/wiki/The_Degree/Diameter_Problem </a> More details in <b>[LoSi08]</b>.
+   
+ <LI> <b>[LoSi08]</b> E. Loz, J. &Scaron;ir&aacute;&ncaron;.   
+  New record graphs in the degree-diameter problem.
+  <a href="https://ajc.maths.uq.edu.au/pdf/41/ajc_v41_p063.pdf" target="_blank"><em>Australas. J. Combin. 41 (2008), 63–80.</em></a>
+
+  <LI><b>[McMiSi98]</b> B.D. McKay, M. Miller, J. &Scaron;ir&aacute;&ncaron;.
+  <!-- href="https://web.archive.org/web/20141025101647/http://cs.anu.edu.au/people/bdm/papers/siran.dvi -->
+  A note on large graphs of diameter two and given maximum degree. 
+  <A 
+  href="https://www.sciencedirect.com/science/article/pii/S0095895698918287/pdfft?isDTMRedir=true&download=true" target="_blank"><I> J. Combin. Theory Ser. B </I><B>74</B> (1998) 
+  110-118.</A>
+ 
+ <LI> <b>[MiSi13]</b> M. Miller, J. &Scaron;ir&aacute;&ncaron;. 
+     Moore graphs and beyond: A survey of the degree/diameter problem. 
+   <a href="https://www.combinatorics.org/ojs/index.php/eljc/article/view/DS14/pdf" target="_blank"><em> Electron. J. Combin.</em> DS14 (2nd. edition. May 2013) 92 pp. </a> 
+ 
+<LI> <b>[Mi26]</b> R. Mizuno, New lower bounds for the degree/diameter problem via interaction with a browser-accessible LLM. arXiv:2606.15860 [math.GM]. <A  href="https://doi.org/10.48550/arXiv.2606.15860" target="_blank">  doi: 10.48550/arXiv.2606.15860v1</A>. Degree/diameter graph constructions. <A href="https://github.com/rmizuno42/ddp" target="_blank">  https://github.com/rmizuno42/ddp</A>
+
+<LI> <b>[Mo06]</b> S. G. Molodtsov. 
+    Largest graphs of diameter 2 and maximum degree 6. 
+    <A 
+  href="https://link.springer.com/chapter/10.1007/11889342_54" target="_blank"><em>LNCS 4123 (2006) 853-857. </em></A>
+
+<LI> <b>[PiGoMiPe09]</b> G. Pineda-Villavicencio, J. G&oacute;mez, M. Miller, H. P&eacute;rez-Ros&eacute;s. 
+ New largest known graphs of diameter 6. 
+  <A HREF= "https://onlinelibrary.wiley.com/doi/abs/10.1002/net.20269" target="_blank"><i>Networks</i> 53 (2009) 315-328.</A>
+ 
+ <LI> <b>[Ra26d]</b> R. Rajiv, Four new largest known graphs of diameter three, Zenodo, July 3, 2026, <A HREF= "https://doi.org/10.5281/zenodo.21180071" target="_blank"> doi:10.5281/zenodo.21180071 </A>;  Improved lower bounds for the degree-diameter problem from metacyclic groups, coset graphs and affine lifts, Zenodo, August 24, 2026, <A HREF= "https://doi.org/10.5281/zenodo.22073603" target="_blank"> doi:10.5281/zenodo.22073603</A>; Large graphs of diameter five from a duality of order four of the split Cayley  hexagon H(9), Zenodo, September 23, 2026, <A HREF= "https://doi.org/10.5281/zenodo.22907863" target="_blank"> doi:10.5281/zenodo.22907863 </A>;  New lower bounds for the degree-diameter problem from Cayley graphs, orbit graphs and lifts, <A HREF= "https://doi.org/10.5281/zenodo.22928337" target="_blank"> doi:10.5281/zenodo.22928337 </A>. New lower bounds for the degree-diameter problem from generalized quadrangles and hexagons,  <A HREF= "https://doi.org/10.5281/zenodo.23052995" target="_blank"> doi:10.5281/zenodo.23052995 </A>. Partial folds of the split Cayley hexagon H(9) and large graphs of diameter five <A HREF= "https://doi.org/10.5281/zenodo.23056128" target="_blank"> doi:10.5281/zenodo.23056128 </A>. New lower bounds for the degree-diameter problem from Cayley graphs of metacyclic groups, orbit graphs and clique substitution,  <A HREF= "https://doi.org/10.5281/zenodo.23057003" target="_blank"> doi:10.5281/zenodo.23057003 </A>. Zenodo, September 30, 2026;   New lower bounds for the degree-diameter problem from Cayley graphs of metacyclic groups, slack filling and chart lifts,
+ <A HREF= "https://doi.org/10.5281/zenodo.23788455" target="_blank"> doi:10.5281/zenodo.23788455 </A>. Zenodo, October 30, 2026;    Four new lower bounds for the degree-diameter problem from chart lifts and an extension of the split Cayley hexagon H(9),
+ <A HREF= "https://doi.org/10.5281/zenodo.24762305" target="_blank"> doi:10.5281/zenodo.24762305 </A>. Zenodo, December 2, 2026.
+
+ <LI><b>[Ro13]</b> A.  Rodr&iacute;guez de los Santos (2013). 
+    <a href="https://www.colibri.udelar.edu.uy/jspui/bitstream/20.500.12008/24170/1/Rod13.pdf" target="_blank"> B&uacute;squedas masivas de grafos de gran orden con grado y di&aacute;metro acotados.</a> Tesis de maestr&iacute;a. Universidad de la Rep&uacute;blica (Uruguay). Facultad de Ingenier&iacute;a.
+  
+<LI><b>[Sa97]</b> M. Sampels. Large networks with small diameter. 
+  Proceedings of the 23rd International Workshop on Graph-Theoretic Concepts in Computer Science  (WG '97), 
+  <A  href="https://link.springer.com/content/pdf/10.1007/BFb0024505?pdf=chapter%20toc" target="_blank"> <em>LNCS 1335, pp. 288-302. Springer-Verlag, 1997</em>.</A>  
+  
+ <LI><b>[Ta26]</b> S. Taghiyev.  Two new largest known graphs for the degree-diameter problem: (12,7) and (16,10).  <A HREF= "https://doi.org/10.5281/zenodo.24118124" target="_blank"> https://doi.org/10.5281/zenodo.24118124 </A>. Zenodo, November 30, 2026. 
+  
+<LI> <b>[Yu26]</b>  D. Yugeswardeenoo. 
+Large graphs of given maximum degree and diameter (Degree-Diameter Problem): 34 const..<A HREF= "https://doi.org/10.5281/zenodo.23624117" target="_blank">doi 10.5281/zenodo.23624117 </A>; ...: 5 const. <A HREF= "https://zenodo.org/records/23749115" target="_blank">https://doi.org/10.5281/zenodo.23749115 </A>;  ....: 8 const.. <A HREF= "https://zenodo.org/records/23837962" target="_blank">https://doi.org/10.5281/zenodo.23837962 </A> October 2026;  ...: 8 const., 3 Nov. 2026.<A  href="https://zenodo.org/records/23936153" target="_blank"> https://doi.org/10.5281/zenodo.23936153 </A>...: 11 const., 8 Nov. 2026.<A  href="https://zenodo.org/records/24064364" target="_blank"> https://doi.org/10.5281/zenodo.24064364</A>...: 11 const., 11 Nov. 2026.<A  href="https://zenodo.org/records/24150407" target="_blank"> https://doi.org/10.5281/zenodo.24150407</A>..: 4 const., 20 Nov. 2026.<A  href="https://zenodo.org/records/24400414" target="_blank"> https://doi.org/10.5281/zenodo.24400414</A>...: 8 const., 23 Nov. 2026.<A  href="https://zenodo.org/records/24478282" target="_blank"> https://doi.org/10.5281/zenodo.24478282</A>; ...: 6 const., 27 Nov. 2026.<A  href="https://zenodo.org/records/24593415" target="_blank"> https://doi.org/10.5281/zenodo.24593415</A>;
+; ...: 6 const., 3 Dec. 2026.<A  href="https://zenodo.org/records//24787217" target="_blank"> https://doi.org/10.5281/zenodo./24787217</A>
+
+</UL>
+
+  <!--
+  <LI><b>[Sa98 ]</b> Michael Sampels. 
+  Algebraische Konstruktion effizienter Verbindungsnetzwerke. PhD thesis at the University of Oldenburg. Logos-Verlag 
+  Berlin, 1998. ISBN 3-89722-051-2. 
+  -->
+  <!-- 
+ <LI><b>[Wo96]</b> O. Wohlmuth. <A href="http://www.ti6.tu-harburg.de/~ti6ow/paper1.html" target="_blank">A 
+  New Dense Group Graph Discoverd by an Evolutionary Approach</A> . Paralleles 
+  und Verteiltes Rechnen Beitraege zum 4. Workshop ueber Wissenschaftlichen 
+  Rechnen, p. 21-27, Shaker Verlag 1996. ISBN 3-8265-1826-8. 
+  <A 
+  href="https://web.archive.org/web/19970707131529/ftp://ftp.ti6.tu-harburg.de/pub/paper/diambrend.ps.gz" target="_blank"> link to the paper (at archive.org) </A>
+  -->
+  
+   
+  
+  <P> </p>
+  
+
+  <!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  -->
+
+  <HR align=center SIZE=6>
+  <I>Created: January, 1995 in collaboration with Charles Delorme. Last changed: December 2, 2026.  </I><BR>Go 
+back in time 
+  and have a <A 
+  href="http://web.archive.org/web/*/http://maite71.upc.es/grup_de_grafs/table_g.html" target="_blank">snapshot 
+  of this table</A> at different moments after 1995 thanks to <A 
+  href="http://web.archive.org/" target="_blank">the internet archive project.</A> 
+</LI></OL></DT></BODY></HTML>

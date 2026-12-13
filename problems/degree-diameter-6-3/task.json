@@ -1,0 +1,13 @@
+{
+ "title": "Degree-diameter (6, 3): the biggest network where everyone has at most 6 links and is at most 3 hops from everyone",
+ "goal": "max",
+ "tags": [
+  "graph theory",
+  "network design"
+ ],
+ "statement": "Build a simple undirected graph (no loops, no repeated edges) in which every vertex has degree at most 6 and every two vertices are joined by a path of at most 3 edges (diameter at most 3). Use as many vertices as possible.",
+ "format": "{\"n\": 60, \"edges\": [[0, 1], [0, 2], ...]}: vertices are 0..n-1; each edge a pair of distinct vertex numbers; at most 200 vertices.",
+ "score": "n, the number of vertices (bigger is better).",
+ "slug": "degree-diameter-6-3",
+ "record": 126
+}

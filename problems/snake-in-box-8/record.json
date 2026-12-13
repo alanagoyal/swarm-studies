@@ -1,0 +1,11 @@
+{
+  "goal": "max",
+  "record": 98,
+  "holder": "Carlson & Hougen (construction, 2010); optimality proved by Ostergard & Pettersson",
+  "year": 2010,
+  "source_url": "https://minortriad.com/snake/",
+  "confirmed_on": "2026-12-02",
+  "quote": "Snake lengths in dimensions 1‑8 are proven to be maximal.",
+  "construction_url": "https://minortriad.com/snake/ (entry sn8, cites Carlson2010)",
+  "notes": "98 is the proven maximum, so this record cannot be beaten. Table on the source page lists dimension 8 snake length 98. OEIS A099155 ends ..., 50, 98 and cites Ostergard & Pettersson, 'Exhaustive Search for Snake-in-the-Box Codes', Graphs and Combinatorics 31 (2015) 1019-1028 '[Shows a(8) = 98.]'. Construction: B. P. Carlson, D. F. Hougen, GECCO 2010."
+}

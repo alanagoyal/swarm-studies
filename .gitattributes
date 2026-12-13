@@ -1,0 +1,8 @@
+bench/answers/** linguist-generated=true
+bench/logs/** linguist-generated=true
+bench/results/*.json linguist-generated=true
+bench/results/site-data.js linguist-generated=true
+bench/analysis/sameness/runs/** linguist-generated=true
+bench/analysis/memory/agent_runs/** linguist-generated=true
+harness/data/*.json linguist-generated=true
+screen/logs/** linguist-generated=true

@@ -1,0 +1,592 @@
+[
+ {
+  "id": "erdos-986",
+  "date": "2026-06-21",
+  "st": "proved",
+  "kind": "claim",
+  "size": 3463,
+  "urls": [
+   "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos986.lean#L92"
+  ],
+  "tags": [
+   "graph theory",
+   "ramsey theory"
+  ],
+  "first": "For any fixed $s\\geq 3$, $$R(s,k) \\gg \\frac{k^{s-1}}{(\\log k)^c}$$ for some constant $c=c(s)>0$."
+ },
+ {
+  "id": "erdos-1217",
+  "date": "2026-04-21",
+  "st": "proved",
+  "kind": "question",
+  "size": 3541,
+  "urls": [
+   "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos1217.lean#L86"
+  ],
+  "tags": [
+   "number theory",
+   "divisors",
+   "primitive sets"
+  ],
+  "first": "Let $A=\\{a_1<a_2<\\cdots\\}$ be an infinite sequence of positive integers with positive lower logarithmic density."
+ },
+ {
+  "id": "erdos-45",
+  "date": "2026-05-06",
+  "st": "proved",
+  "kind": "question",
+  "size": 3624,
+  "urls": [
+   "https://github.com/plby/lean-proofs/blob/main/src/v4.29.1/ErdosProblems/Erdos45.lean"
+  ],
+  "tags": [
+   "number theory",
+   "unit fractions",
+   "ramsey theory"
+  ],
+  "first": "Let $k\\geq 2$. Is there an integer $n_k$ such that, if $D=\\{ 1<d<n_k : d\\mid n_k\\}$, then for any $k$-colouring of $D$ there is a monochromatic subset"
+ },
+ {
+  "id": "erdos-1134",
+  "date": "2026-06-21",
+  "st": "disproved",
+  "kind": "question",
+  "size": 4028,
+  "urls": [
+   "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos1134.lean#L79"
+  ],
+  "tags": [
+   "number theory"
+  ],
+  "first": "Let $A\\subseteq \\mathbb{N}$ be the smallest set which contains $1$ and is closed under the operations $$x\\mapsto 2x+1,\\quad x\\mapsto 3x+1,\\quad x\\maps"
+ },
+ {
+  "id": "erdos-847",
+  "date": "2026-01-19",
+  "st": "disproved",
+  "kind": "question",
+  "size": 5030,
+  "urls": [
+   "https://github.com/plby/lean-proofs/blob/dfe2d78128b493c572cf525b1b8edf4897fb7664/src/latest/ErdosProblems/Erdos847.lean#L113"
+  ],
+  "tags": [
+   "additive combinatorics"
+  ],
+  "first": "Let $A \\subset \\mathbb{N}$ be an infinite set for which there exists some $\\epsilon > 0$ such that in any subset of $A$ of size $n$ there is a subset "
+ },
+ {
+  "id": "erdos-110",
+  "date": "2026-04-05",
+  "st": "disproved",
+  "kind": "question",
+  "size": 6047,
+  "urls": [
+   "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos110.lean#L161"
+  ],
+  "tags": [
+   "graph theory",
+   "chromatic number",
+   "cycles"
+  ],
+  "first": "Is there some $F(n)$ such that every graph with chromatic number $\\aleph_1$ has, for all large $n$, a subgraph with chromatic number $n$ on at most $F"
+ },
+ {
+  "id": "erdos-1149",
+  "date": "2026-01-23",
+  "st": "proved",
+  "kind": "claim",
+  "size": 6076,
+  "urls": [
+   "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos1149.lean#L136"
+  ],
+  "tags": [
+   "number theory"
+  ],
+  "first": "Let $\\alpha>0$ be a real number, not an integer. The density of integers $n\\geq 1$ for which $(n,\\lfloor n^\\alpha\\rfloor)=1$ is $6/\\pi^2$."
+ },
+ {
+  "id": "erdos-363",
+  "date": "2026-03-10",
+  "st": "disproved",
+  "kind": "question",
+  "size": 6850,
+  "urls": [
+   "https://github.com/plby/lean-proofs/blob/main/src/v4.29.1/ErdosProblems/Erdos363.lean"
+  ],
+  "tags": [
+   "number theory"
+  ],
+  "first": "Is it true that, for each fixed $n$ and fixed sizes $k_1,\\ldots,k_n \\geq 4$, there are only finitely many collections of disjoint intervals $I_1,\\ldot"
+ },
+ {
+  "id": "erdos-618",
+  "date": "2026-02-08",
+  "st": "proved",
+  "kind": "question",
+  "size": 8658,
+  "urls": [
+   "https://github.com/plby/lean-proofs/blob/1d7b3f00780b85ed0462e79a1cd5650ee9055655/src/v4.29.1/ErdosProblems/Erdos618.lean"
+  ],
+  "tags": [
+   "graph theory"
+  ],
+  "first": "For a triangle-free graph $G$ let $h_2(G)$ be the smallest number of edges that need to be added to $G$ so that it has diameter $2$ and is still trian"
+ },
+ {
+  "id": "erdos-1187",
+  "date": "2026-04-04",
+  "st": "solved",
+  "kind": "question",
+  "size": 9199,
+  "urls": [
+   "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos1187.lean#L246"
+  ],
+  "tags": [
+   "number theory",
+   "primes",
+   "additive combinatorics",
+   "arithmetic progressions"
+  ],
+  "first": "Let $k\\geq 3$. Is it true that, in any finite colouring of the integers, there are monochromatic arithmetic progressions of primes of length $k$?"
+ },
+ {
+  "id": "erdos-532",
+  "date": "2026-01-31",
+  "st": "proved",
+  "kind": "question",
+  "size": 9561,
+  "urls": [
+   "https://github.com/plby/lean-proofs/blob/main/src/v4.29.1/ErdosProblems/Erdos532.lean"
+  ],
+  "tags": [
+   "number theory",
+   "ramsey theory"
+  ],
+  "first": "If $\\mathbb{N}$ is 2-coloured then is there some infinite set $A\\subseteq \\mathbb{N}$ such that all finite subset sums$$ \\sum_{n\\in S}n$$(as $S$ range"
+ },
+ {
+  "id": "erdos-280",
+  "date": "2026-04-18",
+  "st": "disproved",
+  "kind": "question",
+  "size": 10198,
+  "urls": [
+   "https://github.com/plby/lean-proofs/blob/main/src/v4.29.1/ErdosProblems/Erdos280.lean"
+  ],
+  "tags": [
+   "number theory",
+   "covering systems"
+  ],
+  "first": "Let $n_1<n_2<\\cdots $ be an infinite sequence of integers with associated $a_k\\pmod{n_k}$, such that for some $\\epsilon>0$ we have $n_k>(1+\\epsilon)k\\"
+ },
+ {
+  "id": "erdos-1148",
+  "date": "2026-03-17",
+  "st": "proved",
+  "kind": "question",
+  "size": 10291,
+  "urls": [
+   "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos1148.lean#L238"
+  ],
+  "tags": [
+   "number theory"
+  ],
+  "first": "Can every large integer $n$ be written as $n=x^2+y^2-z^2$ with $\\max(x^2,y^2,z^2)\\leq n$?"
+ },
+ {
+  "id": "erdos-296",
+  "date": "2026-04-22",
+  "st": "proved",
+  "kind": "claim",
+  "size": 16838,
+  "urls": [
+   "https://github.com/plby/lean-proofs/blob/main/src/v4.29.1/ErdosProblems/Erdos296.lean"
+  ],
+  "tags": [
+   "number theory",
+   "unit fractions"
+  ],
+  "first": "Let $N\\geq 1$ and let $k(N)$ be maximal such that there are $k$ disjoint $A_1,\\ldots,A_k\\subseteq \\{1,\\ldots,N\\}$ with $\\sum_{n\\in A_i}\\frac{1}{n}=1$ "
+ },
+ {
+  "id": "erdos-1023",
+  "date": "2026-02-10",
+  "st": "solved",
+  "kind": "question",
+  "size": 17164,
+  "urls": [
+   "https://github.com/plby/lean-proofs/blob/main/src/v4.29.1/ErdosProblems/Erdos1023.lean"
+  ],
+  "tags": [
+   "combinatorics"
+  ],
+  "first": "Let $F(n)$ be the maximal size of a family of subsets of $\\{1,\\ldots,n\\}$ such that no set in this family is the union of other members of the family."
+ },
+ {
+  "id": "erdos-966",
+  "date": "2026-02-25",
+  "st": "proved",
+  "kind": "question",
+  "size": 17301,
+  "urls": [
+   "https://github.com/plby/lean-proofs/blob/main/src/v4.29.1/ErdosProblems/Erdos966.lean"
+  ],
+  "tags": [
+   "number theory",
+   "additive combinatorics",
+   "ramsey theory"
+  ],
+  "first": "Let $k,r\\geq 2$. Does there exist a set $A\\subseteq \\mathbb{N}$ that contains no non-trivial arithmetic progression of length $k+1$, yet in any $r$-co"
+ },
+ {
+  "id": "erdos-639",
+  "date": "2026-05-06",
+  "st": "proved",
+  "kind": "question",
+  "size": 20580,
+  "urls": [
+   "https://github.com/plby/lean-proofs/blob/68da20b96673899166e94638f5a7fffeb7231d35/src/latest/ErdosProblems/Erdos639.lean"
+  ],
+  "tags": [
+   "graph theory",
+   "ramsey theory"
+  ],
+  "first": "Is it true that if the edges of $K_n$ are 2-coloured then there are at most $n^2/4$ many edges which do not occur in a monochromatic triangle?"
+ },
+ {
+  "id": "erdos-1213",
+  "date": "2026-04-21",
+  "st": "proved",
+  "kind": "question",
+  "size": 20829,
+  "urls": [
+   "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos1213.lean#L495"
+  ],
+  "tags": [
+   "additive combinatorics"
+  ],
+  "first": "Let $a,K\\geq 1$. Does there exist $f(a,K)$ such that if $a=a_1<\\cdots <a_s$ is a sequence of integers with $a_s> f(a,K)$ and with bounded gaps $a_{i+1"
+ },
+ {
+  "id": "erdos-1147",
+  "date": "2026-01-27",
+  "st": "disproved",
+  "kind": "question",
+  "size": 20933,
+  "urls": [
+   "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos1147.lean#L538"
+  ],
+  "tags": [
+   "irrational",
+   "additive basis"
+  ],
+  "first": "Let $\\alpha>0$ be an irrational number. Is the set $$A=\\left\\{ n\\geq 1: \\| \\alpha n^2\\| < \\frac{1}{\\log n}\\right\\},$$ where $\\|\\cdot\\|$ denotes the di"
+ },
+ {
+  "id": "erdos-1121",
+  "date": "2026-04-19",
+  "st": "proved",
+  "kind": "claim",
+  "size": 22326,
+  "urls": [
+   "https://github.com/plby/lean-proofs/blob/main/src/v4.29.1/ErdosProblems/Erdos1121.lean"
+  ],
+  "tags": [
+   "geometry"
+  ],
+  "first": "If $C_1,\\ldots,C_n$ are circles in $\\mathbb{R}^2$ with radii $r_1,\\ldots,r_n$ such that no line disjoint from all the circles divides them into two no"
+ },
+ {
+  "id": "erdos-484",
+  "date": "2026-04-15",
+  "st": "proved",
+  "kind": "claim",
+  "size": 22450,
+  "urls": [
+   "https://github.com/plby/lean-proofs/blob/1d7b3f00780b85ed0462e79a1cd5650ee9055655/src/v4.29.1/ErdosProblems/Erdos484.lean"
+  ],
+  "tags": [
+   "number theory",
+   "additive combinatorics",
+   "ramsey theory"
+  ],
+  "first": "Prove that there exists an absolute constant $c>0$ such that, whenever $\\{1,\\ldots,N\\}$ is $k$-coloured (and $N$ is large enough depending on $k$) the"
+ },
+ {
+  "id": "erdos-948",
+  "date": "2026-07-06",
+  "st": "solved",
+  "kind": "question",
+  "size": 23716,
+  "urls": [
+   "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos948.lean#L451"
+  ],
+  "tags": [
+   "number theory",
+   "ramsey theory"
+  ],
+  "first": "Is there a function $f(n)$ and a $k$ such that in any $k$-colouring of the integers there exists a sequence $a_1 < a_2 < \\cdots$ such that $a_n < f(n)"
+ },
+ {
+  "id": "erdos-1202",
+  "date": "2026-04-04",
+  "st": "solved",
+  "kind": "claim",
+  "size": 25783,
+  "urls": [
+   "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos1202.lean"
+  ],
+  "tags": [
+   "number theory",
+   "primes"
+  ],
+  "first": "Let $\\epsilon > 0$. Does there exist $k$ such that, for every $n$, any primes $p_1 < \\cdots < p_k < n^{1-\\epsilon}$ and any sets $A_i$ of $\\frac{p_i -"
+ },
+ {
+  "id": "erdos-923",
+  "date": "2026-04-20",
+  "st": "proved",
+  "kind": "question",
+  "size": 26825,
+  "urls": [
+   "https://github.com/plby/lean-proofs/blob/main/src/v4.29.1/ErdosProblems/Erdos923.lean"
+  ],
+  "tags": [
+   "graph theory",
+   "chromatic number"
+  ],
+  "first": "Is it true that, for every $k$, there is some $f(k)$ such that if $G$ has chromatic number $\\geq f(k)$ then $G$ contains a triangle-free subgraph with"
+ },
+ {
+  "id": "erdos-1098",
+  "date": "2026-05-02",
+  "st": "proved",
+  "kind": "question",
+  "size": 27633,
+  "urls": [
+   "https://github.com/plby/lean-proofs/blob/main/src/v4.29.1/ErdosProblems/Erdos1098.lean"
+  ],
+  "tags": [
+   "group theory"
+  ],
+  "first": "Let $G$ be a group and $\\Gamma=\\Gamma(G)$ be the non-commuting graph, with vertices the elements of $G$ and an edge between $g$ and $h$ if and only if"
+ },
+ {
+  "id": "erdos-818",
+  "date": "2026-04-25",
+  "st": "proved",
+  "kind": "question",
+  "size": 27948,
+  "urls": [
+   "https://github.com/plby/lean-proofs/blob/main/src/v4.29.1/ErdosProblems/Erdos818.lean"
+  ],
+  "tags": [
+   "additive combinatorics"
+  ],
+  "first": "Let $A$ be a finite set of integers such that $\\lvert A+A\\rvert \\ll \\lvert A\\rvert$. Is it true that $$\\lvert AA\\rvert \\gg \\frac{\\lvert A\\rvert^2}{(\\l"
+ },
+ {
+  "id": "erdos-753",
+  "date": "2026-04-14",
+  "st": "disproved",
+  "kind": "question",
+  "size": 28255,
+  "urls": [
+   "https://github.com/plby/lean-proofs/blob/main/src/v4.29.1/ErdosProblems/Erdos753.lean"
+  ],
+  "tags": [
+   "graph theory",
+   "chromatic number"
+  ],
+  "first": "The list chromatic number $\\chi_L(G)$ is defined to be the minimal $k$ such that for any assignment of a list of $k$ colours to each vertex of $G$ (pe"
+ },
+ {
+  "id": "erdos-34",
+  "date": "2026-02-05",
+  "st": "disproved",
+  "kind": "question",
+  "size": 29350,
+  "urls": [
+   "https://github.com/plby/lean-proofs/blob/main/src/v4.29.1/ErdosProblems/Erdos34.lean"
+  ],
+  "tags": [
+   "number theory"
+  ],
+  "first": "For any permutation $\\pi\\in S_n$ of $\\{1,\\ldots,n\\}$ let $S(\\pi)$ count the number of distinct consecutive sums, that is, sums of the shape $\\sum_{u\\l"
+ },
+ {
+  "id": "erdos-698",
+  "date": "2026-01-16",
+  "st": "proved",
+  "kind": "question",
+  "size": 29580,
+  "urls": [
+   "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos698.lean#L452"
+  ],
+  "tags": [
+   "number theory",
+   "binomial coefficients"
+  ],
+  "first": "Is there some $h(n)\\to \\infty$ such that for all $2\\leq i<j\\leq n/2$ $$\\textrm{gcd}\\left( \\binom{n}{i},\\binom{n}{j}\\right) \\geq h(n)?$$"
+ },
+ {
+  "id": "erdos-1136",
+  "date": "2026-04-19",
+  "st": "proved",
+  "kind": "question",
+  "size": 29994,
+  "urls": [
+   "https://github.com/plby/lean-proofs/blob/main/src/v4.29.1/ErdosProblems/Erdos1136.lean"
+  ],
+  "tags": [
+   "number theory"
+  ],
+  "first": "Does there exist $A\\subset \\mathbb{N}$ with lower density $>1/3$ such that $a+b\\neq 2^k$ for any $a,b\\in A$ and $k\\geq 0$?"
+ },
+ {
+  "id": "erdos-1008",
+  "date": "2026-01-17",
+  "st": "proved",
+  "kind": "question",
+  "size": 30171,
+  "urls": [
+   "https://github.com/plby/lean-proofs/blob/main/src/v4.29.1/ErdosProblems/Erdos1008.lean"
+  ],
+  "tags": [
+   "graph theory",
+   "cycles"
+  ],
+  "first": "Does every graph with $m$ edges contain a subgraph with $\\gg m^{2/3}$ edges which contains no $C_4$?"
+ },
+ {
+  "id": "erdos-1089",
+  "date": "2026-02-01",
+  "st": "solved",
+  "kind": "question",
+  "size": 30690,
+  "urls": [
+   "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos1089.lean#L769"
+  ],
+  "tags": [
+   "geometry",
+   "distances"
+  ],
+  "first": "Let $g_d(n)$ be minimal such that every collection of $g_d(n)$ points in $\\mathbb{R}^d$ determines at least $n$ many distinct distances. Estimate $g_d"
+ },
+ {
+  "id": "erdos-1197",
+  "date": "2026-04-15",
+  "st": "disproved",
+  "kind": "question",
+  "size": 31791,
+  "urls": [
+   "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos1197.lean#L705"
+  ],
+  "tags": [
+   "analysis"
+  ],
+  "first": "Let $E\\subset (0,\\infty)$ be a set of positive measure. Is it true that, for almost all $x>0$, for all sufficiently large (depending on $x$) integers "
+ },
+ {
+  "id": "erdos-1090",
+  "date": "2026-02-27",
+  "st": "proved",
+  "kind": "question",
+  "size": 32138,
+  "urls": [
+   "https://github.com/plby/lean-proofs/blob/main/src/v4.29.1/ErdosProblems/Erdos1090.lean"
+  ],
+  "tags": [
+   "geometry",
+   "ramsey theory"
+  ],
+  "first": "Let $k\\geq 3$. Does there exist a finite set $A\\subset \\mathbb{R}^2$ such that, in any $2$-colouring of $A$, there exists a line which contains at lea"
+ },
+ {
+  "id": "erdos-502",
+  "date": "2026-02-02",
+  "st": "solved",
+  "kind": "claim",
+  "size": 32424,
+  "urls": [
+   "https://github.com/plby/lean-proofs/blob/1d7b3f00780b85ed0462e79a1cd5650ee9055655/src/v4.29.1/ErdosProblems/Erdos502.lean"
+  ],
+  "tags": [
+   "geometry",
+   "distances"
+  ],
+  "first": "What is the size of the largest $A\\subseteq \\mathbb{R}^n$ such that there are only two distinct distances between elements of $A$? That is, $$\\# \\{ \\l"
+ },
+ {
+  "id": "erdos-904",
+  "date": "2026-04-18",
+  "st": "proved",
+  "kind": "question",
+  "size": 34582,
+  "urls": [
+   "https://github.com/plby/lean-proofs/blob/main/src/v4.29.1/ErdosProblems/Erdos904.lean"
+  ],
+  "tags": [
+   "graph theory"
+  ],
+  "first": "Let $r\\geq 2$ and let $t_r(n)$ be the Tur\u00e1n number (the maximal number of edges in a graph on $n$ vertices with no $K_{r+1}$)."
+ },
+ {
+  "id": "erdos-453",
+  "date": "2026-01-31",
+  "st": "disproved",
+  "kind": "question",
+  "size": 35562,
+  "urls": [
+   "https://github.com/plby/lean-proofs/blob/main/src/v4.29.1/ErdosProblems/Erdos453.lean"
+  ],
+  "tags": [
+   "number theory"
+  ],
+  "first": "Is it true that, for all sufficiently large $n$, there exists some $i<n$ such that $$ p_n^2 < p_{n+i}p_{n-i}, $$ where $p_k$ is the $k$th prime?"
+ },
+ {
+  "id": "erdos-1185",
+  "date": "2026-04-04",
+  "st": "solved",
+  "kind": "question",
+  "size": 36345,
+  "urls": [
+   "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos1185.lean#L922"
+  ],
+  "tags": [
+   "additive combinatorics",
+   "arithmetic progressions"
+  ],
+  "first": "Let $\\delta>0$ and $k\\geq 3$. Is it true that there exists $m\\geq 1$ (depending only on $\\delta$ and $k$) such that, for all large $N$, if $A,B\\subset"
+ },
+ {
+  "id": "erdos-178",
+  "date": "2026-04-21",
+  "st": "proved",
+  "kind": "question",
+  "size": 36564,
+  "urls": [
+   "https://github.com/plby/lean-proofs/blob/main/src/v4.29.1/ErdosProblems/Erdos178.lean"
+  ],
+  "tags": [
+   "discrepancy"
+  ],
+  "first": "Let $A_1,A_2,\\ldots$ be an infinite collection of infinite sets of integers, say $A_i=\\{a_{i1}<a_{i2}<\\cdots\\}$. Does there exist some $f:\\mathbb{N}\\t"
+ },
+ {
+  "id": "erdos-756",
+  "date": "2026-03-15",
+  "st": "proved",
+  "kind": "question",
+  "size": 37161,
+  "urls": [
+   "https://github.com/plby/lean-proofs/blob/main/src/v4.29.1/ErdosProblems/Erdos756.lean"
+  ],
+  "tags": [
+   "geometry",
+   "distances"
+  ],
+  "first": "Let $A\\subset \\mathbb{R}^2$ be a set of $n$ points. Can there be $\\gg n$ many distinct distances each of which occurs for more than $n$ many pairs fro"
+ }
+]

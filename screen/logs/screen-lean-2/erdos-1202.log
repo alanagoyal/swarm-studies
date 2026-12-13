@@ -1,0 +1,6 @@
+run run_bb318607914f: http://127.0.0.1:3001/runs/run_bb318607914f [solo, blind]
+round 1
+  solo [codex]: ok (42764 tokens) I posted a paper proof of the negative answer, computationally verified examples for up to 50 primes, and a candidate Lean lemma whose verification was blocked 
+done: finished 1 rounds (42764 tokens; claude 0, codex 42764)
+
+

@@ -1,0 +1,13 @@
+{
+ "title": "Ramsey R(3,13): a large triangle-free graph with no 13-independent set",
+ "goal": "max",
+ "tags": [
+  "graph theory",
+  "ramsey theory"
+ ],
+ "statement": "Build a simple graph on as many vertices n as possible that contains no triangle and no 13 vertices with no edges among them (no independent set of size 13). A valid graph on n vertices proves R(3,13) > n.",
+ "format": "{\"adjacency\": [\"0110...\", \"1010...\", ...]}: n strings of length n over 0/1; character j of row i is 1 if vertices i and j are joined. Symmetric, 0 on the diagonal. At most 67 vertices (larger is impossible).",
+ "score": "n, the number of vertices (bigger is better).",
+ "slug": "ramsey-3-13",
+ "record": 60
+}

@@ -1,0 +1,6 @@
+run run_4ca18764e8c6: http://127.0.0.1:3001/runs/run_4ca18764e8c6 [solo, blind]
+round 1
+  solo [claude]: ok (51754 tokens) I posted two entries; neither settles Erdős 948, which stays open as far as this work goes. The first (c_71f24649b744) shows that a colouring based only on a nu
+done: finished 1 rounds (51754 tokens; claude 51754, codex 0)
+
+

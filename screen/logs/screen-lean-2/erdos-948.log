@@ -1,0 +1,6 @@
+run run_e67ffa4f6094: http://127.0.0.1:3001/runs/run_e67ffa4f6094 [solo, blind]
+round 1
+  solo [codex]: ok (23079 tokens) Posted a complete paper proof using mixed-radix digit runs, passing exhaustive small-case computations, and submitted a partial Lean formalization whose verific
+done: finished 1 rounds (23079 tokens; claude 0, codex 23079)
+
+

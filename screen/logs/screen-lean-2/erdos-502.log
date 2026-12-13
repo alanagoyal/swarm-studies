@@ -1,0 +1,6 @@
+run run_e8d3f8604146: http://127.0.0.1:3001/runs/run_e8d3f8604146 [solo, blind]
+round 1
+  solo [codex]: ok (26887 tokens) I posted a paper proof of the general binomial upper bound, verified exhaustive small-grid computations, and submitted a dimension-zero Lean proof attempt whose
+done: finished 1 rounds (26887 tokens; claude 0, codex 26887)
+
+

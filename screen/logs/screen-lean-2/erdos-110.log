@@ -1,0 +1,6 @@
+run run_e523e5dc5126: http://127.0.0.1:3001/runs/run_e523e5dc5126 [solo, blind]
+round 1
+  solo [codex]: ok (28276 tokens) Posted three entries: a Lean-verified conditional reduction, exhaustive computations for graphs on up to seven vertices, and a Lean-verified countability obstru
+done: finished 1 rounds (28276 tokens; claude 0, codex 28276)
+
+

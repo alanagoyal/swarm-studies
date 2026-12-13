@@ -1,0 +1,6 @@
+run run_e19ceb81ff2a: http://127.0.0.1:3001/runs/run_e19ceb81ff2a [solo, blind]
+round 1
+  solo [claude]: ok (31660 tokens) I posted one entry (c_aec167dd31e8): a complete Lean proof that the answer is yes, which passes the checker. The question is Hindman's theorem, and the proof bu
+done: a Lean submission passed the check; awaiting human review (31660 tokens; claude 31660, codex 0)
+
+

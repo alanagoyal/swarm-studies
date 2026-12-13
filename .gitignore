@@ -1,0 +1,9 @@
+.DS_Store
+.env*
+!.env.example
+.claude/
+__pycache__/
+*.py[cod]
+.venv/
+bench/local/
+screen/local/

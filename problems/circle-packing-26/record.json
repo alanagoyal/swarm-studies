@@ -1,0 +1,16 @@
+{
+  "goal": "max",
+  "record": 2.6359830849176076,
+  "record_exact_decimal": "2.635983084917607783186569485443481730396",
+  "holder": "configuration credited to Haowei Lin (July 2026) on Packomania and Friedman's Packing Center; exact rational coordinates by A. Agarwal (arXiv:2610.13962)",
+  "year": 2026,
+  "source_url": "https://www.packomania.com/csqv/csqv.html",
+  "confirmed_on": "2026-12-02",
+  "quote": "26 2.635983084919 ... 27-Jul-2026: What a surprise! Yiping Wang's record for N =26 could be beaten again [2]. The value of 'sum of radii' is raised from 2.635977394754 to 2.635983084918. ... 01-Aug-2026: ... Haowei Lin [8] published his results two weeks ago. ... So the credits for N =26, 33 should go to him.",
+  "status": "Packomania lists 2.635983084919 with 12-digit coordinates, which overlap by ~1.7e-13 under exact arithmetic. Our record is the exact-rational version of the same configuration from arXiv:2610.13962 (ancillary packing26_exact.csv), which passes exactly.",
+  "other_sources": [
+    "https://erich-friedman.github.io/packing/cirRsqu/ (\"Σ r = 2.63598+ Found by Haowei Lin in July 2026.\")",
+    "https://arxiv.org/abs/2610.13962"
+  ],
+  "record_published": "2.635983084919 (Packomania, sum of 12-digit rounded radii); 2.63598+ (Friedman)"
+}

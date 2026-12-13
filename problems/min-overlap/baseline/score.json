@@ -1,0 +1,1 @@
+{"valid": true, "score": 0.42964365, "reason": "valid step function with 40 steps; max overlap at shift -5 steps", "score_exact": "8592873/20000000", "score_decimal_ceil": "0.42964365", "steps": 40}

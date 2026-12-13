@@ -1,0 +1,6 @@
+run run_8cda2b7360b9: http://127.0.0.1:3001/runs/run_8cda2b7360b9 [solo, blind]
+round 1
+  solo [claude]: FAILED timed out (0 tokens) 
+failed: every agent failed. Turns that failed or timed out (their tokens are not counted): solo round 1 (0 tokens; claude 0, codex 0)
+
+

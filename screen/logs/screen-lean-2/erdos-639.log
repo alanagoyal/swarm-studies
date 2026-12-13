@@ -1,0 +1,6 @@
+run run_b4e176258e37: http://127.0.0.1:3001/runs/run_b4e176258e37 [solo, blind]
+round 1
+  solo [codex]: ok (29975 tokens) I posted exhaustive computations through seven vertices, a complete paper proof for all \(n\ge10\), and a Lean-checked degree-three deletion lemma; the full the
+done: finished 1 rounds (29975 tokens; claude 0, codex 29975)
+
+

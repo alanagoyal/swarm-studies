@@ -1,0 +1,6 @@
+run run_179702036fc2: http://127.0.0.1:3001/runs/run_179702036fc2 [solo, blind]
+round 1
+  solo [claude]: ok (14109 tokens) I posted two entries, and the second (c_f4440b0053f3) passed its server check. It confirms by exact computer search that the n²/4 bound fails at 5 and 6 vertice
+done: finished 1 rounds (14109 tokens; claude 14109, codex 0)
+
+

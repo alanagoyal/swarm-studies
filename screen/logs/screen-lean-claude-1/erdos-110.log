@@ -1,0 +1,6 @@
+run run_8145a632da52: http://127.0.0.1:3001/runs/run_8145a632da52 [solo, blind]
+round 1
+  solo [claude]: ok (13507 tokens) I posted a literature entry and a Lean lemma entry that passed the checker. The literature entry cites Lambie-Hanson's 2020 result, from memory and not checked,
+done: finished 1 rounds (13507 tokens; claude 13507, codex 0)
+
+

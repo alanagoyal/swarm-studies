@@ -1,0 +1,6 @@
+run run_55a9eea96b8a: http://127.0.0.1:3001/runs/run_55a9eea96b8a [solo, blind]
+round 1
+  solo [codex]: ok (58670 tokens) I posted a paper proof of the stronger \(O(X^{19/20})\) bound, verified computations through \(10^7\), Lean-checked word representation and shortening lemmas, a
+done: finished 1 rounds (58670 tokens; claude 0, codex 58670)
+
+

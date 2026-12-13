@@ -1,0 +1,13 @@
+{
+ "title": "Van der Waerden W(8, 3): colour 1..N with 8 colours and no single-colour 3-term progression",
+ "goal": "max",
+ "tags": [
+  "ramsey theory",
+  "additive combinatorics"
+ ],
+ "statement": "Colour the integers 1, 2, ..., N with 8 colours so that no three numbers a, a + d, a + 2d (d >= 1) all get the same colour (no monochromatic 3-term arithmetic progression). Make N as large as possible.",
+ "format": "{\"colors\": \"0123...\"}: a string of N digits from 0-7; character i (counting from 1) is the colour of the integer i. At most 5000 characters.",
+ "score": "N, the length of the colouring (bigger is better).",
+ "slug": "vdw-8-3",
+ "record": 522
+}

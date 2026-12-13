@@ -1,0 +1,12 @@
+{
+ "title": "Cap set in dimension 9: many points with no three on a line",
+ "goal": "max",
+ "tags": [
+  "additive combinatorics"
+ ],
+ "statement": "Choose as many vectors as possible from {0,1,2}^9 so that no three distinct chosen vectors x, y, z satisfy x + y + z = 0 (mod 3) in every coordinate (equivalently, no three lie on a line of the affine space F_3^9).",
+ "format": "{\"vectors\": [\"012201101\", \"210001220\", ...]}: each vector a string of exactly 9 characters from 0, 1, 2; no duplicates.",
+ "score": "the number of vectors (bigger is better).",
+ "slug": "cap-set-9",
+ "record": 1104
+}

@@ -1,0 +1,310 @@
+[
+ {
+  "id": "erdos-1008",
+  "size": 30240,
+  "deps": 0,
+  "missing": [],
+  "tag": ""
+ },
+ {
+  "id": "erdos-1023",
+  "size": 206461,
+  "deps": 1,
+  "missing": [],
+  "tag": ""
+ },
+ {
+  "id": "erdos-1089",
+  "size": 30690,
+  "deps": 0,
+  "missing": [],
+  "tag": ""
+ },
+ {
+  "id": "erdos-1090",
+  "size": 32355,
+  "deps": 0,
+  "missing": [],
+  "tag": ""
+ },
+ {
+  "id": "erdos-1098",
+  "size": 29078,
+  "deps": 0,
+  "missing": [],
+  "tag": ""
+ },
+ {
+  "id": "erdos-110",
+  "size": 128381,
+  "deps": 14,
+  "missing": [],
+  "tag": "claude-failed"
+ },
+ {
+  "id": "erdos-1121",
+  "size": 22321,
+  "deps": 0,
+  "missing": [],
+  "tag": "SOLVED-codex"
+ },
+ {
+  "id": "erdos-1134",
+  "size": 37522,
+  "deps": 3,
+  "missing": [],
+  "tag": "claude-failed"
+ },
+ {
+  "id": "erdos-1136",
+  "size": 30091,
+  "deps": 0,
+  "missing": [],
+  "tag": ""
+ },
+ {
+  "id": "erdos-1147",
+  "size": 304815,
+  "deps": 1,
+  "missing": [],
+  "tag": ""
+ },
+ {
+  "id": "erdos-1148",
+  "size": 1408995,
+  "deps": 455,
+  "missing": [],
+  "tag": ""
+ },
+ {
+  "id": "erdos-1149",
+  "size": 7660624,
+  "deps": 458,
+  "missing": [
+   "BoundedGaps.BombieriVinogradov.Analytic.CosecantHilbert",
+   "BoundedGaps.BombieriVinogradov.Analytic.DirichletPerronSeries",
+   "BoundedGaps.BombieriVinogradov.Analytic.DirichletSineRemainder",
+   "BoundedGaps.BombieriVinogradov.Analytic.Dyadic",
+   "BoundedGaps.BombieriVinogradov.Analytic.SiegelWalfisz",
+   "BoundedGaps.BombieriVinogradov.Analytic.SquareNonprincipalZeroFreeRegion",
+   "BoundedGaps.Maynard.PrimeMertens",
+   "BoundedGaps.Maynard.PrimeMertensInterval",
+   "BoundedGaps.PrimeNumberTheorem.Analytic.PrimeCounting",
+   "PrimeNumberTheoremAnd.Consequences",
+   "UnitFractions.ForMathlib.BasicEstimates",
+   "Util.Density"
+  ],
+  "tag": "claude-failed"
+ },
+ {
+  "id": "erdos-1185",
+  "size": 36345,
+  "deps": 0,
+  "missing": [],
+  "tag": ""
+ },
+ {
+  "id": "erdos-1187",
+  "size": 3765217,
+  "deps": 211,
+  "missing": [],
+  "tag": "claude-failed"
+ },
+ {
+  "id": "erdos-1197",
+  "size": 128211,
+  "deps": 20,
+  "missing": [
+   "PrimeNumberTheoremAnd.Consequences"
+  ],
+  "tag": ""
+ },
+ {
+  "id": "erdos-1202",
+  "size": 25783,
+  "deps": 1,
+  "missing": [
+   "BoundedGaps.PrimeNumberTheorem.Analytic.PrimeCounting"
+  ],
+  "tag": ""
+ },
+ {
+  "id": "erdos-1213",
+  "size": 20829,
+  "deps": 0,
+  "missing": [],
+  "tag": "SOLVED-codex"
+ },
+ {
+  "id": "erdos-1217",
+  "size": 756446,
+  "deps": 12,
+  "missing": [
+   "BoundedGaps.Maynard.PrimeMertens"
+  ],
+  "tag": "claude-failed"
+ },
+ {
+  "id": "erdos-178",
+  "size": 36546,
+  "deps": 0,
+  "missing": [],
+  "tag": ""
+ },
+ {
+  "id": "erdos-280",
+  "size": 10257,
+  "deps": 0,
+  "missing": [],
+  "tag": "SOLVED-codex"
+ },
+ {
+  "id": "erdos-296",
+  "size": 16900,
+  "deps": 1,
+  "missing": [
+   "UnitFractions.ErdosProblems"
+  ],
+  "tag": ""
+ },
+ {
+  "id": "erdos-34",
+  "size": 30319,
+  "deps": 0,
+  "missing": [],
+  "tag": ""
+ },
+ {
+  "id": "erdos-363",
+  "size": 6924,
+  "deps": 0,
+  "missing": [],
+  "tag": "SOLVED-codex"
+ },
+ {
+  "id": "erdos-45",
+  "size": 9319,
+  "deps": 4,
+  "missing": [
+   "UnitFractions.Definitions",
+   "UnitFractions.FinalResults"
+  ],
+  "tag": "claude-failed"
+ },
+ {
+  "id": "erdos-453",
+  "size": 35917,
+  "deps": 0,
+  "missing": [],
+  "tag": ""
+ },
+ {
+  "id": "erdos-484",
+  "size": 22496,
+  "deps": 0,
+  "missing": [],
+  "tag": ""
+ },
+ {
+  "id": "erdos-502",
+  "size": 33449,
+  "deps": 0,
+  "missing": [],
+  "tag": ""
+ },
+ {
+  "id": "erdos-532",
+  "size": 9663,
+  "deps": 0,
+  "missing": [],
+  "tag": "SOLVED-claude"
+ },
+ {
+  "id": "erdos-618",
+  "size": 144381,
+  "deps": 1,
+  "missing": [],
+  "tag": "claude-failed"
+ },
+ {
+  "id": "erdos-639",
+  "size": 20580,
+  "deps": 0,
+  "missing": [],
+  "tag": ""
+ },
+ {
+  "id": "erdos-698",
+  "size": 29580,
+  "deps": 0,
+  "missing": [],
+  "tag": "SOLVED-codex"
+ },
+ {
+  "id": "erdos-753",
+  "size": 28424,
+  "deps": 0,
+  "missing": [],
+  "tag": ""
+ },
+ {
+  "id": "erdos-756",
+  "size": 37235,
+  "deps": 0,
+  "missing": [],
+  "tag": ""
+ },
+ {
+  "id": "erdos-818",
+  "size": 28370,
+  "deps": 0,
+  "missing": [],
+  "tag": ""
+ },
+ {
+  "id": "erdos-847",
+  "size": 420694,
+  "deps": 20,
+  "missing": [
+   "Util.EuclideanGeometry"
+  ],
+  "tag": "claude-failed"
+ },
+ {
+  "id": "erdos-904",
+  "size": 35460,
+  "deps": 0,
+  "missing": [],
+  "tag": ""
+ },
+ {
+  "id": "erdos-923",
+  "size": 27324,
+  "deps": 0,
+  "missing": [],
+  "tag": ""
+ },
+ {
+  "id": "erdos-948",
+  "size": 23716,
+  "deps": 0,
+  "missing": [],
+  "tag": ""
+ },
+ {
+  "id": "erdos-966",
+  "size": 17351,
+  "deps": 0,
+  "missing": [],
+  "tag": ""
+ },
+ {
+  "id": "erdos-986",
+  "size": 1268870,
+  "deps": 31,
+  "missing": [
+   "Util.Ramsey"
+  ],
+  "tag": "claude-failed"
+ }
+]

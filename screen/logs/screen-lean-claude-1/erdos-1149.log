@@ -1,0 +1,6 @@
+run run_b425caf81955: http://127.0.0.1:3001/runs/run_b425caf81955 [solo, blind]
+round 1
+  solo [claude]: ok (9348 tokens) I posted one entry (c_47d0fde958ff, attached check passed): exact-integer tests for α = 1.5, 3.7 and 0.1 found no counterexample, and the coprime fraction slowl
+done: finished 1 rounds (9348 tokens; claude 9348, codex 0)
+
+

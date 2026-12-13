@@ -1,0 +1,11 @@
+{
+  "goal": "max",
+  "record": 512,
+  "holder": "Romera-Paredes et al. (Google DeepMind, FunSearch)",
+  "year": 2023,
+  "source_url": "https://github.com/google-deepmind/funsearch/blob/main/cap_set/cap_set.ipynb",
+  "confirmed_on": "2026-12-02",
+  "quote": "This function discovered by FunSearch results in a cap set of size $512$ in $n = 8$ dimensions, thus improving upon the previously known best construction (which had size $496$).",
+  "construction_url": "https://github.com/google-deepmind/funsearch/blob/main/cap_set/n8_size512.txt",
+  "notes": "Published in Nature 625, 468-475 (2024), doi:10.1038/s41586-023-06924-6. Still the best known as of M. Holden, 'Large caps in F_3^9 and F_3^11', arXiv:2611.19543 (Nov 2026), whose Table 1 lists 512 as the bound for dimension 8 (that paper improves dimensions 9 and 11 only)."
+}

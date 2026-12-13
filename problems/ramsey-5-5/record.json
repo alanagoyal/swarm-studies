@@ -1,0 +1,11 @@
+{
+  "goal": "max",
+  "record": 42,
+  "holder": "Geoffrey Exoo",
+  "year": 1989,
+  "source_url": "https://users.cecs.anu.edu.au/~bdm/data/ramsey.html",
+  "confirmed_on": "2026-12-02",
+  "quote": "Geoffrey Exoo found several Ramsey(5,5,42)-graphs in 1989.",
+  "construction_url": "https://users.cecs.anu.edu.au/~bdm/data/r55_42some.g6",
+  "notes": "Score is the number of vertices; a 42-vertex graph means R(5,5) >= 43. Also confirmed in Radziszowski, Small Ramsey Numbers, EJC Dynamic Survey DS1 revision #18 (April 24, 2026), https://www.cs.rit.edu/~spr/ElJC/sur.pdf, Table Ia: R(5,5) lower bound 43 [Ex4], upper bound 46 [AnM3]. The survey says McKay and Radziszowski give 'strong evidence ... for the conjecture that R(5,5) = 43', i.e. that 42 is optimal. record/candidate.json is line 1 of McKay's r55_42some.g6 (all 328 graphs in that file pass check.py)."
+}

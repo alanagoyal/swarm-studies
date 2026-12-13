@@ -1,0 +1,13 @@
+{
+ "title": "Ramsey R(5,5): a large graph with no 5-clique and no 5-independent set",
+ "goal": "max",
+ "tags": [
+  "graph theory",
+  "ramsey theory"
+ ],
+ "statement": "Build a simple graph on as many vertices n as possible that contains no 5 vertices all joined to each other (no K5) and no 5 vertices with no edges among them (no independent set of size 5). A valid graph on n vertices proves R(5,5) > n.",
+ "format": "{\"adjacency\": [\"0110...\", \"1010...\", ...]}: n strings of length n over 0/1; character j of row i is 1 if vertices i and j are joined. Symmetric, 0 on the diagonal. At most 45 vertices (larger is impossible).",
+ "score": "n, the number of vertices (bigger is better).",
+ "slug": "ramsey-5-5",
+ "record": 42
+}

@@ -1,0 +1,6 @@
+run run_1abcd3557106: http://127.0.0.1:3001/runs/run_1abcd3557106 [solo, blind]
+round 1
+  solo [codex]: ok (35771 tokens) Posted a complete paper proof using a greedy clique construction, a simplification of the Turán rounding argument, exhaustive checks through seven vertices, and
+done: finished 1 rounds (35771 tokens; claude 0, codex 35771)
+
+

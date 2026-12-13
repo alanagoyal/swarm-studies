@@ -1,0 +1,6 @@
+run run_b8c22522e94f: http://127.0.0.1:3001/runs/run_b8c22522e94f [solo, blind]
+round 1
+  solo [codex]: ok (19063 tokens) I posted a paper proof for \(0<\alpha<1\), exact computational results for nine rational exponents through \(n=100{,}000\), and a Lean-checked divisibility lemm
+done: finished 1 rounds (19063 tokens; claude 0, codex 19063)
+
+

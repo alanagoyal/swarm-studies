@@ -1,0 +1,11 @@
+{
+  "goal": "max",
+  "record": 3008,
+  "holder": "Moshe Milshtein (key 'Mi' in Brouwer's table)",
+  "year": 2026,
+  "source_url": "https://aeb.win.tue.nl/codes/Andw.html",
+  "confirmed_on": "2026-12-04",
+  "quote": "Brouwer's table of constant weight codes, entry n=23, d=6, w=10: '3008^Mi - 7521'.",
+  "construction_url": "https://aeb.win.tue.nl/codes/cwc/d6/a23.6.10.3008H",
+  "notes": "Exact date of the 3008 code not confirmed (Milshtein's codes reported by email, Oct 2026). Previous records 2969, 2979 (Lysenst\u00f8en, Jul 2026, arXiv 2607.19550), 2992. Upper bound 7521. Textbook Graham\u2013Sloane construction gives 2167. Hex words converted to 23-bit strings; passes check.py at 3008; independent pairwise check: minimum distance 6."
+}

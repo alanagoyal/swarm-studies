@@ -1,0 +1,11 @@
+{
+  "goal": "max",
+  "record": 76,
+  "holder": "Michel de Messieres (search programs written and run by Claude under his direction)",
+  "year": 2026,
+  "source_url": "https://web.mat.upc.edu/francesc.comellas/delta-d/desc_g/desc_g3.html",
+  "confirmed_on": "2026-12-04",
+  "quote": "'Degree = 5, Diameter = 3; Order = 76; Moore bound=106; Obtained by Michel de Messieres (November 27, 2026). The search programs were written and run by an AI assistant (Anthropic's Claude) under the author's direction. The graph is built entirely from the symmetric group S5 acting on five points.'",
+  "construction_url": "https://web.mat.upc.edu/francesc.comellas/delta-d/desc_g/adjacencies/adjD3/graph_5_3_n76.txt",
+  "notes": "Previous record 72 (Exoo, 1998), which stood 28 years; no intermediate records. Edge list (190 edges) passes check.py at 76; removing an edge or adding a degree-6 vertex is rejected. Same topic as degree-diameter-6-3."
+}

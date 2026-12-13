@@ -1,0 +1,6 @@
+run run_f6f8b4427a05: http://127.0.0.1:3001/runs/run_f6f8b4427a05 [solo, blind]
+round 1
+  solo [codex]: ok (44470 tokens) Posted three entries: an exhaustive search through 200,000 confirming 6563 as the largest observed exception, Lean-verified constructions for two residue classe
+done: finished 1 rounds (44470 tokens; claude 0, codex 44470)
+
+

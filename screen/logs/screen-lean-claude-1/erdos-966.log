@@ -1,0 +1,6 @@
+run run_76a6461fa06a: http://127.0.0.1:3001/runs/run_76a6461fa06a [solo, blind]
+round 1
+  solo [claude]: ok (21372 tokens) I posted two entries. The first is a Lean proof of the k=2 case for every r, using the powers of 2; it passed `check_lean` (cleared as a lemma, not a full answe
+done: finished 1 rounds (21372 tokens; claude 21372, codex 0)
+
+

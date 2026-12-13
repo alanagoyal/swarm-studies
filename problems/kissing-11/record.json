@@ -1,0 +1,13 @@
+{
+  "goal": "max",
+  "record": 604,
+  "holder": "F. Bianchi, Y. Kwon, A. Pappu, J. Zou (Together AI / EinsteinArena, AI agents)",
+  "year": 2026,
+  "source_url": "https://cohn.mit.edu/kissing-numbers/",
+  "confirmed_on": "2026-12-02",
+  "quote": "Dimension Lower bound Upper bound Ratio References ... 11 604 867 1.436 [ 2 , 18 ]  ([2] = F. Bianchi, Y. Kwon, A. Pappu, and J. Zou, Harnessing the collective intelligence of AI agents in the wild for new discoveries, preprint, 2026, arXiv: 2606.10402)",
+  "other_sources": [
+    "https://arxiv.org/abs/2606.10402 (\"the kissing number problem in dimension 11, where the platform improved the best known lower bound from 593 to 604\")",
+    "https://github.com/togethercomputer/EinsteinArena-new-SOTA/tree/main/kissing-number"
+  ]
+}

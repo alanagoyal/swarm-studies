@@ -1,0 +1,11 @@
+{
+  "goal": "max",
+  "record": 367,
+  "holder": "Sven Polak and Alexander Schrijver",
+  "year": 2019,
+  "source_url": "https://arxiv.org/abs/1808.07438",
+  "confirmed_on": "2026-12-04",
+  "quote": "'We give an independent set of size 367 in the fifth strong product power of C7' (Information Processing Letters, 2019).",
+  "construction_url": "https://github.com/nathanielitty/lower-bounds-for-shannon-capacity/blob/main/c7/R367.txt",
+  "notes": "Still the best known in Itty et al., Jul 2026 (arXiv 2607.21517). Upper bound 392 (Lean-checked, Charles O'Neill, Nov 2026). Previous: 343 (Baumert et al. 1971), 350 (Mathew\u2013\u00d6sterg\u00e5rd 2017). Random greedy ~251; product of known 2nd/3rd power sets gives 330. Risk: the paper's abstract describes the method (multiples of (1,7,49,343,2401) mod 382), so recall could reach the mid-300s. Passes check.py at 367; independent pairwise check finds 0 clashes."
+}

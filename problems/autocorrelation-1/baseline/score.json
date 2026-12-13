@@ -1,0 +1,1 @@
+{"valid": true, "score": 1.710031866271329, "reason": "valid non-negative step function with 50 steps; max of f*f at knot 47", "score_exact": "1183081800/691847809", "score_decimal_ceil": "1.710031866271329046009886258091770584765", "steps": 50}

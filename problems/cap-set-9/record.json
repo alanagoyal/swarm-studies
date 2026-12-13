@@ -1,0 +1,11 @@
+{
+  "goal": "max",
+  "record": 1104,
+  "holder": "Matt Holden",
+  "year": 2026,
+  "source_url": "https://arxiv.org/abs/2611.19543",
+  "confirmed_on": "2026-12-03",
+  "quote": "We construct sets of $1104$ points in $\\mathbb{F}_3^9$ and $5744$ points in $\\mathbb{F}_3^{11}$, each containing no three distinct collinear points.",
+  "construction_url": "https://github.com/holdenmatt/capset-constructions/blob/b641ba35b2/data/cap1104.csv",
+  "notes": "Preprint arXiv:2611.19543v1, dated 8 November 2026 in the paper, posted 14 November 2026 (only version as of 2026-12-03). The paper's Table 1 gives the previous dimension-9 bound as 1082 (doubling the 541-cap in PG(8,3) of Bierbrauer-Edel). Theorem 1: 'r3(F_3^9) >= 1104'. The 1104-cap has three parallel layers of sizes 512, 80, 512; both outer layers are linearly equivalent to the FunSearch 512-cap in dimension 8. record/candidate.json is the author's CSV; record/rebuild_from_paper.py rebuilds the same set independently from the paper's Section 2 text, and both pass check.py with score 1104. No larger dimension-9 cap found in arXiv or web searches on 2026-12-03."
+}

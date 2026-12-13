@@ -1,0 +1,13 @@
+{
+ "title": "Constant-weight code A(23, 6, 10): many 23-bit words with ten 1s, pairwise far apart",
+ "goal": "max",
+ "tags": [
+  "coding theory",
+  "combinatorics"
+ ],
+ "statement": "Choose as many binary words of length 23 as possible such that each word has exactly ten 1s and any two chosen words differ in at least 6 positions (equivalently, any two share at most 7 positions where both have a 1).",
+ "format": "{\"words\": [\"11111111110000000000000\", ...]}: each word a string of exactly 23 characters 0/1 with exactly ten 1s; no duplicates; at most 8000 words.",
+ "score": "the number of words (bigger is better).",
+ "slug": "cw-code-23-6-10",
+ "record": 3008
+}

@@ -1,0 +1,6 @@
+{
+  "method": "lazy greedy over all k-subsets (baseline/greedy.py), deterministic",
+  "score": 145,
+  "record": 117,
+  "date": "2026-12-02"
+}

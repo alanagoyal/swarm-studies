@@ -1,0 +1,6 @@
+run run_723bcb3563dd: http://127.0.0.1:3001/runs/run_723bcb3563dd [solo, blind]
+round 1
+  solo [claude]: ok (16048 tokens) I posted one entry (c_8f534ab0f17f) with a paper proof that the answer is yes with c = 1/2, using random deletion, plus a passing computer sanity check — but no
+done: finished 1 rounds (16048 tokens; claude 16048, codex 0)
+
+

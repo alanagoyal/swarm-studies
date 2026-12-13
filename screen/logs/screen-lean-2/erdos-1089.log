@@ -1,0 +1,6 @@
+run run_472748feca44: http://127.0.0.1:3001/runs/run_472748feca44 [solo, blind]
+round 1
+  solo [codex]: ok (43900 tokens) I posted an elementary paper proof that the limit equals \(1/(n-1)!\), together with computationally verified finite examples; the Lean formalization remains un
+done: finished 1 rounds (43900 tokens; claude 0, codex 43900)
+
+

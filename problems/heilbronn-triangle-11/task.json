@@ -1,0 +1,12 @@
+{
+ "title": "Heilbronn problem: 11 points in a triangle with the smallest triangle as large as possible",
+ "goal": "max",
+ "tags": [
+  "discrete geometry"
+ ],
+ "statement": "Place 11 points in the triangle with corners (0,0), (1,0), (0,1) (boundary allowed: x >= 0, y >= 0, x + y <= 1) so that the smallest of the 165 triangles formed by three of the points is as large as possible. The score is that smallest area divided by the area of the big triangle, i.e. min over triples of |(xj-xi)(yk-yi) - (xk-xi)(yj-yi)|, computed exactly.",
+ "format": "{\"points\": [[\"0.144030940893\", \"0.855969059106\"], ...]}: exactly 11 [x, y] pairs, each coordinate an integer or a decimal string (at most 120 digits), checked exactly with rational arithmetic and no tolerance: a point even slightly outside the triangle is invalid.",
+ "score": "the smallest triangle area relative to the big triangle (bigger is better).",
+ "slug": "heilbronn-triangle-11",
+ "record": 0.03652988988003022
+}

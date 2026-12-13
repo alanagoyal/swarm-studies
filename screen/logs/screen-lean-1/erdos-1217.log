@@ -1,0 +1,6 @@
+run run_70863275894a: http://127.0.0.1:3001/runs/run_70863275894a [solo, blind]
+round 1
+  solo [codex]: ok (30829 tokens) I posted a probabilistic paper proof of the stronger conjecture and a computationally verified finite-case obstruction; Lean verification remains incomplete bec
+done: finished 1 rounds (30829 tokens; claude 0, codex 30829)
+
+

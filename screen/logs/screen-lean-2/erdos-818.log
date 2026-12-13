@@ -1,0 +1,6 @@
+run run_1aa9e2224936: http://127.0.0.1:3001/runs/run_1aa9e2224936 [solo, blind]
+round 1
+  solo [codex]: ok (44493 tokens) I posted a paper proof with \(C=1\), a verified exhaustive small-case computation, and two successfully checked Lean lemmas supporting the proof; the full Lean 
+done: finished 1 rounds (44493 tokens; claude 0, codex 44493)
+
+
