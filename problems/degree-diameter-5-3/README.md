@@ -1,29 +1,29 @@
-# Degree-diameter problem, degree 5, diameter 3
+# degree-diameter problem, degree 5, diameter 3
 
-**Goal:** maximize the number of vertices.
+**goal:** maximize the number of vertices.
 
-## The problem in plain English
+## the problem in plain english
 
-The same as degree-diameter-6-3, but each node has at most 5 cables: build the biggest network where any node reaches any other in at most 3 hops. The counting limit (Moore bound) is 106. Score = number of nodes.
+the same as degree-diameter-6-3, but each node has at most 5 cables: build the biggest network where any node reaches any other in at most 3 hops. the counting limit (moore bound) is 106. score = number of nodes.
 
-## Why it's interesting
+## why it's interesting
 
-Exoo's 72-node network (1998) stood for 28 years. On 27 November 2026 Michel de Messieres found a 76-node network built from the symmetric group S5, using search programs written and run by Claude. The record is a week old as of writing.
+exoo's 72-node network (1998) stood for 28 years. on 27 november 2026 michel de messieres found a 76-node network built from the symmetric group S5, using search programs written and run by claude. the record is a week old as of writing.
 
-## Exact definition and score
+## exact definition and score
 
-A simple undirected graph on vertices 0..n−1 with every degree ≤ 5 and every two vertices at distance ≤ 3. **score = n.**
+a simple undirected graph on vertices 0..n−1 with every degree ≤ 5 and every two vertices at distance ≤ 3. **score = n.**
 
-## Record
+## record
 
-**76**. See `record.json`.
+**76**. see `record.json`.
 
-## Candidate format
+## candidate format
 
 ```json
 {"n": 40, "edges": [[0, 1], [0, 2], ...]}
 ```
 
-## Baseline
+## baseline
 
-Random near-5-regular graphs: **34** (`baseline/`).
+random near-5-regular graphs: **34** (`baseline/`).

@@ -1,29 +1,29 @@
-# Van der Waerden number W(8, 3) (lower bound)
+# van der waerden number W(8, 3) (lower bound)
 
-**Goal:** maximize N.
+**goal:** maximize N.
 
-## The problem in plain English
+## the problem in plain english
 
-Paint the numbers 1, 2, 3, …, N using 8 colours so that no three evenly spaced numbers (like 4, 9, 14) all get the same colour. How far can you go? Van der Waerden proved in 1927 that you always get stuck eventually. Exactly where is known only for a few small cases. Score = N.
+paint the numbers 1, 2, 3, …, N using 8 colors so that no three evenly spaced numbers (like 4, 9, 14) all get the same color. how far can you go? van der waerden proved in 1927 that you always get stuck eventually. exactly where is known only for a few small cases. score = N.
 
-## Why it's interesting
+## why it's interesting
 
-Van der Waerden numbers are a classic of Ramsey theory, where some order is unavoidable. Exact values are known only for tiny cases, and with 8 colours the best known colouring reaches 522 (Mouhib, November 2026, found by local search). That's newer than the models' training data.
+van der waerden numbers are a classic of ramsey theory, where some order is unavoidable. exact values are known only for tiny cases, and with 8 colors the best known coloring reaches 522 (mouhib, november 2026, found by local search). that's newer than the models' training data.
 
-## Exact definition and score
+## exact definition and score
 
-A string of N colours from 0–7 for the integers 1..N, with no a, a+d, a+2d (d ≥ 1) all the same colour. **score = N.**
+a string of N colors from 0–7 for the integers 1..N, with no a, a+d, a+2d (d ≥ 1) all the same color. **score = N.**
 
-## Record
+## record
 
-**522**. See `record.json`. `record/candidate.json` is the published certificate with letters a–h mapped to 0–7.
+**522**. see `record.json`. `record/candidate.json` is the published certificate with letters a–h mapped to 0–7.
 
-## Candidate format
+## candidate format
 
 ```json
 {"colors": "0123..."}
 ```
 
-## Baseline
+## baseline
 
-Random greedy colouring of 1, 2, 3, …: see `baseline/score.json`.
+random greedy coloring of 1, 2, 3, …: see `baseline/score.json`.

@@ -1,29 +1,29 @@
-# Shannon capacity of the 7-cycle: 5-letter words
+# shannon capacity of the 7-cycle: 5-letter words
 
-**Goal:** maximize the number of words.
+**goal:** maximize the number of words.
 
-## The problem in plain English
+## the problem in plain english
 
-A noisy keyboard has 7 keys in a circle, and pressing a key sometimes types its neighbour instead. Two 5-letter words can be confused if every letter could have been mistyped into the other's. Pick as many 5-letter words as possible with no two confusable. Score = number of words. This measures how much information a noisy channel can carry without error, an idea of Claude Shannon's from 1956.
+a noisy keyboard has 7 keys in a circle, and pressing a key sometimes types its neighbor instead. two 5-letter words can be confused if every letter could have been mistyped into the other's. pick as many 5-letter words as possible with no two confusable. score = number of words. this measures how much information a noisy channel can carry without error, an idea of claude shannon's from 1956.
 
-## Why it's interesting
+## why it's interesting
 
-Shannon capacity is a famous open problem in information theory. It's known exactly for the 5-cycle (Lovász, 1979) but not for the 7-cycle. The best 5-letter set, 367 words (Polak and Schrijver, 2019), has stood for 7 years. The best upper bound for 5 letters is 392, and Charles O'Neill's November 2026 AI work checked that bound in Lean.
+shannon capacity is a famous open problem in information theory. it's known exactly for the 5-cycle (lovász, 1979) but not for the 7-cycle. the best 5-letter set, 367 words (polak and schrijver, 2019), has stood for 7 years. the best upper bound for 5 letters is 392, and charles o'neill's november 2026 ai work checked that bound in lean.
 
-## Exact definition and score
+## exact definition and score
 
-Words in {0..6}^5. Two different words clash if in every position their digits are equal or differ by 1 mod 7. The chosen words must not clash. **score = number of words.**
+words in {0..6}^5. two different words clash if in every position their digits are equal or differ by 1 mod 7. the chosen words must not clash. **score = number of words.**
 
-## Record
+## record
 
-**367** (Polak and Schrijver, arXiv:1808.07438). See `record.json`.
+**367** (polak and schrijver, arxiv:1808.07438). see `record.json`.
 
-## Candidate format
+## candidate format
 
 ```json
 {"words": ["02020", "02112", ...]}
 ```
 
-## Baseline
+## baseline
 
-Random greedy: **251** (`baseline/`). Multiplying known small sets gives 330.
+random greedy: **251** (`baseline/`). multiplying known small sets gives 330.

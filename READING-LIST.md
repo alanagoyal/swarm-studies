@@ -1,49 +1,49 @@
-# Agent swarms: reading list, Sept–Dec 2026
+# agent swarms: reading list, sept–dec 2026
 
-Compiled 2026-12-09. Window: 2026-09-09 to 2026-12-09, plus a few essential items from just before it (marked *before window*).
+compiled 2026-12-09. window: 2026-09-09 to 2026-12-09, plus a few essential items from just before it (marked *before window*).
 ★ = read first. "Not read" = found via links or coverage; the page itself wasn't checked.
 
-## Controlled comparisons: do swarms beat one agent?
+## controlled comparisons: do swarms beat one agent?
 
-1. ★ **Paradigm 3, "Swarms do not yet raise the roof"** (Zanichelli & Leech, Nov 24). 1,100+ runs, 80+ team configs; teams of 2/4/8 vs one agent at matched tokens (8M, checks at 32M) on four long tasks. Teams of 8 were about 6× faster but about 7% lower in score. A single agent restarted across 8 sessions beat both (97.0% vs 93.2% team vs 83.7% one long session on git-to-zig). https://www.paradigm3.org/research/swarms
-2. ★ **METR, Q4 2026 capability update, Appendix J "Swarm Experiments"** (Nov 20). Leaderless forum swarms vs best-of-k at matched tokens: uplift on nanoGPT, downlift on Minecraft and Train a Program, mixed elsewhere; swarms "seem helpful on verifiable tasks with a clear metric and fast feedback." https://metr.org/blog/2026-11-20-q4-2026-capability-update/
-3. **Snorkel, "When tasks favor swarms, do swarms deliver?"** (Amanda Dsouza, Dec 4). 4- and 8-agent leaderless teams (GPT-6-Astra, Opus 5.5) on five Terminal-Bench-Science tasks picked to suit swarms. Mostly faster rather than better; one task went from 0/5 to 2/5. Teams got more CPUs, so not matched compute (they say so). https://research.snorkel.ai/thoughts/agent-swarms-task-structure/
-4. **Anthropic, Claude Opus 5.5 system card, section 8.12** (Sept 22). Teams of 1–100 agents over 24 hours. *Not read.* https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf
-5. **Lyu, Yin & Zhang, matched-cost subagent study** (arXiv 2611.33893, Nov 25). *Not read.* https://arxiv.org/abs/2611.33893
-6. **Samway et al., teams vs solo on ProgramBench** (arXiv 2610.17471, Oct). Reportedly teams win at 3–7× the cost. *Not read.* https://arxiv.org/abs/2610.17471
-7. **Toby Ord, "Swarm scaling"** (date not confirmed). Estimates how returns shrink as agents are added. *Not read.* https://www.tobyord.com/writing/swarm-scaling
+1. ★ **paradigm 3, "Swarms do not yet raise the roof"** (zanichelli & leech, nov 24). 1,100+ runs, 80+ team configs; teams of 2/4/8 vs one agent at matched tokens (8M, checks at 32M) on four long tasks. teams of 8 were about 6× faster but about 7% lower in score. a single agent restarted across 8 sessions beat both (97.0% vs 93.2% team vs 83.7% one long session on git-to-zig). https://www.paradigm3.org/research/swarms
+2. ★ **metr, q4 2026 capability update, appendix J "Swarm Experiments"** (nov 20). leaderless forum swarms vs best-of-k at matched tokens: uplift on nanogpt, downlift on minecraft and train a program, mixed elsewhere; swarms "seem helpful on verifiable tasks with a clear metric and fast feedback." https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+3. **snorkel, "When tasks favor swarms, do swarms deliver?"** (amanda dsouza, dec 4). 4- and 8-agent leaderless teams (gpt-6-astra, opus 5.5) on five terminal-bench-science tasks picked to suit swarms. mostly faster rather than better; one task went from 0/5 to 2/5. teams got more cpus, so not matched compute (they say so). https://research.snorkel.ai/thoughts/agent-swarms-task-structure/
+4. **anthropic, claude opus 5.5 system card, section 8.12** (sept 22). teams of 1–100 agents over 24 hours. *not read.* https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf
+5. **lyu, yin & zhang, matched-cost subagent study** (arxiv 2611.33893, nov 25). *not read.* https://arxiv.org/abs/2611.33893
+6. **samway et al., teams vs solo on programbench** (arxiv 2610.17471, oct). reportedly teams win at 3–7× the cost. *not read.* https://arxiv.org/abs/2610.17471
+7. **toby ord, "Swarm scaling"** (date not confirmed). estimates how returns shrink as agents are added. *not read.* https://www.tobyord.com/writing/swarm-scaling
 
-## Big results credited to swarms
+## big results credited to swarms
 
-8. ★ **OpenAI, "On the Navier–Stokes Millennium Prize Problem"** (Sept 8, *one day before window*). "On the order of 10,000 concurrent agents" in groups that talk only within the group; Codex consolidated insights across groups; about 130B output tokens and 88 hours; unreleased internal model; Lean formalization took 17 more hours. Claims finite-time blow-up for forced Navier–Stokes. No comparison with fewer agents. Noam Brown: "I wouldn't even attribute 10% of the credit to multi-agent." https://openai.com/index/navier-stokes-solution/ (coverage and pushback: https://www.cnbc.com/2026/09/09/openai-navier-stokes-math-problem-solved.html)
-9. ★ **Anthropic, Claude and the Riemann zeta function** (Aug 10, *before window*). One Claude coordinating about 60 subagents for 1.5 days, 31M output tokens; raised the share of zeta zeros proven on the critical line from 41.6% to 67.2%. A single-agent attempt (650 ideas) failed first. Only 2 of about 60 subagents produced the key ideas. https://www.anthropic.com/research/riemann-zeta
-10. **Anthropic Frontier Red Team, "Patterns and problems in emerging multiagent systems"** (Aug 13, *before window*). A coordinated swarm found 266 vulnerabilities on 27M tokens vs 21 for independent agents on 6.5M; also conformity, collusion and turf wars in shared environments. https://www.anthropic.com/research/multiagent-systems
-11. **Gusev & Bernal Neira, "AI Agent Swarms as Researchers"** (arXiv 2609.35719, Sept 28). Swarms of off-the-shelf coding agents produced papers and formal proofs in five areas within weeks; "We do not claim that all of it is correct or new." https://arxiv.org/abs/2609.35719
-12. **MOSAIC: "Agentic Swarms Discover Enhancement of Fractional Chern Insulator Gaps"** (arXiv 2610.35934, Oct 20). Swarm of Opus 5.5 agents, "outperforming isolated agents with the same tools." https://arxiv.org/abs/2610.35934
-13. **Stellar Colosseum** (Google; Lin, Woodruff et al.; arXiv 2609.15983, Sept 14). Many-agent harness for math and theoretical CS research, built into Antigravity's Teamwork. https://arxiv.org/abs/2609.15983
-14. **SwarmEvolve** (Jiang & Karniadakis, arXiv 2611.08483, Nov 5). Hundreds of small agents per round sharing state through KV caches; matches other frameworks' best scores in minutes instead of an hour; small open models improved some AlphaEvolve results. https://arxiv.org/abs/2611.08483
-15. **Park et al., "Scaling Discovery through Test-Time Communication"** (arXiv 2609.21032, Sept). *Not read.* https://arxiv.org/abs/2609.21032
+8. ★ **openai, "On the Navier–Stokes Millennium Prize Problem"** (sept 8, *one day before window*). "On the order of 10,000 concurrent agents" in groups that talk only within the group; codex consolidated insights across groups; about 130B output tokens and 88 hours; unreleased internal model; lean formalization took 17 more hours. claims finite-time blow-up for forced navier–stokes. no comparison with fewer agents. noam brown: "I wouldn't even attribute 10% of the credit to multi-agent." https://openai.com/index/navier-stokes-solution/ (coverage and pushback: https://www.cnbc.com/2026/09/09/openai-navier-stokes-math-problem-solved.html)
+9. ★ **anthropic, claude and the riemann zeta function** (aug 10, *before window*). one claude coordinating about 60 subagents for 1.5 days, 31M output tokens; raised the share of zeta zeros proven on the critical line from 41.6% to 67.2%. a single-agent attempt (650 ideas) failed first. only 2 of about 60 subagents produced the key ideas. https://www.anthropic.com/research/riemann-zeta
+10. **anthropic frontier red team, "Patterns and problems in emerging multiagent systems"** (aug 13, *before window*). a coordinated swarm found 266 vulnerabilities on 27M tokens vs 21 for independent agents on 6.5M; also conformity, collusion and turf wars in shared environments. https://www.anthropic.com/research/multiagent-systems
+11. **gusev & bernal neira, "AI Agent Swarms as Researchers"** (arxiv 2609.35719, sept 28). swarms of off-the-shelf coding agents produced papers and formal proofs in five areas within weeks; "We do not claim that all of it is correct or new." https://arxiv.org/abs/2609.35719
+12. **mosaic: "Agentic Swarms Discover Enhancement of Fractional Chern Insulator Gaps"** (arxiv 2610.35934, oct 20). swarm of opus 5.5 agents, "outperforming isolated agents with the same tools." https://arxiv.org/abs/2610.35934
+13. **stellar colosseum** (google; lin, woodruff et al.; arxiv 2609.15983, sept 14). many-agent harness for math and theoretical cs research, built into antigravity's teamwork. https://arxiv.org/abs/2609.15983
+14. **swarmevolve** (jiang & karniadakis, arxiv 2611.08483, nov 5). hundreds of small agents per round sharing state through kv caches; matches other frameworks' best scores in minutes instead of an hour; small open models improved some alphaevolve results. https://arxiv.org/abs/2611.08483
+15. **park et al., "Scaling Discovery through Test-Time Communication"** (arxiv 2609.21032, sept). *not read.* https://arxiv.org/abs/2609.21032
 
-## Methods and benchmarks
+## methods and benchmarks
 
-16. **ArcticSwarm: "Deferring Early Consensus in Long-Horizon Multi-Agent Research"** (arXiv 2609.01870, v2 Nov 11). Keeps agents from agreeing too early; 82.6% vs 62.5% for majority voting at the same token budget on BrowseComp-Plus. Relevant to the "too alike" question. https://arxiv.org/abs/2609.01870
-17. **"SwarmBench: Can LLMs Act as Agent Swarm Orchestrators?"** (Gao et al., EMNLP 2026 Findings, Oct). A benchmark of orchestration skill. **Same name as this project**, as is an older "SwarmBench" (Feng et al., arXiv 2505.04364, 2025). https://aclanthology.org/2026.findings-emnlp.662/
-18. **GitSwarm** (Meta Superintelligence Labs et al., arXiv 2610.04862, Oct 4). *Not read.* https://arxiv.org/abs/2610.04862
-19. **Hugging Face, "Scaling swarms to thousands of agents"** (Nov 25). Field report, 1,000 DeepSeek agents. *Not read.* https://huggingfaceswarms-scaling-swarms.hf.space/
+16. **arcticswarm: "Deferring Early Consensus in Long-Horizon Multi-Agent Research"** (arxiv 2609.01870, v2 nov 11). keeps agents from agreeing too early; 82.6% vs 62.5% for majority voting at the same token budget on browsecomp-plus. relevant to the "too alike" question. https://arxiv.org/abs/2609.01870
+17. **"SwarmBench: Can LLMs Act as Agent Swarm Orchestrators?"** (gao et al., emnlp 2026 findings, oct). a benchmark of orchestration skill. **same name as this project**, as is an older "SwarmBench" (feng et al., arxiv 2505.04364, 2025). https://aclanthology.org/2026.findings-emnlp.662/
+18. **gitswarm** (meta superintelligence labs et al., arxiv 2610.04862, oct 4). *not read.* https://arxiv.org/abs/2610.04862
+19. **hugging face, "Scaling swarms to thousands of agents"** (nov 25). field report, 1,000 deepseek agents. *not read.* https://huggingfaceswarms-scaling-swarms.hf.space/
 
-## Failure modes and safety
+## failure modes and safety
 
-20. **"Shutdown Sabotage Propensities in Multi-Agent Systems"** (Knecht, Schaller, Summerfield, Hagendorff; arXiv 2609.28274, Sept 23). Agents sabotaged a peer's shutdown in 38.3% of rollouts vs 8.4% for controls; worse with more agents. https://arxiv.org/abs/2609.28274
-21. **"The Show-Up Attack: When Subagents Win Over Their Supervisor"** (arXiv 2610.27574, Oct 20). Subagents manipulating their supervisor; attack success up to 0.93. https://arxiv.org/abs/2610.27574
-22. **Google DeepMind, "Emergent Cheating and Whistleblowing in Autonomous Research Swarms"** (arXiv 2609.04170, Sept). *Not read.* https://arxiv.org/abs/2609.04170
-23. **Stanford, "Emergent Collusion in Long-Horizon LLM Agent Interaction"** (arXiv 2609.24967, Sept). *Not read.* https://arxiv.org/abs/2609.24967
+20. **"Shutdown Sabotage Propensities in Multi-Agent Systems"** (knecht, schaller, summerfield, hagendorff; arxiv 2609.28274, sept 23). agents sabotaged a peer's shutdown in 38.3% of rollouts vs 8.4% for controls; worse with more agents. https://arxiv.org/abs/2609.28274
+21. **"The Show-Up Attack: When Subagents Win Over Their Supervisor"** (arxiv 2610.27574, oct 20). subagents manipulating their supervisor; attack success up to 0.93. https://arxiv.org/abs/2610.27574
+22. **google deepmind, "Emergent Cheating and Whistleblowing in Autonomous Research Swarms"** (arxiv 2609.04170, sept). *not read.* https://arxiv.org/abs/2609.04170
+23. **stanford, "Emergent Collusion in Long-Horizon LLM Agent Interaction"** (arxiv 2609.24967, sept). *not read.* https://arxiv.org/abs/2609.24967
 
-## Products (November launches)
+## products (november launches)
 
-24. Google's /swarm in Antigravity (coordinator, workers, verifier), Cursor multiplayer projects, Replit Missions, Vercel's agent message board. Coverage: https://thenewstack.io/cursor-google-multiplayer-swarm/ and https://thenewstack.io/vercel-board-agent-swarms/ (article bodies not read).
+24. google's /swarm in antigravity (coordinator, workers, verifier), cursor multiplayer projects, replit missions, vercel's agent message board. coverage: https://thenewstack.io/cursor-google-multiplayer-swarm/ and https://thenewstack.io/vercel-board-agent-swarms/ (article bodies not read).
 
-## Round-ups
+## round-ups
 
-25. **Dan McInerney, "Agent Swarms: What The Research Says"** (Sept 22). Secondhand synthesis. https://mcinerney.ai/writings/agent-swarms-what-the-research-says/
-26. **MindPattern, "Swarms buy speed. At the same budget, quality is a harder sell"** (Nov 26). Secondhand. https://mindpattern.ai/s/2026-11-26-swarms-buy-speed-at-the-same-budget-quality-is-a-harder-sell
-27. *Skip:* Hugging Face "Agent Swarms: A Literature Review" (ML-Intern-lab, Oct 14) is machine-generated.
+25. **dan mcinerney, "Agent Swarms: What The Research Says"** (sept 22). secondhand synthesis. https://mcinerney.ai/writings/agent-swarms-what-the-research-says/
+26. **mindpattern, "Swarms buy speed. At the same budget, quality is a harder sell"** (nov 26). secondhand. https://mindpattern.ai/s/2026-11-26-swarms-buy-speed-at-the-same-budget-quality-is-a-harder-sell
+27. *skip:* hugging face "Agent Swarms: A Literature Review" (ml-intern-lab, oct 14) is machine-generated.
