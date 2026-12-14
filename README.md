@@ -1,32 +1,32 @@
-# Swarm studies
+# swarm studies
 
-Does a team of AI agents beat a single agent on the same budget? I ran seven setups on the same 16 math problems, giving each setup up to one million tokens and four hours per problem.
+does a team of ai agents beat a single agent on the same budget? i ran seven setups on the same 16 math problems, with up to 1M tokens and 4 hours per problem.
 
-**Solo Codex beat both teams.** The protocol team won 0 problems, lost 12, and tied 4 against solo Codex. The self-organized team won 0, lost 14, and tied 2. Neither team clearly beat its five-agent control. These are single runs on a small problem set.
+solo codex beat both teams. the protocol team went 0–12–4 against it (wins–losses–ties), and the self-organized team 0–14–2. neither team clearly beat five agents working alone. these are single runs on a small problem set.
 
-[Read the post](https://basecase.vc/notes/studying-swarms/) · [Compare setups](bench/results/comparisons.md) · [See all 112 runs](bench/results/study1.md) · [Read the prompts](harness/swarm/roles.ts)
+[read the post](https://basecase.vc/notes/studying-swarms/) · [compare setups](bench/results/comparisons.md) · [all 112 runs](bench/results/study1.md) · [prompts](harness/swarm/roles.ts)
 
-## Results
+## results
 
-Eight puzzles ask agents to build an example, like a large set of points with no three in a line. A Python checker scores the answer. The table shows the average share of the gap closed between a simple baseline and the reference record. Higher is better. The other eight problems ask for a proof in Lean, a language that lets a computer check each step.
+eight problems are puzzles: build an example, like a big set of points with no three in a line, and a python checker scores it. gap closed is the average share of the distance from a simple baseline to the record. the other eight are erdős problems that need a proof in lean, a language where a computer checks every step.
 
-| Setup | How it works | Puzzle gap closed | Proofs within budget |
+| setup | how it works | puzzle gap closed | proofs within budget |
 |---|---|---:|---:|
-| Solo Codex | GPT-6.2-Astra | 98% | 8/8 |
-| Solo Claude | Claude Opus 5.5 | 92% | 7/8 |
-| Solo Gemini | Gemini 4 Neon | 92% | 8/8 |
-| Protocol team | Five specialists share a board after round one. A coordinator assigns work. | 95% | 5/8 |
-| Self-organized team | Five peers share a board from the start. | 94% | 7/8 |
-| Best of 5 specialists | Same specialists working separately, without a coordinator | 96% | 6/8 |
-| Best of 5 independents | Five solo agents working separately | 95% | 6/8 |
+| solo codex | gpt-6.2-astra | 98% | 8/8 |
+| solo claude | claude opus 5.5 | 92% | 7/8 |
+| solo gemini | gemini 4 neon | 92% | 8/8 |
+| protocol team | five specialists share a board after round one, and a coordinator assigns work | 95% | 5/8 |
+| self-organized team | five peers share a board from the start | 94% | 7/8 |
+| best of 5 specialists | the same specialists working apart, with no coordinator | 96% | 6/8 |
+| best of 5 independents | five solo agents working apart | 95% | 6/8 |
 
-Each five-agent group used three Claude agents and two Codex agents. The protocol team also used Claude for coordination. The entire group shared one budget. See the [dated rules and amendments](PREREG.md) and [scoring notes](bench/README.md) for the tie breakers, token estimates, and limitations.
+each five-agent setup has three claude and two codex agents sharing one budget, and the protocol team adds a claude coordinator. tie breakers, token estimates, and limitations are in the [dated rules](PREREG.md) and [scoring notes](bench/README.md).
 
-A [separate follow-up](bench/results/codex63.md) ran GPT-6.3-Astra alone on the same 16 problems. On Schur 6 it split the integers from 1 through 545 into six sum-free groups, beating the study's reference of 537.
+in a [follow-up run](bench/results/codex63.md), gpt-6.3-astra split 1 through 545 into six sum-free groups on schur 6, beating the reference record of 537.
 
-## Check the results
+## check the results
 
-Clone the repository and check that answer with Python 3. No packages, model accounts, or database are needed.
+checking that answer needs only python 3:
 
 ```sh
 git clone https://github.com/alanagoyal/swarm-studies.git
@@ -34,7 +34,7 @@ cd swarm-studies
 python3 problems/schur-6/check.py problems/schur-6/found/codex63-545.json
 ```
 
-The checker should return `"valid": true` and `"score": 545`. With Node.js 24 or newer and Python 3.11 or newer, you can also run these from the repository root.
+it should print `"valid": true` and `"score": 545`. with node 24+ and python 3.11+, you can rerun everything from the repo root:
 
 ```sh
 node bench/verify.ts
@@ -42,23 +42,25 @@ node bench/table.ts study1 --archive
 python3 bench/analysis/comparisons.py
 ```
 
-The verifier reruns the Python checkers on all 64 scored puzzle answers, checks the saved proof files against their audit hashes, and rebuilds both results tables. [Replay a proof in Lean](harness/README.md#replay-a-proof) to check its mathematics independently.
+this reruns the checkers on all 64 scored puzzle answers, checks the saved proofs against their audit hashes, and rebuilds both results tables. to check a proof's math yourself, [replay it in lean](harness/README.md#replay-a-proof).
 
-## Run or change a study
+## run a study
 
-Start with a dry run. It prints the jobs without starting any agents.
+a dry run prints the jobs without starting any agents:
 
 ```sh
 node bench/run-study.ts bench/studies/example.json --dry-run
 ```
 
-[Set up the local harness](harness/README.md) to run that example with one signed-in agent, Docker, and a five-minute time limit. Then [edit the study](bench/README.md#design-a-study) to change the models, prompts, budgets, or problems. The original 112 runs used about 88 million tokens.
+to run it for real, [set up the harness](harness/README.md) (one signed-in agent, docker, and a five-minute limit), then [edit the study](bench/README.md#design-a-study) to change the models, prompts, budgets, or problems. the original 112 runs used about 88M tokens.
 
-| Directory | Contents |
-|---|---|
-| [bench](bench/) | Study definitions, scoring, [logs](bench/logs/), [answers](bench/answers/), [audits](bench/results/proof-audit-study1.md), and [analysis](bench/analysis/) |
-| [harness](harness/) | Agent runner, local board, model adapters, and Lean checker |
-| [problems](problems/) | Puzzle statements, Python checkers, baselines, and reference constructions |
-| [screen](screen/LEAN-SHORTLIST.md) | How the Erdős problems were selected |
+## layout
 
-Original code and documentation are [MIT licensed](LICENSE). See [sources and licenses](NOTICE.md) for the bundled material.
+- [bench](bench/): study definitions, scoring, [logs](bench/logs/), [answers](bench/answers/), [audits](bench/results/proof-audit-study1.md), and [analysis](bench/analysis/)
+- [harness](harness/): agent runner, local board, model adapters, and lean checker
+- [problems](problems/): puzzle statements, python checkers, baselines, and reference constructions
+- [screen](screen/LEAN-SHORTLIST.md): how the erdős problems were picked
+
+## license
+
+[mit](LICENSE) for original code and docs. bundled material is listed in [sources and licenses](NOTICE.md).
